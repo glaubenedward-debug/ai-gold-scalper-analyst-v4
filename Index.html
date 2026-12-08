@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI SCALPER ELITE V4.2</title>
+<style>
+:root{--gold:#f5c451;--bg:#090e18;--card:#131d2c;--line:#26364a;--muted:#9eacc0;--green:#22c55e;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2fa;font-family:Arial,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
+header{text-align:center;padding:18px 5px 12px}h1{font-size:22px;color:var(--gold);margin:8px 0}.sub{color:#91a0b5;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:13px 0}h2{font-size:15px;color:var(--gold);margin:0 0 13px}
+label{display:block;color:#aab8ca;font-size:13px;margin:12px 0 6px}input,select{width:100%;padding:12px;background:#091321;color:white;border:1px solid #34445a;border-radius:9px;font-size:14px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--gold);color:#111827;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}.secondary{background:#26364a;color:#edf2fa}
+button:disabled{opacity:.5;cursor:not-allowed}.status{text-align:center;padding:13px;border-radius:10px;background:#202b3b;color:var(--gold);font-weight:bold;font-size:13px}
+.result{font-size:25px;text-align:center;font-weight:bold;padding:14px}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #2c394a;padding:11px 0;font-size:13px}.row span:last-child{text-align:right;max-width:65%;overflow-wrap:anywhere}
+.small{font-size:12px;color:var(--muted);line-height:1.6}.note{border:1px solid #6b5425;background:#2b2415;color:#f3d78e;border-radius:9px;padding:11px;font-size:12px;line-height:1.5}
+.boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}.box{background:#091321;border:1px solid #34445a;border-radius:10px;padding:10px}.box b{display:block;color:var(--gold);font-size:16px;margin-top:4px}.box span{font-size:11px;color:#9eacc0}
+.scorebar{height:10px;background:#091321;border-radius:6px;overflow:hidden;margin:6px 0}.scorefill{height:100%;background:var(--gold)}
+footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#26364a;color:#f5c451}
+.ok{color:#22c55e!important;font-weight:bold}.fail{color:#ef4444!important;font-weight:bold}
+.liveBox{background:#091321;border:1px solid #34445a;border-radius:12px;padding:14px;text-align:center}
+.livePrice{font-size:32px;font-weight:bold;color:#fff;margin:4px 0}.liveChange{font-size:14px;font-weight:bold}.liveMeta{font-size:11px;color:#9eacc0;margin-top:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
+.mtfGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mtfBox{background:#091321;border:1px solid #34445a;border-radius:8px;padding:8px;text-align:center;font-size:12px}.mtfBox b{display:inline-block;font-size:14px;margin:3px 4px}
+.badgeLive{background:#123a22;color:#22c55e;border:1px solid #22c55e;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.badgeShot{background:#3a2a12;color:#f5c451;border:1px solid #f5c451;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.preview{display:block;max-width:100%;max-height:180px;margin-top:8px;border-radius:8px}
+@media(max-width:420px){body{padding:9px}.card{padding:13px}.boxes{gap:6px}.result{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div style="font-size:34px">🥇</div><h1>AI SCALPER ELITE V4.2</h1><div class="sub">CLOSED-CANDLE ENGINE • MTF FILTER • RISK-AWARE • SCREENSHOT AI</div><span class="tag" id="modeTag">MODE: BYBIT LIVE-FEED</span> <span id="sourceBadge" class="badgeLive">● LIVE-FEED</span></header>
+
+<div class="card"><h2>00 - GEMINI KEY (SCREENSHOT MODE)</h2><label>Gemini API Key</label><input id="apikey" type="password" placeholder="Paste Gemini key here" autocomplete="off"><button id="savekey" class="secondary" type="button">SAVE KEY ON THIS DEVICE</button><div class="small" id="keystatus">No key saved yet.</div><div class="small">The key is stored in this browser's local storage. Anyone with access to this browser profile may be able to inspect it. For production use, keep API keys on a private backend.</div></div>
+
+<div class="card"><h2>01 - BROKER + MARKET + MODE</h2>
+<label>Broker</label><select id="broker"><option value="BYBIT">Bybit - Perpetual (Live Feed)</option><option value="EXNESS">Exness - Screenshot Only</option></select>
+<label>Account Type</label><select id="account"><option value="DEMO">Demo</option><option value="REAL">Real - Smallest risk</option></select>
+<label>Signal Mode</label><select id="signalMode"><option value="MORE">MORE SIGNALS - 45+ + GAP 20</option><option value="SCALP">SCALP - 55+ + GAP 20</option><option value="STRICT" selected>STRICT - 60+ + GAP 20</option></select>
+<label>Instrument</label><select id="symbol"><option value="BTCUSDT">BTCUSDT Perp - Bitcoin</option><option value="ETHUSDT">ETHUSDT Perp - Ethereum</option><option value="XAUUSDT" selected>XAUUSDT - Gold (if supported by Bybit)</option><option value="EURUSD">EURUSD (Screenshot only)</option><option value="GBPUSD">GBPUSD (Screenshot only)</option><option value="USDJPY">USDJPY (Screenshot only)</option></select>
+<label>Timeframe (Main)</label><select id="timeframe"><option value="5">M5</option><option value="15" selected>M15</option><option value="60">H1</option><option value="240">H4</option></select>
+<label>Balance (optional)</label><input id="balance" type="number" min="0" placeholder="e.g. 25.00">
+<label>Risk per trade in quote currency ($ for USDT pairs)</label><input id="riskUsd" type="number" min="0.01" value="0.20" step="0.01">
+</div>
+
+<div class="card"><h2>🔴 LIVE MARKET PRICE - TRUST CHECK</h2><div class="liveBox">
+<div class="small"><span class="dot"></span><span id="liveDotText">LIVE FROM BYBIT</span> - <span id="liveSymbol">XAUUSDT</span></div>
+<div class="livePrice" id="livePriceBig">---</div><div class="liveChange" id="liveChange">---</div><div class="liveMeta" id="liveMeta">Not started yet. Tap START LIVE PRICE below.</div>
+<div class="row"><span>Last Closed Candle Price</span><span id="closedPrice">-</span></div><div class="row"><span>Live Price Now</span><span id="livePriceRow">-</span></div><div class="row"><span>Difference (Live - Closed)</span><span id="priceDiff">-</span></div>
+</div>
+<button id="startLive" type="button">START LIVE PRICE</button><button id="stopLive" class="secondary" type="button">STOP LIVE PRICE</button><div class="small" id="livePrice">Live Bybit Price: -</div></div>
+
+<div class="card" id="liveCard"><h2>02A - BYBIT LIVE CANDLES (MTF H4 + H1 + M15 + M5)</h2><button id="fetchLive" type="button">FETCH LIVE BYBIT CANDLES (ALL TF)</button><div class="small" id="liveStatus">Not fetched yet. Tap once and wait.</div><div class="mtfGrid" style="margin-top:10px">
+<div class="mtfBox">H4<br>BUY <b id="mtfH4Buy">-</b> SELL <b id="mtfH4Sell">-</b></div><div class="mtfBox">H1<br>BUY <b id="mtfH1Buy">-</b> SELL <b id="mtfH1Sell">-</b></div><div class="mtfBox">M15<br>BUY <b id="mtfM15Buy">-</b> SELL <b id="mtfM15Sell">-</b></div><div class="mtfBox">M5<br>BUY <b id="mtfM5Buy">-</b> SELL <b id="mtfM5Sell">-</b></div></div>
+<div class="small">Candles are retained in memory for analysis and backtesting. The forming candle is excluded using its close time.</div><button id="backtest" class="secondary" type="button">RUN SIMPLE HISTORICAL BACKTEST</button><div class="small" id="backtestResult">Backtest not run. Uses a simplified EMA/RSI walk-forward model, not the full signal engine.</div></div>
+
+<div class="card" id="shotCard"><h2>02B - EXNESS SCREENSHOTS <span class="badgeShot">NOT LIVE</span></h2><label>Screenshot 1</label><input type="file" id="image1" accept="image/jpeg,image/png,image/webp"><div class="small" id="file1Status">No file yet for Screenshot 1</div><img id="preview1" class="preview" hidden alt="Screenshot 1 preview"><label>Screenshot 2</label><input type="file" id="image2" accept="image/jpeg,image/png,image/webp"><div class="small" id="file2Status">No file yet for Screenshot 2</div><img id="preview2" class="preview" hidden alt="Screenshot 2 preview"><div class="small" style="color:#f5c451">Screenshot analysis reads the uploaded images; it is not a live feed. Images are resized before sending to reduce upload failures.</div></div>
+
+<div class="card"><h2>03 - TRADE ANALYSIS</h2><div class="status" id="status">WAITING</div><div class="result wait" id="signal">WAIT</div>
+<div class="boxes"><div class="box"><span>BUY SCORE</span><b id="buyScore">-</b></div><div class="box"><span>SELL SCORE</span><b id="sellScore">-</b></div><div class="box"><span>GAP</span><b id="gapScore">-</b></div></div>
+<div class="scorebar"><div class="scorefill" id="buyBar" style="width:0%"></div></div><div class="scorebar"><div class="scorefill" id="sellBar" style="width:0%;background:#ef4444"></div></div>
+<div class="row"><span>Source</span><span id="analysisType">-</span></div><div class="row"><span>Mode / Threshold / Gap</span><span id="modeRow">-</span></div><div class="row"><span>Strength + Exit Plan</span><span id="strengthRow">-</span></div><div class="row"><span>Trend MTF</span><span id="trend">-</span></div><div class="row"><span>ADX</span><span id="adxRow">-</span></div><div class="row"><span>RSI / MACD / VWAP</span><span id="indRow">-</span></div><div class="row"><span>Best Strategy</span><span id="strategyName">-</span></div><div class="row"><span>Entry reference</span><span id="entry">-</span></div><div class="row"><span>Stop Loss</span><span id="sl">-</span></div><div class="row"><span>Take Profit 1</span><span id="tp1">-</span></div><div class="row"><span>Take Profit 2</span><span id="tp2">-</span></div><divclass="row"><span>Reward / Risk</span><span id="rr">-</span></div><div class="row"><span>Estimated Quantity (rough)</span><span id="qty">-</span></div><div class="row"><span>Expected duration (rough)</span><span id="duration">-</span></div><div class="row"><span>Order Block</span><span id="obInfo">-</span></div><div class="row"><span>Patterns / Reasons</span><span id="pattern">-</span></div>
+<p class="small" id="explanation">Fetch live Bybit candles OR upload screenshots.</p><p class="small" id="warn"></p></div>
+<button id="analyze" type="button">ANALYSE MARKET</button><button id="reset" class="secondary" type="button">RESET DISPLAY</button>
+<div class="card"><h2>04 - SIGNAL STRENGTH RULE</h2><p class="small">STRONG: score meets selected threshold and gap is at least 20. MEDIUM: score 55+ with gap 20+. WEAK: score 40+ with gap 20+ and winner is at least 1.8× the opposing score; exit fast at TP1. Anything else is WAIT. A score is a heuristic, not a win probability.</p></div>
+<div class="note">Educational decision-support only. No indicator can eliminate false signals. Confirm spread, contract rules, fees, slippage and position size with your exchange. Quantity is an estimate, not an exchange-validated order size.</div>
+<footer>AI SCALPER ELITE V4.2 • LIVE CANDLES + LIVE PRICE RETAINED</footer>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let savedKey='',files={image1:null,image2:null},liveCandles={},lastFetchTime=0,liveTimer=null,lastLivePrice=0,lastClosedPrice=0;
+const FOREX=['EURUSD','GBPUSD','USDJPY'];
+function getThreshold(){return $('signalMode').value==='MORE'?45:$('signalMode').value==='SCALP'?55:60;}
+function setStatus(s){$('status').textContent=s;}
+function saveKey(k){try{localStorage.setItem('gemini_key_v42',k);return localStorage.getItem('gemini_key_v42')===k;}catch(e){return false;}}
+function loadKey(){try{savedKey=localStorage.getItem('gemini_key_v42')||'';}catch(e){}if(savedKey){$('apikey').value=savedKey;$('keystatus').textContent='Key saved on this browser ('+savedKey.length+' characters).';$('keystatus').className='small ok';}else{$('keystatus').textContent='No key saved yet.';$('keystatus').className='small fail';}}
+$('savekey').onclick=()=>{const k=$('apikey').value.trim();if(k.length<20){$('keystatus').textContent='Key looks incomplete. Check it and try again.';$('keystatus').className='small fail';return;}savedKey=k;if(saveKey(k)){$('keystatus').textContent='SAVED on this device/browser.';$('keystatus').className='small ok';}else{$('keystatus').textContent='Could not save. Browser storage may be blocked; key will remain only until this page is closed.';$('keystatus').className='small fail';}};
+$('broker').onchange=()=>{const b=$('broker').value,isBybit=b==='BYBIT';$('modeTag').textContent=isBybit?'MODE: BYBIT LIVE-FEED':'MODE: EXNESS SCREENSHOT';$('liveCard').style.display=isBybit?'block':'none';$('sourceBadge').textContent=isBybit?'● LIVE-FEED':'○ SCREENSHOT - NOT LIVE';$('sourceBadge').className=isBybit?'badgeLive':'badgeShot';};
+$('broker').onchange();
+$('symbol').onchange=()=>{$('liveSymbol').textContent=$('symbol').value;};
+function fmt(n){return Number.isFinite(n)?n.toFixed(2):'-';}
+async function fetchLivePriceOnce(){const sym=$('symbol').value;if(FOREX.includes(sym)){$('liveMeta').textContent='Forex symbols do not have a Bybit linear-perpetual price feed.';return;}
+try{const res=await fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol='+encodeURIComponent(sym));if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();if(j.retCode!==0)throw new Error(j.retMsg||'Bybit API error');const t=j.result?.list?.[0];if(!t)throw new Error('No ticker returned for '+sym);const price=Number(t.lastPrice),chg=Number(t.price24hPcnt)*100;if(!Number.isFinite(price))throw new Error('Invalid ticker price');lastLivePrice=price;$('livePriceBig').textContent=fmt(price);$('liveChange').textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% (24h) | High '+fmt(Number(t.highPrice24h))+' Low '+fmt(Number(t.lowPrice24h));$('liveChange').style.color=chg>=0?'#22c55e':'#ef4444';$('livePriceRow').textContent=fmt(price);$('livePrice').textContent='Live Bybit Price: '+fmt(price);$('liveMeta').textContent='Updated '+new Date().toLocaleTimeString()+' • Bybit public market API';if(lastClosedPrice){const d=price-lastClosedPrice;$('closedPrice').textContent=fmt(lastClosedPrice);$('priceDiff').textContent=(d>=0?'+':'')+fmt(d)+' ('+(d/lastClosedPrice*100).toFixed(3)+'%)';}}catch(e){$('liveMeta').textContent='Live price error: '+e.message;}}
+$('startLive').onclick=()=>{if(liveTimer)return;fetchLivePriceOnce();liveTimer=setInterval(fetchLivePriceOnce,10000);$('liveDotText').textContent='LIVE - updates every 10s';$('startLive').textContent='LIVE RUNNING...';};
+$('stopLive').onclick=()=>{if(liveTimer){clearInterval(liveTimer);liveTimer=null;}$('liveDotText').textContent='PAUSED';$('startLive').textContent='START LIVE PRICE';};
+
+function ema(arr,p){if(!arr.length)return[];const k=2/(p+1),out=[arr[0]];for(let i=1;i<arr.length;i++)out.push(arr[i]*k+out[i-1]*(1-k));return out;}
+function rsi(closes,p=14){if(closes.length<=p)return[];let gain=0,loss=0;for(let i=1;i<=p;i++){const d=closes[i]-closes[i-1];gain+=Math.max(d,0);loss+=Math.max(-d,0);}let ag=gain/p,al=loss/p,out=[];const val=()=>al===0?(ag===0?50:100):100-100/(1+ag/al);out.push(val());for(let i=p+1;i<closes.length;i++){const d=closes[i]-closes[i-1];ag=(ag*(p-1)+Math.max(d,0))/p;al=(al*(p-1)+Math.max(-d,0))/p;out.push(val());}return out;}
+function trueRanges(c){const a=[];for(let i=1;i<c.length;i++)a.push(Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c)));return a;}
+function wilder(arr,p){if(arr.length<p)return[];let out=new Array(p-1).fill(null),v=arr.slice(0,p).reduce((a,b)=>a+b,0)/p;out.push(v);for(let i=p;i<arr.length;i++){v=(v*(p-1)+arr[i])/p;out.push(v);}return out;}
+function atrCalc(c,p=14){return wilder(trueRanges(c),p);}
+function adxCalc(c,p=14){const tr=[],pd=[],md=[];for(let i=1;i<c.length;i++){const up=c[i].h-c[i-1].h,down=c[i-1].l-c[i].l;tr.push(Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c)));pd.push(up>down&&up>0?up:0);md.push(down>up&&down>0?down:0);}const st=wilder(tr,p),sp=wilder(pd,p),sm=wilder(md,p),dx=[];for(let i=0;i<tr.length;i++){if(st[i]===null||!st[i]){dx.push(null);continue;}const plus=sp[i]/st[i]*100,minus=sm[i]/st[i]*100,sum=plus+minus;dx.push(sum?Math.abs(plus-minus)/sum*100:0);}const valid=dx.filter(v=>v!==null);const adxValid=wilder(valid,p);const adx=new Array(dx.length-adxValid.length).fill(null).concat(adxValid);return{adx,plus:sp.map((v,i)=>st[i]?v/st[i]*100:0),minus:sm.map((v,i)=>st[i]?v/st[i]*100:0)};}
+function macd(closes){const a=ema(closes,12),b=ema(closes,26),line=closes.map((_,i)=>a[i]-b[i]);return{line,sig:ema(line,9)};}
+function vwap(c){let pv=0,vol=0;return c.map(x=>{const typical=(x.h+x.l+x.c)/3;pv+=typical*x.v;vol+=x.v;return vol?pv/vol:typical;});}
+function candlePattern(c){const body=Math.abs(c.c-c.o),range=Math.max(c.h-c.l,1e-12),upper=c.h-Math.max(c.o,c.c),lower=Math.min(c.o,c.c)-c.l;return{body,range,upper,lower,hammer:lower>body*2&&upper<body*.5&&body<range*.4,shoot:upper>body*2&&lower<body*.5&&body<range*.4,pinbar:(lower>body*2||upper>body*2)&&body<range*.35,doji:body<range*.1};}
+function getStrength(score,gap,signal){if(signal==='WAIT')return{label:'NO TRADE',exit:'Wait for a new closed candle'};if(score>=60&&gap>=20)return{label:'STRONG '+signal,exit:'TP1 then manage remainder toward TP2'};if(score>=55&&gap>=20)return{label:'MEDIUM '+signal,exit:'Take TP1; consider reducing risk at breakeven'};if(score>=40&&gap>=20)return{label:'WEAK '+signal+' - EXIT FAST',exit:'TP1 only; do not plan to hold for TP2'};return{label:'NO TRADE',exit:'Wait'};}
+function analyseCandles(all){
+const candles=all.filter(c=>Number.isFinite(c.c));if(candles.length<220)throw new Error('Need at least 220 candles; received '+candles.length);
+const c=candles,cl=c.map(x=>x.c),e50=ema(cl,50),e200=ema(cl,200),rs=rsi(cl),mac=macd(cl),ats=atrCalc(c),adx=adxCalc(c),vw=vwap(c);
+const n=c.length,last=c[n-1],prev=c[n-2],p2=c[n-3],atr=ats[ats.length-1]||0;
+const rsiNow=rs[rs.length-1]??50,macdHist=mac.line[n-1]-mac.sig[n-1],vwapNow=vw[n-1],adxNow=adx.adx[adx.adx.length-1]??0,diP=adx.plus[adx.plus.length-1]??0,diM=adx.minus[adx.minus.length-1]??0;
+const prior=c.slice(Math.max(0,n-31),n-2),priorHigh=Math.max(...prior.map(x=>x.h)),priorLow=Math.min(...prior.map(x=>x.l));
+const
