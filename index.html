@@ -1,141 +1,111 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI SCALPER ELITE V6 - FIXED</title>
+<title>AI SCALPER - AUTO VISION - No Questions</title>
 <style>
 body{background:#0a0a0a;color:#fff;font-family:Arial;padding:12px}
-h1{color:#f5c518;text-align:center;font-size:22px}
+h1{color:#f5c518;text-align:center}
 .card{background:#111;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #333}
 button{background:#f5c518;color:#000;padding:14px;width:100%;font-weight:bold;border:none;border-radius:10px;margin:6px 0}
-select,input{padding:12px;width:100%;background:#222;color:#fff;border:1px solid #444;border-radius:8px;margin:5px 0}
-pre{background:#000;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:13px}
+input,select{padding:12px;width:100%;background:#222;color:#fff;border:1px solid #444;border-radius:8px;margin:5px 0}
+pre{background:#000;padding:12px;border-radius:8px;white-space:pre-wrap}
 img{width:100%;border-radius:10px;margin:6px 0}
-.opt{border:2px solid #444;padding:10px;border-radius:8px;margin:5px 0;background:#1a1a1a}
-.opt.sel{border-color:#f5c518;background:#2a2200}
 .buy{color:#00ff88}.sell{color:#ff4444}.wait{color:#ffcc00}
 </style></head>
 <body>
-<h1>AI SCALPER ELITE V6 - FIXED</h1>
-<p style="text-align:center">Screenshot Opens + Bot Understands Market</p>
+<h1>AI SCALPER ELITE V6 - AUTO</h1>
+<p style="text-align:center">No Questions. Upload Screenshot → Bot Reads It.</p>
 
-<!-- LIVE -->
 <div class="card">
-<h2>1. LIVE PRICE (Real Market)</h2>
+<h2>1. Your OpenAI Key (Bot Needs Eyes)</h2>
+<p style="font-size:12px;color:#aaa">HTML alone cannot see. It needs OpenAI Vision to see. Paste key once, it stays in your phone only.</p>
+<input id="key" type="password" placeholder="Paste sk-... here">
 <select id="sym"><option>XAUUSDT</option><option>BTCUSDT</option></select>
-<button onclick="fetchLive()">1. FETCH LIVE CANDLES</button>
-<div>Live Price: <b id="lp">-- Press Fetch --</b></div>
-<div>EMA 9/20 + VWAP: <b id="emas">--</b></div>
-<div id="liveOut"><pre>Press FETCH LIVE first</pre></div>
 </div>
 
-<!-- SCREENSHOT -->
 <div class="card">
-<h2>2. SCREENSHOT (Tap to Open)</h2>
-<p>Choose screenshot from your phone:</p>
-<input type="file" id="shotFile" accept="image/*" onchange="showShot(this)">
-<div id="preview">No screenshot yet</div>
-<p style="color:#aaa;font-size:12px">If it doesn't open, press Choose File again and pick from Gallery, not from Files.</p>
-</div>
-
-<!-- WHAT DO YOU SEE? - This is how bot understands -->
-<div class="card">
-<h2>3. WHAT DO YOU SEE IN SCREENSHOT?</h2>
-<p>Tap 1 option in each row. Bot will decide:</p>
-
-<b>Did price SWEEP? Wick below low / above high then close back?</b>
-<div class="opt" onclick="pick(this,'sweep','YES SWEEP LOW')">YES - Sweep LOW (wick below low)</div>
-<div class="opt" onclick="pick(this,'sweep','YES SWEEP HIGH')">YES - Sweep HIGH (wick above high)</div>
-<div class="opt" onclick="pick(this,'sweep','NO')">NO Sweep</div>
-
-<b>Did you see CHOCH? (Change of Character)</b>
-<div class="opt" onclick="pick(this,'choch','YES UP')">YES - CHOCH UP</div>
-<div class="opt" onclick="pick(this,'choch','YES DOWN')">YES - CHOCH DOWN</div>
-<div class="opt" onclick="pick(this,'choch','NO')">NO CHOCH</div>
-
-<b>Where is price NOW?</b>
-<div class="opt" onclick="pick(this,'where','AT OB+FVG')">AT Order Block + FVG (Retest)</div>
-<div class="opt" onclick="pick(this,'where','MID RANGE')">MID-RANGE (middle of range)</div>
-<div class="opt" onclick="pick(this,'where','AT HIGH')">AT Range HIGH</div>
-<div class="opt" onclick="pick(this,'where','AT LOW')">AT Range LOW</div>
-
-<label>Your Entry from screenshot</label><input id="entry" type="number" placeholder="e.g. 2650.5">
-<label>Your SL from screenshot</label><input id="sl" type="number" placeholder="e.g. 2645">
-<label>Your TP from screenshot</label><input id="tp" type="number" placeholder="e.g. 2662">
-<label>Balance $</label><input id="bal" value="1000">
-<label>Risk %</label><input id="risk" value="1">
-
-<button onclick="decide()">2. ANALYSE SCREENSHOT + LIVE</button>
-<div id="result"><pre>Fill 3 questions + Entry/SL/TP then press ANALYSE</pre></div>
+<h2>2. Upload Screenshot</h2>
+<input type="file" id="f" accept="image/*" onchange="preview(this)">
+<div id="prev">No screenshot yet</div>
+<button onclick="autoAnalyse()">ANALYSE SCREENSHOT - AUTO</button>
+<div id="out"><pre>Upload screenshot then press ANALYSE</pre></div>
 </div>
 
 <script>
-let livePrice=0, candles=[];
-let ans={sweep:'',choch:'',where:''};
-function pick(el,key,val){
-  ans[key]=val;
-  // clear other opts in same group - simple: remove sel from siblings
-  let parent=el.parentNode;
-  parent.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
-  el.classList.add('sel');
+let imgBase64='';
+function preview(inp){
+  let file=inp.files[0]; if(!file) return;
+  let r=new FileReader();
+  r.onload=e=>{ imgBase64=e.target.result; document.getElementById('prev').innerHTML=`<img src="${imgBase64}">`; };
+  r.readAsDataURL(file);
 }
-function showShot(inp){
-  let f=inp.files[0];
-  if(!f) return;
-  let url=URL.createObjectURL(f);
-  document.getElementById('preview').innerHTML=`<a href="${url}" target="_blank"><img src="${url}"></a><p style="color:#00ff88">Screenshot opened ✅ Tap image to open full</p>`;
-}
-async function fetchLive(){
+async function autoAnalyse(){
+  let key=document.getElementById('key').value.trim();
+  if(!key) return document.getElementById('out').innerHTML='<pre>Paste your OpenAI key first. Get it from platform.openai.com - $5 is enough for 100s of screenshots.</pre>';
+  if(!imgBase64) return document.getElementById('out').innerHTML='<pre>Upload screenshot first</pre>';
   let sym=document.getElementById('sym').value;
+  document.getElementById('out').innerHTML='<pre>AI is reading your screenshot... + Fetching LIVE price to verify...</pre>';
+
+  // 1. LIVE PRICE - Real, not from image
+  let live=0;
   try{
-    let r=await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${sym}&interval=15&limit=200`);
-    let j=await r.json();
-    let list=j.result.list.reverse();
-    candles=list.slice(0,-1).map(c=>({o:+c[1],h:+c[2],l:+c[3],c:+c[4]}));
-    livePrice=candles[candles.length-1].c;
-    document.getElementById('lp').textContent=livePrice;
-    let e9=ema(9), e20=ema(20);
-    let vw=0; candles.forEach(c=>vw+=(c.h+c.l+c.c)/3); vw/=candles.length;
-    document.getElementById('emas').textContent=`EMA9 ${e9.toFixed(2)} | EMA20 ${e20.toFixed(2)} | VWAP ${vw.toFixed(2)}`;
-    document.getElementById('liveOut').innerHTML=`<pre>LIVE OK ✅ ${candles.length} candles. Live: ${livePrice}\nNow upload screenshot + answer 3 questions.</pre>`;
-  }catch(e){ document.getElementById('liveOut').innerHTML='<pre>Live failed - check internet</pre>'; }
-}
-function ema(p){ let k=2/(p+1), e=candles[0].c; for(let i=1;i<candles.length;i++) e=candles[i].c*k+e*(1-k); return e; }
-function decide(){
-  let entry=+document.getElementById('entry').value, sl=+document.getElementById('sl').value, tp=+document.getElementById('tp').value;
-  let bal=+document.getElementById('bal').value||1000, riskPct=+document.getElementById('risk').value||1;
-  if(!livePrice) return document.getElementById('result').innerHTML='<pre>Press FETCH LIVE first in Part 1</pre>';
-  if(!ans.sweep||!ans.choch||!ans.where) return document.getElementById('result').innerHTML='<pre>Tap 1 option in each of the 3 questions first</pre>';
-  if(!entry||!sl||!tp) return document.getElementById('result').innerHTML='<pre>Type Entry / SL / TP from your screenshot</pre>';
+    let lr=await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${sym}&interval=15&limit=2`);
+    let lj=await lr.json();
+    live=+lj.result.list[1][4];
+  }catch(e){}
 
-  // FIXED LOGIC - This is FXLens + Better
-  // 1. No Sweep = NO TRADE (First OB No Sweep = SKIP)
-  if(ans.sweep=='NO'){ return show('NO VALID SETUP','wait','NO SWEEP - First OB No Sweep = SKIP. Wait for real sweep.'); }
-  // 2. No CHOCH = NO TRADE
-  if(ans.choch=='NO'){ return show('NO VALID SETUP','wait','NO CHOCH after sweep - Market not confirmed. WAIT.'); }
-  // 3. Mid-range = NO TRADE
-  if(ans.where=='MID RANGE'){ return show('NO VALID SETUP','wait','Price in MID-RANGE - No OB+FVG retest. WAIT for retest.'); }
-  // 4. Sweep direction must match CHOCH
-  if(ans.sweep=='YES SWEEP LOW' && ans.choch!='YES UP'){ return show('NO VALID SETUP','wait','Sweep LOW but CHOCH not UP - Mismatch. WAIT.'); }
-  if(ans.sweep=='YES SWEEP HIGH' && ans.choch!='YES DOWN'){ return show('NO VALID SETUP','wait','Sweep HIGH but CHOCH not DOWN - Mismatch. WAIT.'); }
+  // 2. VISION - AI reads screenshot like FXLens
+  let prompt=`You are FXLens. Look at this chart screenshot. Do NOT ask questions.
+Return ONLY this JSON, no other text:
+{"bias":"BULLISH or BEARISH or NEUTRAL","setup":"Sweep + CHOCH + FVG + OB or NO VALID SETUP","entry":0,"stop_loss":0,"take_profit":0,"confidence":0,"reason":"short reason"}
+Rules:
+- Sweep = wick below prior low / above prior high then close back inside. If NO sweep, setup = NO VALID SETUP, bias NEUTRAL.
+- CHOCH must be after sweep. If NO CHOCH, setup = NO VALID SETUP.
+- Enter ONLY at OB + FVG retest. If price in mid-range, setup = NO VALID SETUP.
+- For BUY: stop_loss < entry < take_profit. For SELL: stop_loss > entry > take_profit.
+- Confidence 0-100. If unsure, confidence < 60.
+- Read entry/sl/tp from the chart axis.`;
 
-  let isBuy = ans.sweep=='YES SWEEP LOW';
-  // 5. SL/TP side check
-  if(isBuy && !(sl<entry && entry<tp)) return show('NO VALID SETUP','wait','SL/TP wrong side for BUY. SL must be < Entry < TP');
-  if(!isBuy && !(sl>entry && entry>tp)) return show('NO VALID SETUP','wait','SL/TP wrong side for SELL. SL must be > Entry > TP');
-  // 6. R:R check
-  let risk=Math.abs(entry-sl), reward=Math.abs(tp-entry), rr=reward/risk;
-  if(rr<2) return show('NO VALID SETUP','wait',`R:R too low: 1:${rr.toFixed(2)} - Need 1:2 minimum. FXLens would force trade, we DON'T.`);
-  // 7. Live verify - Entry must be near live price (no hallucination)
-  let diff=Math.abs(entry-livePrice)/livePrice*100;
-  if(diff>0.5) return show('NO VALID SETUP','wait',`Entry ${entry} far from LIVE ${livePrice} (${diff.toFixed(2)}%) - Screenshot is OLD / Wrong. Do NOT trade.`);
-  // 8. PASS - Calculate lot
-  let riskAmt=bal*riskPct/100;
-  let lot=riskAmt/(risk*100); // XAU 100 oz
-  let signal=isBuy?'BUY':'SELL';
-  let cls=isBuy?'buy':'sell';
-  show(signal,cls,`✅ ALL CHECKS PASSED\nSetup: Sweep + CHOCH + OB + FVG\nEntry: ${entry} | SL: ${sl} | TP: ${tp}\nR:R 1:${rr.toFixed(2)} | Live: ${livePrice}\nRisk Amount: $${riskAmt.toFixed(2)} | Lot: ${lot.toFixed(2)}\nRule: Trade ONLY if screenshot matches live price.`);
-}
-function show(title,cls,msg){
-  document.getElementById('result').innerHTML=`<pre class="${cls}"><b>${title}</b>\n${msg}</pre>`;
+  try{
+    let res=await fetch('https://api.openai.com/v1/chat/completions',{
+      method:'POST',
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'gpt-4o',
+        max_tokens:500,
+        messages:[{role:'user',content:[
+          {type:'text',text:prompt},
+          {type:'image_url',image_url:{url:imgBase64}}
+        ]}]
+      })
+    });
+    let j=await res.json();
+    let raw=j.choices[0].message.content.replace(/```json|```/g,'').trim();
+    let v=JSON.parse(raw);
+
+    // 3. VERIFY - Beats FXLens: Math Guardrail
+    let decision=v.bias=='BULLISH'?'BUY':v.bias=='BEARISH'?'SELL':'NO VALID SETUP';
+    let reason=v.reason||'';
+    let rr=0;
+    if(v.entry && v.stop_loss && v.take_profit){
+      let risk=Math.abs(v.entry-v.stop_loss), reward=Math.abs(v.take_profit-v.entry);
+      rr=risk?reward/risk:0;
+    }
+    if(v.confidence<60){ decision='NO VALID SETUP'; reason+=' | Confidence <60 - We do NOT force trade.'; }
+    else if(v.setup=='NO VALID SETUP'){ decision='NO VALID SETUP'; }
+    else if(rr<2){ decision='NO VALID SETUP'; reason+=` | R:R 1:${rr.toFixed(2)} too low, need 1:2.`; }
+    else if(live && Math.abs(v.entry-live)/live*100>0.5){ decision='NO VALID SETUP'; reason+=` | Entry ${v.entry} far from LIVE ${live} - Hallucination.`; }
+
+    let cls=decision=='BUY'?'buy':decision=='SELL'?'sell':'wait';
+    document.getElementById('out').innerHTML=`<pre class="${cls}">DECISION: ${decision}
+Bias: ${v.bias} | Setup: ${v.setup}
+Entry: ${v.entry} | SL: ${v.stop_loss} | TP: ${v.take_profit}
+R:R 1:${rr.toFixed(2)} | Confidence: ${v.confidence}
+LIVE Price: ${live}
+Reason: ${reason}
+Last: ${new Date().toUTCString()}</pre>`;
+  }catch(e){
+    document.getElementById('out').innerHTML='<pre>AI failed: '+e.message+'\nCheck key + internet.</pre>';
+  }
 }
 </script>
 </body></html>
