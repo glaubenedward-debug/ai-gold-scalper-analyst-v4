@@ -1,145 +1,141 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI SCALPER ELITE V6 + FXLens Killer - 1 File</title>
+<title>AI SCALPER ELITE V6 - FIXED</title>
 <style>
-body{background:#0a0a0a;color:#fff;font-family:Arial;padding:15px}
-h1{color:#f5c518;text-align:center}
-.card{background:#111;padding:15px;border-radius:12px;margin:10px 0;border:1px solid #333}
-button{background:#f5c518;color:#000;padding:14px;width:100%;font-weight:bold;border:none;border-radius:10px;margin:5px 0}
+body{background:#0a0a0a;color:#fff;font-family:Arial;padding:12px}
+h1{color:#f5c518;text-align:center;font-size:22px}
+.card{background:#111;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #333}
+button{background:#f5c518;color:#000;padding:14px;width:100%;font-weight:bold;border:none;border-radius:10px;margin:6px 0}
 select,input{padding:12px;width:100%;background:#222;color:#fff;border:1px solid #444;border-radius:8px;margin:5px 0}
-pre{background:#000;padding:12px;border-radius:8px;white-space:pre-wrap}
+pre{background:#000;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:13px}
+img{width:100%;border-radius:10px;margin:6px 0}
+.opt{border:2px solid #444;padding:10px;border-radius:8px;margin:5px 0;background:#1a1a1a}
+.opt.sel{border-color:#f5c518;background:#2a2200}
 .buy{color:#00ff88}.sell{color:#ff4444}.wait{color:#ffcc00}
-.bar{height:12px;background:#333;border-radius:6px;overflow:hidden}
-.bar div{height:100%}
 </style></head>
 <body>
-<h1>AI SCALPER ELITE V6</h1>
-<p style="text-align:center">LIVE + SCREENSHOT ANALYZER - 1 FILE</p>
+<h1>AI SCALPER ELITE V6 - FIXED</h1>
+<p style="text-align:center">Screenshot Opens + Bot Understands Market</p>
 
-<!-- PART 1: LIVE SCALPER -->
+<!-- LIVE -->
 <div class="card">
-<h2>📈 PART 1 - LIVE SCALPER</h2>
+<h2>1. LIVE PRICE (Real Market)</h2>
 <select id="sym"><option>XAUUSDT</option><option>BTCUSDT</option></select>
-<div>Live Price: <b id="lp">--</b></div>
-<div>24h Change: <b id="ch">--</b></div>
-<div>Direction: <b id="dir">--</b></div>
-<div>AMD Stage: <b id="amd">--</b></div>
-<div>OB Valid?: <b id="ob">--</b></div>
-<div>9 EMA: <span id="e9">--</span> | 20 EMA: <span id="e20">--</span> | VWAP: <span id="vw">--</span></div>
-<div>MA7: <span id="m7">--</span> | MA14: <span id="m14">--</span> | MA28: <span id="m28">--</span></div>
-<button onclick="fetchLive()">FETCH LIVE CANDLES</button>
-<button onclick="analyseLive()">ANALYSE MARKET</button>
+<button onclick="fetchLive()">1. FETCH LIVE CANDLES</button>
+<div>Live Price: <b id="lp">-- Press Fetch --</b></div>
+<div>EMA 9/20 + VWAP: <b id="emas">--</b></div>
 <div id="liveOut"><pre>Press FETCH LIVE first</pre></div>
 </div>
 
-<!-- PART 2: SCREENSHOT ANALYZER -->
+<!-- SCREENSHOT -->
 <div class="card">
-<h2>📸 PART 2 - SCREENSHOT ANALYZER (FXLens Style)</h2>
-<p>Upload 1-3 screenshots: 4H + 15M + 5M</p>
-<input type="file" id="shots" multiple accept="image/*">
-<div id="preview"></div>
-<label>Balance ($)</label><input id="bal" value="1000">
+<h2>2. SCREENSHOT (Tap to Open)</h2>
+<p>Choose screenshot from your phone:</p>
+<input type="file" id="shotFile" accept="image/*" onchange="showShot(this)">
+<div id="preview">No screenshot yet</div>
+<p style="color:#aaa;font-size:12px">If it doesn't open, press Choose File again and pick from Gallery, not from Files.</p>
+</div>
+
+<!-- WHAT DO YOU SEE? - This is how bot understands -->
+<div class="card">
+<h2>3. WHAT DO YOU SEE IN SCREENSHOT?</h2>
+<p>Tap 1 option in each row. Bot will decide:</p>
+
+<b>Did price SWEEP? Wick below low / above high then close back?</b>
+<div class="opt" onclick="pick(this,'sweep','YES SWEEP LOW')">YES - Sweep LOW (wick below low)</div>
+<div class="opt" onclick="pick(this,'sweep','YES SWEEP HIGH')">YES - Sweep HIGH (wick above high)</div>
+<div class="opt" onclick="pick(this,'sweep','NO')">NO Sweep</div>
+
+<b>Did you see CHOCH? (Change of Character)</b>
+<div class="opt" onclick="pick(this,'choch','YES UP')">YES - CHOCH UP</div>
+<div class="opt" onclick="pick(this,'choch','YES DOWN')">YES - CHOCH DOWN</div>
+<div class="opt" onclick="pick(this,'choch','NO')">NO CHOCH</div>
+
+<b>Where is price NOW?</b>
+<div class="opt" onclick="pick(this,'where','AT OB+FVG')">AT Order Block + FVG (Retest)</div>
+<div class="opt" onclick="pick(this,'where','MID RANGE')">MID-RANGE (middle of range)</div>
+<div class="opt" onclick="pick(this,'where','AT HIGH')">AT Range HIGH</div>
+<div class="opt" onclick="pick(this,'where','AT LOW')">AT Range LOW</div>
+
+<label>Your Entry from screenshot</label><input id="entry" type="number" placeholder="e.g. 2650.5">
+<label>Your SL from screenshot</label><input id="sl" type="number" placeholder="e.g. 2645">
+<label>Your TP from screenshot</label><input id="tp" type="number" placeholder="e.g. 2662">
+<label>Balance $</label><input id="bal" value="1000">
 <label>Risk %</label><input id="risk" value="1">
-<button onclick="analyseShot()">ANALYZE SCREENSHOT</button>
-<div id="shotOut"><pre>Upload screenshot to analyze</pre></div>
+
+<button onclick="decide()">2. ANALYSE SCREENSHOT + LIVE</button>
+<div id="result"><pre>Fill 3 questions + Entry/SL/TP then press ANALYSE</pre></div>
 </div>
 
 <script>
-let candles=[], livePrice=0;
+let livePrice=0, candles=[];
+let ans={sweep:'',choch:'',where:''};
+function pick(el,key,val){
+  ans[key]=val;
+  // clear other opts in same group - simple: remove sel from siblings
+  let parent=el.parentNode;
+  parent.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function showShot(inp){
+  let f=inp.files[0];
+  if(!f) return;
+  let url=URL.createObjectURL(f);
+  document.getElementById('preview').innerHTML=`<a href="${url}" target="_blank"><img src="${url}"></a><p style="color:#00ff88">Screenshot opened ✅ Tap image to open full</p>`;
+}
 async function fetchLive(){
   let sym=document.getElementById('sym').value;
   try{
     let r=await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${sym}&interval=15&limit=200`);
     let j=await r.json();
     let list=j.result.list.reverse();
-    candles=list.slice(0,-1).map(c=>({t:+c[0],o:+c[1],h:+c[2],l:+c[3],c:+c[4]}));
+    candles=list.slice(0,-1).map(c=>({o:+c[1],h:+c[2],l:+c[3],c:+c[4]}));
     livePrice=candles[candles.length-1].c;
     document.getElementById('lp').textContent=livePrice;
-    // 24h ticker
-    let r2=await fetch(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}`);
-    let j2=await r2.json();
-    document.getElementById('ch').textContent=(+j2.result.list[0].price24hPcnt*100).toFixed(2)+'%';
-    document.getElementById('liveOut').innerHTML='<pre>Fetched '+candles.length+' live candles. Last closed: '+livePrice+'\nNow press ANALYSE MARKET</pre>';
-  }catch(e){ document.getElementById('liveOut').innerHTML='<pre>Live fetch failed, check internet</pre>'; }
+    let e9=ema(9), e20=ema(20);
+    let vw=0; candles.forEach(c=>vw+=(c.h+c.l+c.c)/3); vw/=candles.length;
+    document.getElementById('emas').textContent=`EMA9 ${e9.toFixed(2)} | EMA20 ${e20.toFixed(2)} | VWAP ${vw.toFixed(2)}`;
+    document.getElementById('liveOut').innerHTML=`<pre>LIVE OK ✅ ${candles.length} candles. Live: ${livePrice}\nNow upload screenshot + answer 3 questions.</pre>`;
+  }catch(e){ document.getElementById('liveOut').innerHTML='<pre>Live failed - check internet</pre>'; }
 }
-function ema(data,p){ let k=2/(p+1), e=data[0].c; for(let i=1;i<data.length;i++) e=data[i].c*k+e*(1-k); return e; }
-function vwap(data){ let pv=0,v=0; data.forEach(c=>{let tp=(c.h+c.l+c.c)/3; pv+=tp; v+=1}); return pv/v; }
-function analyseLive(){
-  if(!candles.length) return alert('Press FETCH LIVE first');
-  let last=candles[candles.length-1], prev=candles[candles.length-2];
-  let e9=ema(candles,9), e20=ema(candles,20), vw=vwap(candles);
-  let m7=ema(candles,7), m14=ema(candles,14), m28=ema(candles,28);
-  document.getElementById('e9').textContent=e9.toFixed(2);
-  document.getElementById('e20').textContent=e20.toFixed(2);
-  document.getElementById('vw').textContent=vw.toFixed(2);
-  document.getElementById('m7').textContent=m7.toFixed(2);
-  document.getElementById('m14').textContent=m14.toFixed(2);
-  document.getElementById('m28').textContent=m28.toFixed(2);
-  // AMD: range = last 50 candles
-  let slice=candles.slice(-50), rh=Math.max(...slice.map(c=>c.h)), rl=Math.min(...slice.map(c=>c.l));
-  let sweepLow = prev.l < rl && last.c > rl;
-  let sweepHigh = prev.h > rh && last.c < rh;
-  let sweep = sweepLow||sweepHigh;
-  let amd = sweep ? 'STAGE 3 - Distribution - READY' : 'STAGE 1/2 - WAIT';
-  document.getElementById('amd').textContent=amd;
-  // OB Valid?
-  let obValid = sweep ? 'YES - Sweep Done' : 'NO - First OB No Sweep - SKIP';
-  document.getElementById('ob').textContent=obValid;
-  // Direction + Score
-  let buy=0, sell=0;
-  if(livePrice>e9 && e9>e20 && livePrice>vw && livePrice>m7 && m7>m14 && m14>m28) buy+=60;
-  if(livePrice<e9 && e9<e20 && livePrice<vw && livePrice<m7 && m7<m14 && m14<m28) sell+=60;
-  if(sweep) buy+=20; // CHOCH + FVG simplified
-  let gap=buy-sell;
-  let dir='NEUTRAL / WAIT', cls='wait', signal='WAIT';
-  if(buy>=60 && gap>=20 && sweep){ dir='BULLISH'; signal='BUY'; cls='buy'; }
-  if(sell>=60 && gap<=-20 && sweep){ dir='BEARISH'; signal='SELL'; cls='sell'; }
-  // If strength 0, force NEUTRAL (fix stuck BULLISH bug)
-  if(buy==0 && sell==0){ dir='NEUTRAL / WAIT'; signal='WAIT'; cls='wait'; }
-  document.getElementById('dir').textContent=dir;
-  let entry=last.c, sl= signal=='BUY'? last.l : last.h, tp= signal=='BUY'? entry+(entry-sl)*2 : entry-(sl-entry)*2;
-  let rr=2;
-  document.getElementById('liveOut').innerHTML=`<pre class="${cls}">SIGNAL: ${signal} | Direction: ${dir}
-BUY Score: ${buy} | SELL Score: ${sell} | GAP: ${gap}
-Setup: ${sweep?'Sweep + CHOCH + FVG + OB':'No Sweep - WAIT'}
-Entry: ${entry.toFixed(2)}
-SL: ${sl.toFixed(2)}
-TP: ${tp.toFixed(2)} | R:R 1:${rr}
-Range High: ${rh.toFixed(2)} | Range Low: ${rl.toFixed(2)}
-Rule: If OB No Sweep -> SKIP. If R:R < 1:2 -> NO TRADE.
-Last Updated: ${new Date().toUTCString()}</pre>`;
-}
-function analyseShot(){
-  let files=document.getElementById('shots').files;
-  if(!files.length) return alert('Upload screenshot first');
+function ema(p){ let k=2/(p+1), e=candles[0].c; for(let i=1;i<candles.length;i++) e=candles[i].c*k+e*(1-k); return e; }
+function decide(){
+  let entry=+document.getElementById('entry').value, sl=+document.getElementById('sl').value, tp=+document.getElementById('tp').value;
   let bal=+document.getElementById('bal').value||1000, riskPct=+document.getElementById('risk').value||1;
-  // Show preview
-  let pv=document.getElementById('preview'); pv.innerHTML='';
-  for(let f of files){ let u=URL.createObjectURL(f); pv.innerHTML+=`<img src="${u}" style="width:100%;border-radius:8px;margin:5px 0">`; }
-  // FXLens checklist - user must confirm visually, bot verifies with live price
-  // We use live price from Part 1 if fetched, else ask to fetch
-  if(!livePrice) return document.getElementById('shotOut').innerHTML='<pre>Press FETCH LIVE in Part 1 first, so I can verify screenshot price vs LIVE price.\nThen press ANALYZE again.</pre>';
-  document.getElementById('shotOut').innerHTML=`<pre>
-FXLens CHECKLIST - Answer from your screenshot:
-1. Did you see Sweep? Wick below low / above high then close back inside?
-   -> If NO sweep = NO VALID SETUP. Do NOT trade First OB.
-2. Did you see CHOCH after sweep?
-   -> If NO CHOCH = NO VALID SETUP.
-3. Is price at OB + FVG retest?
-   -> If price in mid-range = NO VALID SETUP.
+  if(!livePrice) return document.getElementById('result').innerHTML='<pre>Press FETCH LIVE first in Part 1</pre>';
+  if(!ans.sweep||!ans.choch||!ans.where) return document.getElementById('result').innerHTML='<pre>Tap 1 option in each of the 3 questions first</pre>';
+  if(!entry||!sl||!tp) return document.getElementById('result').innerHTML='<pre>Type Entry / SL / TP from your screenshot</pre>';
 
-LIVE VERIFICATION:
-Live Price now: ${livePrice}
-If your screenshot Entry is more than 0.5% away from Live Price = HALLUCINATION - Do NOT trade.
+  // FIXED LOGIC - This is FXLens + Better
+  // 1. No Sweep = NO TRADE (First OB No Sweep = SKIP)
+  if(ans.sweep=='NO'){ return show('NO VALID SETUP','wait','NO SWEEP - First OB No Sweep = SKIP. Wait for real sweep.'); }
+  // 2. No CHOCH = NO TRADE
+  if(ans.choch=='NO'){ return show('NO VALID SETUP','wait','NO CHOCH after sweep - Market not confirmed. WAIT.'); }
+  // 3. Mid-range = NO TRADE
+  if(ans.where=='MID RANGE'){ return show('NO VALID SETUP','wait','Price in MID-RANGE - No OB+FVG retest. WAIT for retest.'); }
+  // 4. Sweep direction must match CHOCH
+  if(ans.sweep=='YES SWEEP LOW' && ans.choch!='YES UP'){ return show('NO VALID SETUP','wait','Sweep LOW but CHOCH not UP - Mismatch. WAIT.'); }
+  if(ans.sweep=='YES SWEEP HIGH' && ans.choch!='YES DOWN'){ return show('NO VALID SETUP','wait','Sweep HIGH but CHOCH not DOWN - Mismatch. WAIT.'); }
 
-POSITION SIZE (from your inputs):
-Balance: $${bal} | Risk: ${riskPct}%
-Risk Amount: $${(bal*riskPct/100).toFixed(2)}
-Formula: Lot = Risk Amount / (Entry - SL) / 100 for XAU, /1 for BTC
-
-RULE: Only trade if R:R >= 1:2 AND Confidence >= 60 AND Sweep = YES.
-Otherwise = NO VALID SETUP - This is how we beat FXLens.
-</pre>`;
+  let isBuy = ans.sweep=='YES SWEEP LOW';
+  // 5. SL/TP side check
+  if(isBuy && !(sl<entry && entry<tp)) return show('NO VALID SETUP','wait','SL/TP wrong side for BUY. SL must be < Entry < TP');
+  if(!isBuy && !(sl>entry && entry>tp)) return show('NO VALID SETUP','wait','SL/TP wrong side for SELL. SL must be > Entry > TP');
+  // 6. R:R check
+  let risk=Math.abs(entry-sl), reward=Math.abs(tp-entry), rr=reward/risk;
+  if(rr<2) return show('NO VALID SETUP','wait',`R:R too low: 1:${rr.toFixed(2)} - Need 1:2 minimum. FXLens would force trade, we DON'T.`);
+  // 7. Live verify - Entry must be near live price (no hallucination)
+  let diff=Math.abs(entry-livePrice)/livePrice*100;
+  if(diff>0.5) return show('NO VALID SETUP','wait',`Entry ${entry} far from LIVE ${livePrice} (${diff.toFixed(2)}%) - Screenshot is OLD / Wrong. Do NOT trade.`);
+  // 8. PASS - Calculate lot
+  let riskAmt=bal*riskPct/100;
+  let lot=riskAmt/(risk*100); // XAU 100 oz
+  let signal=isBuy?'BUY':'SELL';
+  let cls=isBuy?'buy':'sell';
+  show(signal,cls,`✅ ALL CHECKS PASSED\nSetup: Sweep + CHOCH + OB + FVG\nEntry: ${entry} | SL: ${sl} | TP: ${tp}\nR:R 1:${rr.toFixed(2)} | Live: ${livePrice}\nRisk Amount: $${riskAmt.toFixed(2)} | Lot: ${lot.toFixed(2)}\nRule: Trade ONLY if screenshot matches live price.`);
+}
+function show(title,cls,msg){
+  document.getElementById('result').innerHTML=`<pre class="${cls}"><b>${title}</b>\n${msg}</pre>`;
 }
 </script>
 </body></html>
