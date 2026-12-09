@@ -18,7 +18,6 @@ button:disabled{opacity:.5;cursor:not-allowed}.status{text-align:center;padding:
 .boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}.box{background:#091321;border:1px solid #34445a;border-radius:10px;padding:10px}.box b{display:block;color:var(--gold);font-size:16px;margin-top:4px}.box span{font-size:11px;color:#9eacc0}
 .scorebar{height:10px;background:#091321;border-radius:6px;overflow:hidden;margin:6px 0}.scorefill{height:100%;background:var(--gold)}
 footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#26364a;color:#f5c451}
-.ok{color:#22c55e!important;font-weight:bold}.fail{color:#ef4444!important;font-weight:bold}
 .liveBox{background:#091321;border:1px solid #34445a;border-radius:12px;padding:14px;text-align:center}
 .livePrice{font-size:32px;font-weight:bold;color:#fff;margin:4px 0}.liveChange{font-size:14px;font-weight:bold}.liveMeta{font-size:11px;color:#9eacc0;margin-top:6px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}
@@ -28,30 +27,30 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 </style>
 </head>
 <body>
-<header><div style="font-size:34px">🥇</div><h1>AI SCALPER ELITE V4.2</h1><div class="sub">CLOSED-CANDLE ENGINE • M5 ONLY • RISK-AWARE • 【entity-BYBIT¦canonical_name=Bybit】 LIVE</div><span class="tag" id="modeTag">MODE: 【entity-BYBIT¦canonical_name=Bybit】 LIVE-FEED</span> <span id="sourceBadge" class="badgeLive">● LIVE-FEED</span></header>
+<header><div style="font-size:34px">🥇</div><h1>AI SCALPER ELITE V4.2</h1><div class="sub">CLOSED-CANDLE ENGINE • M5 ONLY • RISK-AWARE • EXCH LIVE</div><span class="tag" id="modeTag">MODE: EXCH LIVE-FEED</span> <span id="sourceBadge" class="badgeLive">● LIVE-FEED</span></header>
 <div class="card"><h2>01 - BROKER + MARKET + MODE</h2>
-<label>Broker</label><select id="broker"><option value="【entity-BYBIT¦canonical_name=Bybit】">【entity-Bybit¦canonical_name=Bybit】 - Perpetual (Live Feed)</option></select>
+<label>Broker</label><select id="broker"><option value="EXCH">EXCH - Perpetual (Live Feed)</option></select>
 <label>Account Type</label><select id="account"><option value="DEMO">Demo</option><option value="REAL">Real - Smallest risk</option></select>
 <label>Signal Mode</label><select id="signalMode"><option value="MORE">MORE SIGNALS - 45+ + GAP 20</option><option value="SCALP">SCALP - 55+ + GAP 20</option><option value="STRICT" selected>STRICT - 60+ + GAP 20</option></select>
-<label>Instrument</label><select id="symbol"><option value="BTCUSDT">BTCUSDT Perp - Bitcoin</option><option value="ETHUSDT">ETHUSDT Perp - Ethereum</option><option value="XAUUSDT" selected>XAUUSDT - Gold (if supported by 【entity-Bybit¦canonical_name=Bybit】)</option></select>
+<label>Instrument</label><select id="symbol"><option value="BTCUSDT">BTCUSDT Perp - Bitcoin</option><option value="ETHUSDT">ETHUSDT Perp - Ethereum</option><option value="XAUUSDT" selected>XAUUSDT - Gold</option></select>
 <label>Timeframe (Main)</label><select id="timeframe"><option value="5" selected>M5 ONLY</option></select>
 <label>Balance (optional)</label><input id="balance" type="number" min="0" placeholder="e.g. 25.00">
 <label>Risk per trade in quote currency ($ for USDT pairs)</label><input id="riskUsd" type="number" min="0.01" value="0.20" step="0.01">
 </div>
 <div class="card"><h2>🔴 LIVE MARKET PRICE - TRUST CHECK</h2><div class="liveBox">
-<div class="small"><span class="dot"></span><span id="liveDotText">LIVE FROM 【entity-BYBIT¦canonical_name=Bybit】</span> - <span id="liveSymbol">XAUUSDT</span></div>
-<div class="livePrice" id="livePriceBig">---</div><div class="liveChange" id="liveChange">---</div><div class="liveMeta" id="liveMeta">Not started yet. Tap START LIVE PRICE below.</div>
+<div class="small"><span class="dot"></span><span id="liveDotText">LIVE FROM EXCH</span> - <span id="liveSymbol">XAUUSDT</span></div>
+<div class="livePrice" id="livePriceBig">---</div><div class="liveChange" id="liveChange">---</div><div class="liveMeta" id="liveMeta">Loading... auto-starting live price.</div>
 <div class="row"><span>Last Closed Candle Price</span><span id="closedPrice">-</span></div><div class="row"><span>Live Price Now</span><span id="livePriceRow">-</span></div><div class="row"><span>Difference (Live - Closed)</span><span id="priceDiff">-</span></div>
 </div>
-<button id="startLive" type="button">START LIVE PRICE</button><button id="stopLive" class="secondary" type="button">STOP LIVE PRICE</button><div class="small" id="livePrice">Live 【entity-Bybit¦canonical_name=Bybit】 Price: -</div></div>
-<div class="card" id="liveCard"><h2>02A - 【entity-BYBIT¦canonical_name=Bybit】 LIVE CANDLES (M5 ONLY)</h2><button id="fetchLive" type="button">FETCH LIVE 【entity-BYBIT¦canonical_name=Bybit】 CANDLES (M5 ONLY)</button><div class="small" id="liveStatus">Not fetched yet. Tap once and wait.</div><div class="mtfGrid" style="margin-top:10px">
+<button id="startLive" type="button">START LIVE PRICE</button><button id="stopLive" class="secondary" type="button">STOP LIVE PRICE</button><div class="small" id="livePrice">Live Price: -</div><div class="small" id="debugLine">DEBUG: waiting...</div></div>
+<div class="card" id="liveCard"><h2>02A - EXCH LIVE CANDLES (M5 ONLY)</h2><button id="fetchLive" type="button">FETCH LIVE EXCH CANDLES (M5 ONLY)</button><div class="small" id="liveStatus">Not fetched yet. Tap once and wait.</div><div class="mtfGrid" style="margin-top:10px">
 <div class="mtfBox">M5<br>BUY <b id="mtfM5Buy">-</b> SELL <b id="mtfM5Sell">-</b></div></div>
 <div class="small">Candles are retained in memory for analysis and backtesting. The forming candle is excluded using its close time.</div><button id="backtest" class="secondary" type="button">RUN SIMPLE HISTORICAL BACKTEST</button><div class="small" id="backtestResult">Backtest not run. Uses a simplified EMA/RSI walk-forward model, not the full signal engine.</div></div>
 <div class="card"><h2>03 - TRADE ANALYSIS</h2><div class="status" id="status">WAITING</div><div class="result wait" id="signal">WAIT</div>
 <div class="boxes"><div class="box"><span>BUY SCORE</span><b id="buyScore">-</b></div><div class="box"><span>SELL SCORE</span><b id="sellScore">-</b></div><div class="box"><span>GAP</span><b id="gapScore">-</b></div></div>
 <div class="scorebar"><div class="scorefill" id="buyBar" style="width:0%"></div></div><div class="scorebar"><div class="scorefill" id="sellBar" style="width:0%;background:#ef4444"></div></div>
 <div class="row"><span>Source</span><span id="analysisType">-</span></div><div class="row"><span>Mode / Threshold / Gap</span><span id="modeRow">-</span></div><div class="row"><span>Strength + Exit Plan</span><span id="strengthRow">-</span></div><div class="row"><span>Trend M5</span><span id="trend">-</span></div><div class="row"><span>ADX</span><span id="adxRow">-</span></div><div class="row"><span>RSI / MACD / VWAP</span><span id="indRow">-</span></div><div class="row"><span>Best Strategy</span><span id="strategyName">-</span></div><div class="row"><span>Entry reference</span><span id="entry">-</span></div><div class="row"><span>Stop Loss</span><span id="sl">-</span></div><div class="row"><span>Take Profit 1</span><span id="tp1">-</span></div><div class="row"><span>Take Profit 2</span><span id="tp2">-</span></div><div class="row"><span>Reward / Risk</span><span id="rr">-</span></div><div class="row"><span>Estimated Quantity (rough)</span><span id="qty">-</span></div><div class="row"><span>Expected duration (rough)</span><span id="duration">-</span></div><div class="row"><span>Order Block</span><span id="obInfo">-</span></div><div class="row"><span>Patterns / Reasons</span><span id="pattern">-</span></div>
-<p class="small" id="explanation">Fetch live 【entity-Bybit¦canonical_name=Bybit】 candles to analyse.</p><p class="small" id="warn"></p></div>
+<p class="small" id="explanation">Fetch live EXCH candles to analyse.</p><p class="small" id="warn"></p></div>
 <div class="card"><h2>03B - SELL ANALYSIS (Why SELL is 0 or not)</h2>
 <div class="row"><span>SELL Score</span><span id="sellScore2">-</span></div>
 <div class="row"><span>SELL Setup</span><span id="sellSetup">-</span></div>
@@ -62,7 +61,7 @@ footer{text-align:center;color:#77869a;font-size:11px;padding:20px}.tag{display:
 <p class="small" id="sellReasons">Press ANALYSE to see SELL reasons.</p>
 </div>
 <button id="analyze" type="button">ANALYSE MARKET</button><button id="reset" class="secondary" type="button">RESET DISPLAY</button>
-<div class="card"><h2>04 - SIGNAL STRENGTH RULE</h2><p class="small">STRONG: score meets selected threshold and gap is at least 20. MEDIUM: score 55+ with gap 20+. WEAK: score 40+ with gap 20+ and winner is at least 1.8× the opposing score; exit fast at TP1. Anything else is WAIT. A score is a heuristic, not a win probability.</p></div>
+<div class="card"><h2>04 - SIGNAL STRENGTH RULE</h2><p class="small">STRONG: score meets selected threshold and gap is at least 20. MEDIUM: score 55+ with gap 20+. WEAK: score 40+ with gap 20+ and winner is at least 1.8x the opposing score; exit fast at TP1. Anything else is WAIT. A score is a heuristic, not a win probability.</p></div>
 <div class="note">Educational decision-support only. No indicator can eliminate false signals. Confirm spread, contract rules, fees, slippage and position size with your exchange. Quantity is an estimate, not an exchange-validated order size.</div>
 <footer>AI SCALPER ELITE V4.2 • LIVE CANDLES + LIVE PRICE RETAINED</footer>
 <script>
@@ -74,9 +73,39 @@ function getThreshold(){return $('signalMode').value==='MORE'?45:$('signalMode')
 function setStatus(s){$('status').textContent=s;}
 $('symbol').onchange=()=>{$('liveSymbol').textContent=$('symbol').value;};
 function fmt(n){return Number.isFinite(n)?n.toFixed(2):'-';}
-async function fetchLivePriceOnce(){const sym=$('symbol').value;
-try{const res=await fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol='+encodeURIComponent(sym));if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();if(j.retCode!==0)throw new Error(j.retMsg||'Bybit API error');const t=j.result?.list?.[0];if(!t)throw new Error('No ticker returned for '+sym);const price=Number(t.lastPrice),chg=Number(t.price24hPcnt)*100;if(!Number.isFinite(price))throw new Error('Invalid ticker price');lastLivePrice=price;$('livePriceBig').textContent=fmt(price);$('liveChange').textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% (24h) | High '+fmt(Number(t.highPrice24h))+' Low '+fmt(Number(t.lowPrice24h));$('liveChange').style.color=chg>=0?'#22c55e':'#ef4444';$('livePriceRow').textContent=fmt(price);$('livePrice').textContent='Live price for checking only - NOT used for signal';$('liveMeta').textContent='Updated '+new Date().toLocaleTimeString()+' • Bybit public market API';if(lastClosedPrice){const d=price-lastClosedPrice;$('closedPrice').textContent=fmt(lastClosedPrice);$('priceDiff').textContent=(d>=0?'+':'')+fmt(d)+' ('+(d/lastClosedPrice*100).toFixed(3)+'%)';}}catch(e){$('liveMeta').textContent='Live price error: '+e.message;}}
-$('startLive').onclick=()=>{if(liveTimer)return;fetchLivePriceOnce();liveTimer=setInterval(fetchLivePriceOnce,10000);$('liveDotText').textContent='LIVE - updates every 10s';$('startLive').textContent='LIVE RUNNING...';};
+async function fetchLivePriceOnce(){
+  const sym=$('symbol').value;
+  $('debugLine').textContent='DEBUG: Button pressed, trying '+sym+'...';
+  $('liveMeta').textContent='Trying to fetch '+sym+'...';
+  try{
+    let price=null,chg=0,high=0,low=0,src='';
+    try{
+      const res=await fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol='+encodeURIComponent(sym));
+      const j=await res.json();
+      if(j.retCode===0 && j.result && j.result.list && j.result.list[0]){
+        const t=j.result.list[0];
+        price=Number(t.lastPrice); chg=Number(t.price24hPcnt)*100; high=Number(t.highPrice24h); low=Number(t.lowPrice24h); src='EXCH-1';
+      } else { throw new Error(j.retMsg||'No ticker'); }
+    }catch(e1){
+      $('debugLine').textContent='DEBUG: First API failed ('+e1.message+'), trying fallback...';
+      const res2=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol='+encodeURIComponent(sym));
+      if(!res2.ok) throw new Error('Fallback HTTP '+res2.status);
+      const t2=await res2.json();
+      price=Number(t2.lastPrice); chg=Number(t2.priceChangePercent); high=Number(t2.highPrice); low=Number(t2.lowPrice); src='EXCH-2';
+    }
+    if(!Number.isFinite(price)) throw new Error('Invalid price');
+    lastLivePrice=price;
+    $('livePriceBig').textContent=fmt(price);
+    $('liveChange').textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% (24h) | High '+fmt(high)+' Low '+fmt(low)+' | '+src;
+    $('liveChange').style.color=chg>=0?'#22c55e':'#ef4444';
+    $('livePriceRow').textContent=fmt(price);
+    $('livePrice').textContent='Live Price: '+fmt(price)+' via '+src;
+    $('liveMeta').textContent='Updated '+new Date().toLocaleTimeString()+' • '+src;
+    $('debugLine').textContent='DEBUG: SUCCESS price='+fmt(price)+' via '+src;
+    if(lastClosedPrice){const d=price-lastClosedPrice;$('closedPrice').textContent=fmt(lastClosedPrice);$('priceDiff').textContent=(d>=0?'+':'')+fmt(d)+' ('+(d/lastClosedPrice*100).toFixed(3)+'%)';}
+  }catch(e){ $('liveMeta').textContent='Live price error: '+e.message; $('debugLine').textContent='DEBUG: FAILED - '+e.message; }
+}
+$('startLive').onclick=()=>{ $('startLive').textContent='LOADING...'; $('debugLine').textContent='DEBUG: START pressed'; fetchLivePriceOnce(); if(liveTimer) clearInterval(liveTimer); liveTimer=setInterval(fetchLivePriceOnce,10000); $('liveDotText').textContent='LIVE - updates every 10s'; setTimeout(()=>{ $('startLive').textContent='LIVE RUNNING...'; },1500); };
 $('stopLive').onclick=()=>{if(liveTimer){clearInterval(liveTimer);liveTimer=null;}$('liveDotText').textContent='PAUSED';$('startLive').textContent='START LIVE PRICE';};
 function ema(arr,p){if(!arr.length)return[];const k=2/(p+1),out=[arr[0]];for(let i=1;i<arr.length;i++)out.push(arr[i]*k+out[i-1]*(1-k));return out;}
 function rsi(closes,p=14){if(closes.length<=p)return[];let gain=0,loss=0;for(let i=1;i<=p;i++){const d=closes[i]-closes[i-1];gain+=Math.max(d,0);loss+=Math.max(-d,0);}let ag=gain/p,al=loss/p,out=[];const val=()=>al===0?(ag===0?50:100):100-100/(1+ag/al);out.push(val());for(let i=p+1;i<closes.length;i++){const d=closes[i]-closes[i-1];ag=(ag*(p-1)+Math.max(d,0))/p;al=(al*(p-1)+Math.max(-d,0))/p;out.push(val());}return out;}
@@ -137,10 +166,48 @@ return{buy,sell,gap,signal,winner,strength,entry,sl,tp1,tp2,rr,reasons,rsi:rsiNo
 }
 function calcQty(entry,sl){const risk=Number($('riskUsd').value);if(!(risk>0)||!Number.isFinite(entry)||!Number.isFinite(sl))return'Enter a valid risk';const dist=Math.abs(entry-sl);if(!dist)return'-';return(risk/dist).toFixed(6)+' base units approx. Exchange qty step/contract specs not checked.';}
 function renderLiveResult(r,mtf,source){
-const buy=Math.min(100,r.buy),sell=Math.min(100,r.sell),sig=r.signal;$('buyScore').textContent=Math.round(r.buy)+' pts';$('sellScore').textContent=Math.round(r.sell)+' pts';$('gapScore').textContent=Math.round(r.gap)+' pts '+(r.gap>=20?'✓':'✕');$('gapScore').style.color=r.gap>=20?'#22c55e':'#ef4444';$('buyBar').style.width=buy+'%';$('sellBar').style.width=sell+'%';
+const buy=Math.min(100,r.buy),sell=Math.min(100,r.sell),sig=r.signal;$('buyScore').textContent=Math.round(r.buy)+' pts';$('sellScore').textContent=Math.round(r.sell)+' pts';$('gapScore').textContent=Math.round(r.gap)+' pts '+(r.gap>=20?'OK':'X');$('gapScore').style.color=r.gap>=20?'#22c55e':'#ef4444';$('buyBar').style.width=buy+'%';$('sellBar').style.width=sell+'%';
 $('signal').textContent=sig==='WAIT'?'WAIT':r.strength.label+' • '+Math.round(r.winner)+' pts';$('signal').className='result '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
-$('trend').textContent=mtf;$('modeRow').textContent=$('signalMode').value+' • threshold '+r.threshold+' • gap ≥20';$('strengthRow').textContent=r.strength.label+' • '+r.strength.exit;
+$('trend').textContent=mtf;$('modeRow').textContent=$('signalMode').value+' • threshold '+r.threshold+' • gap 20+';$('strengthRow').textContent=r.strength.label+' • '+r.strength.exit;
 $('adxRow').textContent='ADX '+fmt(r.adx);$('indRow').textContent='RSI '+fmt(r.rsi)+' | MACD hist '+fmt(r.macd)+' | sample VWAP '+fmt(r.vwap);$('strategyName').textContent=r.strategy;
 $('entry').textContent=sig==='WAIT'?'-':fmt(r.entry)+' (last closed candle; not a limit order)';$('sl').textContent=sig==='WAIT'?'-':fmt(r.sl);$('tp1').textContent=sig==='WAIT'?'-':fmt(r.tp1);$('tp2').textContent=sig==='WAIT'?'-':fmt(r.tp2);$('rr').textContent=sig==='WAIT'?'-':'1:2 target';$('qty').textContent=sig==='WAIT'?'-':calcQty(r.entry,r.sl);$('duration').textContent=sig==='WAIT'?'-':'No reliable duration prediction';
-$('obInfo').textContent=r.obBuy?'Bullish heuristic zone '+fmt(r.obBuy.low)+'–'+fmt(r.obBuy.high):r.obSell?'Bearish heuristic zone '+fmt(r.obSell.low)+'–'+fmt(r.obSell.high):'No qualifying heuristic OB';
-$('
+$('obInfo').textContent=r.obBuy?'Bullish heuristic zone '+fmt(r.obBuy.low)+' - '+fmt(r.obBuy.high):r.obSell?'Bearish heuristic zone '+fmt(r.obSell.low)+' - '+fmt(r.obSell.high):'No qualifying heuristic OB';
+$('pattern').textContent=r.reasons.join(' | ');$('explanation').textContent='['+source+'] Scores are heuristic points, NOT probability. '+r.reasons.join('. ');$('warn').textContent=sig==='WAIT'?'WAIT: conditions did not meet threshold/gap rules.':'Verify the live spread, contract quantity step, fees and slippage before placing any order.'; $('analysisType').textContent=source;setStatus(sig==='WAIT'?'NO QUALIFIED SETUP - WAIT':'ANALYSIS DONE - '+r.strength.label);
+$('sellScore2').textContent=Math.round(r.sell)+' pts';
+$('sellSetup').textContent=r.signal==='SELL'?'SELL QUALIFIED OK':'SELL NOT QUALIFIED - WAIT';
+if(r.signal==='SELL'){$('sellEntry').textContent=fmt(r.entry);$('sellSL').textContent=fmt(r.sl);$('sellTP').textContent=fmt(r.tp1)+' / '+fmt(r.tp2);}else{$('sellEntry').textContent='No SELL entry - score too low';$('sellSL').textContent='-';$('sellTP').textContent='-';}
+let needs=[];if(r.lastPrice>r.vwap)needs.push('Price needs to go BELOW VWAP '+fmt(r.vwap));if(r.rsi>=50)needs.push('RSI needs to go BELOW 50 (now '+fmt(r.rsi)+')');if(r.macd>=0)needs.push('MACD needs to go NEGATIVE (now '+fmt(r.macd)+')');if(r.buy>r.sell)needs.push('SELL score needs to beat BUY score by 20+');if(needs.length===0)needs.push('All SELL conditions met - waiting for threshold '+r.threshold);
+$('sellNeeds').textContent=needs.join(' | ');
+const sellKeywords=['Bear','bear','Below','below','negative','rejected','Shooting','Bearish','resistance'];const sellOnly=r.reasons.filter(x=>sellKeywords.some(k=>x.includes(k)));$('sellReasons').textContent=sellOnly.length?'SELL reasons: '+sellOnly.join(' | '):'SELL reasons: None yet - market is still bullish, that is why SELL = 0';
+}
+async function fetchKline(sym,interval,limit=500){
+  let lastErr='';
+  try{
+    const url='https://api.bybit.com/v5/market/kline?category=linear&symbol='+encodeURIComponent(sym)+'&interval='+interval+'&limit='+limit;
+    const res=await fetch(url); const j=await res.json();
+    if(j.retCode===0 && Array.isArray(j.result?.list)) return j.result.list.slice().reverse().map(x=>({t:Number(x[0]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),v:Number(x[5])})).filter(x=>[x.t,x.o,x.h,x.l,x.c,x.v].every(Number.isFinite));
+    lastErr=j.retMsg||'API error';
+  }catch(e){ lastErr=e.message; }
+  try{
+    const url2='https://api.binance.com/api/v3/klines?symbol='+encodeURIComponent(sym)+'&interval='+interval+'m&limit='+limit;
+    const res2=await fetch(url2); const j2=await res2.json();
+    if(Array.isArray(j2)) return j2.map(x=>({t:Number(x[0]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),v:Number(x[5])}));
+  }catch(e){ lastErr+=' | Fallback: '+e.message; }
+  throw new Error(lastErr||'Kline failed');
+}
+function closedOnly(candles,interval){const ms=Number(interval)*60000,now=Date.now();return candles.filter(x=>x.t+ms<=now);}
+$('fetchLive').onclick=async()=>{const now=Date.now();if(now-lastFetchTime<10000){$('liveStatus').textContent='Please wait '+Math.ceil((10000-(now-lastFetchTime))/1000)+' seconds...';return;}const sym=$('symbol').value;lastFetchTime=now;$('fetchLive').disabled=true;$('fetchLive').textContent='FETCHING... PLEASE WAIT';setStatus('FETCHING LIVE CANDLES M5 ONLY...');
+try{const m5=await fetchKline(sym,'5');liveCandles={'5':closedOnly(m5,'5')};
+if(liveCandles['5'].length<220)throw new Error('M5 has fewer than 220 fully closed candles.');
+const selected=$('timeframe').value;lastClosedPrice=liveCandles[selected].at(-1).c;$('closedPrice').textContent=fmt(lastClosedPrice);$('liveStatus').textContent='Fetched closed candles for '+sym+' • '+new Date().toLocaleTimeString()+'.';
+const s=analyseCandles(liveCandles['5']);$('mtfM5Buy').textContent=Math.round(s.buy);$('mtfM5Sell').textContent=Math.round(s.sell);
+setStatus('LIVE CANDLES READY - TAP ANALYSE');}catch(e){$('liveStatus').textContent='FETCH FAILED: '+e.message;setStatus('LIVE FETCH FAILED');}finally{setTimeout(()=>{$('fetchLive').disabled=false;$('fetchLive').textContent='FETCH LIVE EXCH CANDLES (M5 ONLY)';},10000);}};
+$('analyze').onclick=async()=>{const tf=$('timeframe').value;if(!liveCandles[tf]?.length){alert('Fetch live candles first.');return;}try{const lastClosed=liveCandles[tf][liveCandles[tf].length-1];if(lastClosed.t===lockedCandleTime&&lockedResult){renderLiveResult(lockedResult,'M5 LOCKED • Next update on new candle','EXCH LIVE-FEED • LOCKED');setStatus('LOCKED - Waiting for new closed candle');return;}const r=analyseCandles(liveCandles[tf]);lockedCandleTime=lastClosed.t;lockedResult=r;let mtf='M5 '+(r.buy>r.sell?'BULL':'BEAR/NEUTRAL');renderLiveResult(r,mtf,'EXCH LIVE-FEED • CLOSED CANDLES M5 ONLY');}catch(e){setStatus('ANALYSIS ERROR');$('warn').textContent=e.message;}};
+$('backtest').onclick=()=>{const tf=$('timeframe').value,raw=liveCandles[tf];if(!raw?.length){$('backtestResult').textContent='Fetch live candles first.';return;}const c=raw;if(c.length<230){$('backtestResult').textContent='Need at least 230 closed candles.';return;}
+let trades=[],equity=0,peak=0,maxDD=0,i=210;while(i<c.length-3){const hist=c.slice(0,i+1),cl=hist.map(x=>x.c),e50=ema(cl,50),e200=ema(cl,200),rr=rsi(cl),atr=atrCalc(hist),k=hist.length-1,a=atr[atr.length-1]||0;if(!a){i++;continue;}const up=cl[k]>e50[k]&&e50[k]>e200[k]&&rr[rr.length-1]>50&&rr[rr.length-1]<70,down=cl[k]<e50[k]&&e50[k]<e200[k]&&rr[rr.length-1]<50&&rr[rr.length-1]>30;if(!up&&!down){i++;continue;}const dir=up?1:-1,entry=cl[k],risk=a*1.2,stop=entry-dir*risk,target=entry+dir*risk*2;let outcome=null,exitIndex=Math.min(c.length-1,i+30);for(let j=i+1;j<=exitIndex;j++){const bar=c[j],hitStop=dir===1?bar.l<=stop:bar.h>=stop,hitTarget=dir===1?bar.h>=target:bar.l<=target;if(hitStop&&hitTarget){outcome=-1;exitIndex=j;break;}if(hitStop){outcome=-1;exitIndex=j;break;}if(hitTarget){outcome=2;exitIndex=j;break;}}if(outcome===null){outcome=dir===1?(c[exitIndex].c-entry)/risk:(entry-c[exitIndex].c)/risk;}trades.push(outcome);equity+=outcome;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,peak-equity);i=exitIndex+1;}
+const wins=trades.filter(x=>x>0).length,losses=trades.length-wins,wr=trades.length?wins/trades.length*100:0,net=trades.reduce((a,b)=>a+b,0);$('backtestResult').textContent='Simplified EMA/RSI walk-forward on '+trades.length+' trades • Wins '+wins+' • Losses '+losses+' • Win rate '+wr.toFixed(1)+'% • Net '+net.toFixed(2)+'R • Max drawdown '+maxDD.toFixed(2)+'R. No fees, spread, slippage or funding included; not a forecast and not the full signal engine.';};
+$('reset').onclick=()=>{lockedCandleTime=0;lockedResult=null;['buyScore','sellScore','gapScore','analysisType','modeRow','strengthRow','trend','adxRow','indRow','strategyName','entry','sl','tp1','tp2','rr','qty','duration','obInfo','pattern','warn','sellScore2','sellSetup','sellEntry','sellSL','sellTP','sellNeeds'].forEach(id=>{if($(id))$(id).textContent='-';});$('signal').textContent='WAIT';$('signal').className='result wait';$('explanation').textContent='Fetch live EXCH candles to analyse.';$('sellReasons').textContent='Press ANALYSE to see SELL reasons.';$('buyBar').style.width='0%';$('sellBar').style.width='0%';setStatus('WAITING');};
+setTimeout(()=>{ fetchLivePriceOnce(); liveTimer=setInterval(fetchLivePriceOnce,10000); $('liveDotText').textContent='LIVE - auto started'; $('startLive').textContent='LIVE RUNNING...'; },800);
+</script>
+</body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </html>
