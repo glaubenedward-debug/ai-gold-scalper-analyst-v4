@@ -1,811 +1,784 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d15">
-<title>AI SCALPER ELITE V14 — Candle Teaching Engine</title>
-<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
-<styleblue>
-:root{--bg:#080d15;--panel:#101925;--panel2:#0c1420;--border:#293747;--text:#edf3fa;--muted:#9aa8b9;--gold:#f2c94c;--green:#13d879;--red:#ff5065;--yellow:#f3c94d;--blue:#46a6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:14px 17px;background:#0b121d;border-bottom:1px solid var(--border)}
-.logo{font-size:30px;color:var(--gold)}.brand{flex:1}.brand h1{font-size:18px;color:var(--gold);margin:0}.brand p{font-size:10px;color:var(--muted);margin:5px 0 0}
-.connection{font-size:10px;padding:8px;border:1px solid var(--border);border-radius:7px;color:var(--yellow)}
-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;border-bottom:1px solid var(--border)}
-button,select,input{font:inherit}button{cursor:pointer}
-.tab,.tf{background:#111b29;color:var(--text);border:1px solid var(--border);padding:9px 12px;border-radius:7px;white-space:nowrap}.tab.active,.tf.active{background:#145b3b;border-color:var(--green)}
-main{padding:12px 14px 82px;max-width:1550px;margin:auto}.page{display:none}.page.active{display:block}
-.panel{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0}
-.marketbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-label{display:flex;flex-direction:column;gap:6px;color:#cbd7e5;font-size:12px}
-select,input{padding:10px;background:#09121d;color:white;border:1px solid var(--border);border-radius:6px;min-width:120px}
-.tfbar{display:flex;gap:5px;flex-wrap:wrap}.lastprice{margin-left:auto;display:flex;flex-direction:column;gap:5px}.lastprice small{color:var(--muted)}.lastprice b{font-size:21px;color:var(--green)}
-.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(270px,1fr);gap:12px}
-.chart-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}#chart{height:370px;width:100%}
-.signal-panel{border-color:#806d2a}.signal-title{text-align:center;font-size:24px;font-weight:bold;padding:8px}
-.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--yellow)}
-.scoreline{display:flex;justify-content:space-between;margin:11px 0 5px;font-size:12px}
-.meter{height:8px;background:#1d3440;border-radius:20px;overflow:hidden}.meter div{height:100%;width:0;background:var(--green);transition:width .2s}.meter.red div{background:var(--red)}
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-top:1px solid var(--border);padding-top:12px;margin-top:12px;font-size:12px}.levels span{color:var(--muted)}.levels b{text-align:right}
-.primary,.secondary{padding:11px;border-radius:7px;font-weight:bold;border:1px solid var(--border)}
-.primary{width:100%;background:#063b29;border-color:var(--green);color:#a5ffc9;margin-top:12px}.primary:disabled{opacity:.4;cursor:not-allowed}
-.secondary{background:#202d3a;color:white}
-.small{font-size:11px;color:var(--muted);line-height:1.55}
-.lower{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-h2{font-size:14px;color:#65e6a0;margin:0 0 12px}
-.data-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #202d3a;font-size:12px}
-.data-row b{text-align:right}.statusbox{margin-top:12px;padding:10px;background:#0a111b;border:1px solid var(--border);border-radius:7px;font-size:12px;line-height:1.6}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:9px;border-bottom:1px solid var(--border);font-size:11px;vertical-align:top}
-th{color:#65e6a0;position:sticky;top:0;background:#101925}
-.settings{max-width:700px}.settings label{margin:13px 0}.settings input{width:100%}
-.warning{color:#f2cf6b;font-size:12px;line-height:1.6}
-.pattern-grid{display:grid;grid-template-columns:1.1fr 1.4fr;gap:12px;margin-top:12px}
-.pattern-name{font-size:19px;font-weight:bold;color:var(--gold);margin:2px 0 7px}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:4px 8px;font-size:10px;margin:2px 4px 2px 0;color:#d8e4f1}
-.tag.good{border-color:#18764f;color:#8cf0ba}.tag.bad{border-color:#873444;color:#ff9cac}.tag.warn{border-color:#92752a;color:#f8dd88}
-.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.stat{background:#0a111b;border:1px solid var(--border);border-radius:8px;padding:9px}
-.stat b{display:block;font-size:18px;margin-bottom:4px}.stat span{font-size:10px;color:var(--muted)}
-footer{position:fixed;bottom:0;left:0;right:0;background:#0c1520;border-top:1px solid var(--border);padding:9px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10px;z-index:5;color:var(--muted)}
-@media(max-width:850px){.grid,.lower,.pattern-grid{grid-template-columns:1fr}#chart{height:310px}.stat-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){header{padding:10px}.brand h1{font-size:14px}.brand p{font-size:9px}main{padding:8px 8px 85px}.lastprice{margin-left:0}#chart{height:270px}.tab{padding:9px;font-size:11px}.panel{padding:11px}}
+<meta name="theme-color" content="#080d14">
+<title>AI SCALPER ELITE V14</title>
+<style>
+:root{--bg:#080d14;--panel:#101925;--panel2:#0c141e;--line:#243344;--gold:#e7b84b;--text:#edf2f8;--muted:#91a0b2;--green:#25d695;--red:#ff6474;--blue:#65baff;--orange:#ffb45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Arial,Helvetica,sans-serif}
+header{padding:18px 15px;background:#0c131d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+.sub{font-size:11px;color:var(--muted);margin-top:3px}
+.wrap{max-width:1100px;margin:auto;padding:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px;min-width:0}
+.metric small,.muted{color:var(--muted)}
+.metric strong{display:block;font-size:18px;margin-top:3px;overflow-wrap:anywhere}
+h2{font-size:14px;color:var(--gold);margin:0 0 12px;letter-spacing:.4px}
+h3{font-size:13px;margin:0 0 8px}
+button,select{background:#172434;color:var(--text);border:1px solid #34465a;border-radius:8px;padding:10px;font-size:13px}
+button{cursor:pointer}
+button.primary{background:#4b3916;border-color:var(--gold);color:#ffe1a0;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}
+select{min-width:125px}
+.signal{font-size:30px;font-weight:900;letter-spacing:1px}
+.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#1b2a39;color:var(--muted);font-size:11px}
+.pill.good{color:var(--green)}.pill.bad{color:var(--red)}
+.bar{height:7px;border-radius:9px;background:#263442;overflow:hidden;margin-top:7px}
+.bar span{display:block;height:100%;background:var(--gold);width:0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.log{max-height:220px;overflow:auto;font-size:12px;color:var(--muted)}
+.log div{padding:7px 0;border-bottom:1px solid #1d2b39}
+.pattern{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);margin-bottom:7px}
+.pattern b{color:var(--gold)}
+.note{font-size:11px;color:var(--muted)}
+.status{color:var(--orange)}
+input{background:#0b141e;color:white;border:1px solid var(--line);padding:9px;border-radius:7px;width:90px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:16px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mainGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:12px}.mainGrid .panel{height:100%}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">♛</div>
-<div class="brand"><h1>AI SCALPER ELITE V14</h1><p>CANDLE TEACHING • PATTERN CONFIRMATION • MARKET CONTEXT • PAPER ONLY</p></div>
-<div class="connection" id="connection">CONNECTING</div>
+ <div class="brand">AI SCALPER ELITE <span style="color:#fff">V14</span></div>
+ <div class="sub">BYBIT PUBLIC DATA · M5 EXECUTION · MULTI-TIMEFRAME · PAPER ONLY</div>
 </header>
 
-<nav>
-<button class="tab active" data-page="dashboard">Dashboard</button>
-<button class="tab" data-page="patterns">Candle school</button>
-<button class="tab" data-page="signals">Signal history</button>
-<button class="tab" data-page="trades">Paper trades</button>
-<button class="tab" data-page="settings">Settings</button>
-</nav>
+<main class="wrap">
+ <section class="panel">
+  <div class="row between">
+   <div class="row">
+    <select id="symbol">
+     <option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option>
+     <option>XRPUSDT</option><option>DOGEUSDT</option><option>BNBUSDT</option>
+    </select>
+    <button class="primary" id="refresh">REFRESH NOW</button>
+   </div>
+   <span class="pill" id="connection">CONNECTING</span>
+  </div>
+  <div class="row between" style="margin-top:10px">
+   <span class="note">Last update: <b id="updated">--</b></span>
+   <span class="note">Closed M5 candles only</span>
+  </div>
+  <div class="note" id="dataMessage" style="margin-top:6px">Waiting for market data…</div>
+ </section>
 
-<main>
-<section id="dashboard" class="page active">
-<div class="panel marketbar">
-<label>Market<select id="market"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option><option>BNBUSDT</option></select></label>
-<div class="tfbar">
-<button class="tf active" data-tf="5">M5</button>
-<button class="tf" data-tf="15">M15</button>
-<button class="tf" data-tf="60">H1</button>
-<button class="tf" data-tf="240">H4</button>
-</div>
-<div class="lastprice"><small>LIVE PRICE</small><b id="price">--</b><small id="feed">Bybit public market data</small></div>
-</div>
+ <section class="panel">
+  <div class="row between">
+   <div>
+    <div class="muted">CURRENT MARKET PRICE</div>
+    <div style="font-size:28px;font-weight:900" id="price">--</div>
+   </div>
+   <div style="text-align:right">
+    <div class="muted">24H CHANGE</div>
+    <strong id="change">--</strong>
+   </div>
+  </div>
+ </section>
 
-<div class="grid">
-<div class="panel">
-<div class="chart-head"><b id="chartSymbol">BTCUSDT</b><span class="small" id="chartStatus">Loading candles...</span></div>
-<div id="chart"></div>
-<div class="small">Completed candles only for pattern confirmation and signal decisions. Up to 1,000 candles per selected timeframe.</div>
-</div>
-<aside class="panel signal-panel">
-<div id="signalSide" class="signal-title wait">WAIT</div>
-<div class="scoreline"><span>BUY evidence</span><b id="buyScore">0 / 100</b></div><div class="meter"><div id="buyMeter"></div></div>
-<div class="scoreline"><span>SELL evidence</span><b id="sellScore">0 / 100</b></div><div class="meter red"><div id="sellMeter"></div></div>
-<p class="small">Evidence scores are not win probabilities. Pattern recognition alone cannot create a trade.</p>
-<div class="levels">
-<span>Entry</span><b id="entry">--</b><span>Stop loss</span><b id="stop">--</b>
-<span>TP1</span><b id="tp1">--</b><span>TP2</span><b id="tp2">--</b><span>TP3</span><b id="tp3">--</b>
-<span>Plan status</span><b id="planStatus">No active plan</b>
-</div>
-<button id="paperOpen" class="primary" disabled>Open paper trade</button>
-<div id="signalReason" class="statusbox">Waiting for market data.</div>
-<div id="activeTradeNotice" class="statusbox">No open paper trade.</div>
-</aside>
-</div>
+ <div class="mainGrid">
+  <section class="panel">
+   <h2>V14 TRADE DECISION</h2>
+   <div class="signal wait" id="decision">WAIT</div>
+   <div id="reason" style="margin:5px 0 12px">Waiting for confirmed market data.</div>
+   <div class="grid">
+    <div class="metric"><small>Confidence score</small><strong id="confidence">--</strong><div class="bar"><span id="confidenceBar"></span></div></div>
+    <div class="metric"><small>Market regime</small><strong id="regime">--</strong></div>
+    <div class="metric"><small>Trend alignment</small><strong id="trend">--</strong></div>
+    <div class="metric"><small>Spread</small><strong id="spread">--</strong></div>
+   </div>
+   <div style="margin-top:13px">
+    <div class="row between"><b>Signal stage</b><span class="pill" id="stage">NO SETUP</span></div>
+    <p class="note" id="stageExplain">The system waits for a sequence of evidence, not just one candle pattern.</p>
+   </div>
+   <div class="row between" style="margin-top:12px">
+    <span class="muted">Signal lock</span><b id="lock">NONE</b>
+   </div>
+   <div class="row between">
+    <span class="muted">Signal expiry</span><b id="expiry">--</b>
+   </div>
+  </section>
 
-<div class="lower">
-<div class="panel"><h2>MARKET STRUCTURE</h2><div id="structureRows"></div></div>
-<div class="panel"><h2>LIQUIDITY & ZONES</h2><div id="zoneRows"></div></div>
-<div class="panel"><h2>INDICATORS & DATA QUALITY</h2><div id="indicatorRows"></div></div>
-</div>
+  <section class="panel">
+   <h2>TRADE PLAN · PAPER ONLY</h2>
+   <div class="grid">
+    <div class="metric"><small>Entry reference</small><strong id="entry">--</strong></div>
+    <div class="metric"><small>Stop loss</small><strong id="sl">--</strong></div>
+    <div class="metric"><small>Take profit 1</small><strong id="tp1">--</strong></div>
+    <div class="metric"><small>Take profit 2</small><strong id="tp2">--</strong></div>
+   </div>
+   <p class="note" id="planNote">No confirmed trade plan.</p>
+   <div class="row" style="margin-top:10px">
+    <button id="paperOpen" class="primary" disabled>OPEN PAPER TRADE</button>
+    <button id="paperClose" disabled>CLOSE PAPER TRADE</button>
+   </div>
+   <div class="note" id="paperStatus" style="margin-top:9px">No active paper position.</div>
+  </section>
+ </div>
 
-<div class="pattern-grid">
-<div class="panel">
-<h2>CANDLE TEACHER — WHAT DID IT SEE?</h2>
-<div id="patternTeacher"><span class="tag warn">Waiting for completed candles</span><p class="small">The teacher explains the pattern, its meaning, its expected direction, confirmation and invalidation.</p></div>
-</div>
-<div class="panel">
-<h2>RECENT PATTERN OBSERVATIONS</h2>
-<div class="tablewrap"><table><thead><tr><th>Pattern</th><th>Bias</th><th>Context</th><th>Instruction</th><th>Status</th></tr></thead><tbody id="recentPatterns"><tr><td colspan="5">Waiting for data.</td></tr></tbody></table></div>
-</div>
-</div>
-</section>
+ <section class="panel">
+  <h2>MULTI-TIMEFRAME CONTEXT</h2>
+  <div class="grid">
+   <div class="metric"><small>M15 direction</small><strong id="tf15">--</strong></div>
+   <div class="metric"><small>H1 direction</small><strong id="tf60">--</strong></div>
+   <div class="metric"><small>H4 direction</small><strong id="tf240">--</strong></div>
+   <div class="metric"><small>Market structure</small><strong id="structure">--</strong></div>
+  </div>
+  <p class="note" id="contextNote">Higher timeframes provide context; they do not guarantee direction.</p>
+ </section>
 
-<section id="patterns" class="page">
-<div class="panel">
-<h2>CANDLE SCHOOL — PATTERN LIBRARY</h2>
-<p class="small">The bot studies each pattern's shape, meaning, directional lesson, confirmation and invalidation. A bullish or bearish label is only an initial hypothesis. It is not an automatic entry instruction.</p>
-<div id="patternLibrary" class="tablewrap"></div>
-</div>
-<div class="panel" style="margin-top:12px">
-<h2>HISTORICAL PATTERN OUTCOMES</h2>
-<p class="small">Historical study uses completed candles in chronological order. A later candle is used only to evaluate a historical outcome, never to create a live signal. This simple study is not a complete strategy backtest and excludes fees and slippage.</p>
-<div class="stat-grid">
-<div class="stat"><b id="studySamples">0</b><span>Confirmed samples</span></div>
-<div class="stat"><b id="studyWins" class="buy">0</b><span>Target wins</span></div>
-<div class="stat"><b id="studyLosses" class="sell">0</b><span>Stop losses</span></div>
-<div class="stat"><b id="studyPending">0</b><span>Pending outcomes</span></div>
-<div class="stat"><b id="studyRate">--</b><span>Win rate of decisive outcomes</span></div>
-</div>
-<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Pattern</th><th>Side</th><th>Confirmed</th><th>Wins</th><th>Losses</th><th>Timeouts</th><th>Pending</th><th>Win rate</th></tr></thead><tbody id="patternStats"></tbody></table></div>
-</div>
-</section>
+ <section class="panel">
+  <h2>SETUP CONFIRMATION ENGINE</h2>
+  <div class="grid">
+   <div class="metric"><small>1 · Liquidity sweep</small><strong id="sweep">WAITING</strong></div>
+   <div class="metric"><small>2 · Structure shift</small><strong id="mss">WAITING</strong></div>
+   <div class="metric"><small>3 · Displacement</small><strong id="displacement">WAITING</strong></div>
+   <div class="metric"><small>4 · Retest</small><strong id="retest">WAITING</strong></div>
+  </div>
+  <p class="note">A pattern is an observation, not an automatic entry. A trade requires later confirmation and a valid risk/reward plan.</p>
+ </section>
 
-<section id="signals" class="page"><div class="panel"><h2>SIGNAL HISTORY</h2><div class="tablewrap"><table><thead><tr><th>Time</th><th>Market</th><th>TF</th><th>Signal</th><th>Entry</th><th>SL</th><th>Reason</th></tr></thead><tbody id="signalTable"></tbody></table></div></div></section>
-<section id="trades" class="page"><div class="panel"><h2>PAPER TRADE HISTORY</h2><div class="tablewrap"><table><thead><tr><th>Opened</th><th>Market</th><th>Side</th><th>Entry</th><th>Exit</th><th>Result</th><th>Net P/L</th><th>Status</th></tr></thead><tbody id="tradeTable"></tbody></table></div></div></section>
+ <section class="panel">
+  <h2>CANDLESTICK TEACHING ENGINE · 30+ PATTERNS</h2>
+  <div class="row between">
+   <span class="muted">Most recent recognized pattern</span>
+   <span class="pill" id="patternStatus">SCANNING</span>
+  </div>
+  <div id="patternResult" class="pattern">Waiting for candles.</div>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Pattern</th><th>Typical meaning</th><th>System treatment</th></tr></thead>
+    <tbody id="patternTable"></tbody>
+   </table>
+  </div>
+  <p class="note">Bullish patterns can fail in downtrends. Bearish patterns can fail in uptrends. The engine checks location, trend and follow-through before considering a signal.</p>
+ </section>
 
-<section id="settings" class="page">
-<div class="panel settings">
-<h2>ENGINE SETTINGS</h2>
-<label>Minimum evidence score (50–95)<input id="threshold" type="number" min="50" max="95" value="72"></label>
-<label>Maximum allowed spread (basis points)<input id="maxSpread" type="number" min="1" max="100" value="12"></label>
-<label>Signal expiry (completed candles)<input id="expiry" type="number" min="3" max="30" value="12"></label>
-<label>Paper account balance (USDT)<input id="balance" type="number" min="10" value="1000"></label>
-<label>Risk per paper trade (%)<input id="risk" type="number" min="0.1" max="5" step="0.1" value="0.5"></label>
-<label>Estimated round-trip costs (%)<input id="cost" type="number" min="0" max="1" step="0.01" value="0.12"></label>
-<button id="saveSettings" class="primary">Save settings</button>
-<p class="warning">Paper fills are estimates, not exchange executions. Public market data only. Never place private exchange keys in this public HTML file.</p>
-<div class="statusbox" id="engineStatus"></div>
-</div>
-</section>
+ <section class="panel">
+  <h2>MARKET FILTERS</h2>
+  <div class="grid">
+   <div class="metric"><small>Chop filter</small><strong id="chop">--</strong></div>
+   <div class="metric"><small>Volatility guard</small><strong id="volatility">--</strong></div>
+   <div class="metric"><small>Liquidity location</small><strong id="location">--</strong></div>
+   <div class="metric"><small>Cost check</small><strong id="costCheck">--</strong></div>
+  </div>
+  <p class="note" id="filterNote">Filters are based on public OHLCV and ticker data. News and real order-book depth are not included.</p>
+ </section>
+
+ <section class="panel">
+  <h2>RECENT MARKET EVIDENCE</h2>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Evidence</th><th>Reading</th><th>Interpretation</th></tr></thead>
+    <tbody id="evidence"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>PAPER ACCOUNT</h2>
+  <div class="grid">
+   <div class="metric"><small>Starting balance</small><strong id="startingBalance">1,000 USDT</strong></div>
+   <div class="metric"><small>Paper equity</small><strong id="equity">1,000 USDT</strong></div>
+   <div class="metric"><small>Closed trades</small><strong id="tradeCount">0</strong></div>
+   <div class="metric"><small>Win rate</small><strong id="winRate">--</strong></div>
+   <div class="metric"><small>Net realized P/L</small><strong id="netPnl">0.00 USDT</strong></div>
+   <div class="metric"><small>Profit factor</small><strong id="profitFactor">--</strong></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <label class="note">Risk per trade % <input id="riskPct" type="number" min=".1" max="2" step=".1" value="0.5"></label>
+   <label class="note">Fee per side % <input id="feePct" type="number" min="0" max="1" step=".005" value="0.055"></label>
+   <button id="resetPaper">RESET PAPER ACCOUNT</button>
+  </div>
+  <p class="note">Illustrative paper accounting only. Risk sizing uses stop distance. Fees are applied to the quantity actually exited. Slippage and funding may differ in live markets.</p>
+ </section>
+
+ <section class="panel">
+  <h2>TRADE HISTORY</h2>
+  <div class="scroll">
+   <table><thead><tr><th>Time</th><th>Market</th><th>Side</th><th>Entry</th><th>Exit</th><th>Net P/L</th><th>Result</th></tr></thead>
+   <tbody id="history"><tr><td colspan="7">No closed paper trades yet.</td></tr></tbody></table>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>EVENT LOG</h2>
+  <div class="log" id="log">System initialized. Waiting for Bybit data…</div>
+ </section>
+
+ <footer>
+  V14 is a rule-based educational analysis tool, not a trained AI trading model.
+  No strategy guarantees profit. Test independently before considering real-money use.
+ </footer>
 </main>
-<footer><span>V14 • PAPER MODE ONLY • NO EXCHANGE ORDERS</span><span id="lastUpdate">Waiting for update</span></footer>
 
 <script>
 "use strict";
 
-const $=id=>document.getElementById(id);
-const API="https://api.bybit.com";
-const STORE={plan:"ase_v14_plan",signals:"ase_v14_signals",trades:"ase_v14_trades",settings:"ase_v14_settings"};
-const INTERVALS={5:"5",15:"15",60:"60",240:"240"};
+const $ = id => document.getElementById(id);
+const API = "https://api.bybit.com";
+const INTERVALS = {5:"5",15:"15",60:"60",240:"240"};
+const LIMIT = 500;
+const START_BALANCE = 1000;
+const FEE_DEFAULT = 0.00055;
 
-const state={
- symbol:"BTCUSDT",tf:5,candles:[],price:null,bid:null,ask:null,spreadBps:null,
- chart:null,candleSeries:null,ema20Series:null,ema50Series:null,
- lastProcessed:null,plan:null,scores:{buy:0,sell:0},
- reason:"Waiting for completed candles.",busy:false,pollTimer:null,tickerTimer:null,
- analysisToken:0,settings:{threshold:72,maxSpread:12,expiry:12,balance:1000,risk:.5,cost:.12},
- htf:{m15:"UNKNOWN",h1:"UNKNOWN",h4:"UNKNOWN"},patternEvents:[],patternStudy:[],
- dataQuality:"Checking"
+let state = {
+ candles:[], m15:[], h1:[], h4:[], ticker:null,
+ lastProcessed:0, bias:null, lock:null, setup:null,
+ paper:null, history:[], balance:START_BALANCE,
+ busy:false, lastSignal:null, lastPattern:null,
+ lastAnalysis:null, refreshTimer:null
 };
 
-function readJSON(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
-function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function fmt(n){return Number.isFinite(Number(n))?Number(n).toLocaleString(undefined,{maximumFractionDigits:2}):"--"}
-function priceFmt(n){if(!Number.isFinite(Number(n)))return"--";let x=Number(n);return x>=1000?x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):x>=1?x.toFixed(4):x.toFixed(6)}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function getSignals(){return readJSON(STORE.signals,[])}
-function getTrades(){return readJSON(STORE.trades,[])}
-function activeTrade(){return getTrades().find(t=>t.status==="OPEN"&&t.symbol===state.symbol&&t.tf===state.tf)||null}
-function marketKey(){return state.symbol+"_"+state.tf}
-function loadSettings(){Object.assign(state.settings,readJSON(STORE.settings,{}));["threshold","maxSpread","expiry","balance","risk","cost"].forEach(k=>$(k).value=state.settings[k]);loadPlan()}
-function loadPlan(){state.plan=readJSON(STORE.plan,{})[marketKey()]||null}
-function persistPlan(){let all=readJSON(STORE.plan,{});if(state.plan)all[marketKey()]=state.plan;else delete all[marketKey()];saveJSON(STORE.plan,all)}
-function addSignal(side,entry,sl,reason,score,pattern){let rows=getSignals();rows.unshift({time:Date.now(),symbol:state.symbol,tf:state.tf,side,entry,sl,reason,score,pattern});saveJSON(STORE.signals,rows.slice(0,400));renderSignalHistory()}
-function renderSignalHistory(){let rows=getSignals();$("signalTable").innerHTML=rows.slice(0,200).map(r=>`<tr><td>${new Date(r.time).toLocaleString()}</td><td>${escapeHTML(r.symbol)}</td><td>M${r.tf}</td><td class="${r.side==="BUY"?"buy":"sell"}">${r.side}</td><td>${priceFmt(r.entry)}</td><td>${priceFmt(r.sl)}</td><td>${escapeHTML(r.reason)}</td></tr>`).join("")||'<tr><td colspan="7">No signals yet.</td></tr>'}
-function renderTradeHistory(){let rows=getTrades();$("tradeTable").innerHTML=rows.slice().reverse().slice(0,200).map(t=>`<tr><td>${new Date(t.openTime).toLocaleString()}</td><td>${escapeHTML(t.symbol)}</td><td class="${t.side==="BUY"?"buy":"sell"}">${t.side}</td><td>${priceFmt(t.entry)}</td><td>${priceFmt(t.exit)}</td><td>${escapeHTML(t.result||"--")}</td><td class="${(t.netPnl||0)>=0?"buy":"sell"}">${t.netPnl==null?"--":fmt(t.netPnl)+" USDT"}</td><td>${t.status}</td></tr>`).join("")||'<tr><td colspan="8">No paper trades yet.</td></tr>'}
+const patterns = [
+ ["Hammer","Small body near the top with a long lower wick.","Potential bullish rejection; needs bullish follow-through."],
+ ["Hanging Man","Small body near the top with a long lower wick after an advance.","Potential bearish warning; needs confirmation."],
+ ["Inverted Hammer","Small body near the bottom with a long upper wick after a decline.","Potential bullish reversal; needs confirmation."],
+ ["Shooting Star","Small body near the bottom with a long upper wick after an advance.","Potential bearish rejection; needs confirmation."],
+ ["Bullish Engulfing","A bullish body covers the previous bearish body.","Potential bullish shift; check location and next close."],
+ ["Bearish Engulfing","A bearish body covers the previous bullish body.","Potential bearish shift; check location and next close."],
+ ["Bullish Harami","Small bullish body inside the previous bearish body.","Possible loss of selling momentum."],
+ ["Bearish Harami","Small bearish body inside the previous bullish body.","Possible loss of buying momentum."],
+ ["Bullish Harami Cross","A doji sits inside the previous bearish body.","Indecision; wait for a break."],
+ ["Bearish Harami Cross","A doji sits inside the previous bullish body.","Indecision; wait for a break."],
+ ["Piercing Line","Bullish candle closes well into the prior bearish body.","Potential bullish reversal after a decline."],
+ ["Dark Cloud Cover","Bearish candle closes well into the prior bullish body.","Potential bearish reversal after an advance."],
+ ["Morning Star","Bearish candle, small indecision candle, then bullish candle.","Potential bullish reversal; third candle matters."],
+ ["Evening Star","Bullish candle, small indecision candle, then bearish candle.","Potential bearish reversal; third candle matters."],
+ ["Morning Doji Star","Morning-star structure with a doji middle candle.","Potential bullish reversal; confirmation required."],
+ ["Evening Doji Star","Evening-star structure with a doji middle candle.","Potential bearish reversal; confirmation required."],
+ ["Three White Soldiers","Three consecutive strong bullish candles.","Strong bullish momentum; avoid chasing extended moves."],
+ ["Three Black Crows","Three consecutive strong bearish candles.","Strong bearish momentum; avoid chasing extended moves."],
+ ["Three Inside Up","Harami followed by a bullish break.","Bullish confirmation pattern."],
+ ["Three Inside Down","Harami followed by a bearish break.","Bearish confirmation pattern."],
+ ["Three Outside Up","Bullish engulfing followed by another bullish close.","Bullish follow-through."],
+ ["Three Outside Down","Bearish engulfing followed by another bearish close.","Bearish follow-through."],
+ ["Tweezer Bottom","Two lows form a similar rejection level.","Potential support rejection; later close must confirm."],
+ ["Tweezer Top","Two highs form a similar rejection level.","Potential resistance rejection; later close must confirm."],
+ ["Dragonfly Doji","Open, close and high are near each other with a long lower wick.","Potential rejection; context is essential."],
+ ["Gravestone Doji","Open, close and low are near each other with a long upper wick.","Potential rejection; context is essential."],
+ ["Long-Legged Doji","Small body with long upper and lower wicks.","Indecision; wait for a directional break."],
+ ["Four-Price Doji","Open, high, low and close are nearly equal.","Very low directional information."],
+ ["Spinning Top","Small real body with upper and lower wicks.","Indecision; not a buy or sell by itself."],
+ ["Marubozu","Large body with very small or no wicks.","Strong one-candle momentum; wait for continuation."],
+ ["Bullish Belt Hold","Strong bullish candle opening near its low.","Potential bullish pressure; check resistance."],
+ ["Bearish Belt Hold","Strong bearish candle opening near its high.","Potential bearish pressure; check support."],
+ ["Rising Three Methods","Strong bullish candle, small pullback candles, then bullish continuation.","Potential trend continuation."],
+ ["Falling Three Methods","Strong bearish candle, small bounce candles, then bearish continuation.","Potential trend continuation."],
+ ["Upside Gap Two Crows","Bullish advance followed by two bearish candles in a gap structure.","Potential bearish reversal; gaps are uncommon in 24/7 crypto."],
+ ["Downside Tasuki Gap","Bearish gap structure with a bullish counter candle.","Potential bearish continuation; gaps are uncommon in crypto."]
+];
 
-/* CHART */
-function createChart(){
- if(!window.LightweightCharts){$("chartStatus").textContent="Chart library unavailable";return}
- let el=$("chart");
- state.chart=LightweightCharts.createChart(el,{width:el.clientWidth,height:el.clientHeight,layout:{background:{color:"#101925"},textColor:"#b8c5d5"},grid:{vertLines:{color:"#1c2a39"},horzLines:{color:"#1c2a39"}},rightPriceScale:{borderColor:"#293747"},timeScale:{borderColor:"#293747",timeVisible:true},crosshair:{mode:0}});
- state.candleSeries=state.chart.addCandlestickSeries({upColor:"#13d879",downColor:"#ff5065",borderUpColor:"#13d879",borderDownColor:"#ff5065",wickUpColor:"#13d879",wickDownColor:"#ff5065"});
- state.ema20Series=state.chart.addLineSeries({color:"#46a6ff",lineWidth:2});
- state.ema50Series=state.chart.addLineSeries({color:"#f0a13b",lineWidth:2});
- window.addEventListener("resize",()=>state.chart&&state.chart.applyOptions({width:el.clientWidth,height:el.clientHeight}));
+function log(message){
+ const el=$("log"), line=document.createElement("div");
+ line.textContent=new Date().toLocaleTimeString()+" · "+message;
+ el.prepend(line);
+ while(el.children.length>70) el.removeChild(el.lastChild);
 }
-function updateChart(){
- if(!state.candleSeries||!state.candles.length)return;
- let b=state.candles,cl=b.map(x=>x.close),e20=ema(cl,20),e50=ema(cl,50);
- state.candleSeries.setData(b.map(c=>({time:c.time/1000,open:c.open,high:c.high,low:c.low,close:c.close})));
- state.ema20Series.setData(b.map((c,i)=>({time:c.time/1000,value:e20[i]})).filter(x=>Number.isFinite(x.value)));
- state.ema50Series.setData(b.map((c,i)=>({time:c.time/1000,value:e50[i]})).filter(x=>Number.isFinite(x.value)));
- state.chart.timeScale().fitContent();
+function fmt(n,d=2){
+ if(!Number.isFinite(n)) return "--";
+ return n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
 }
+function pct(n){return Number.isFinite(n)?(n*100).toFixed(2)+"%":"--";}
+function avg(a){return a.length?a.reduce((s,v)=>s+v,0)/a.length:0;}
+function sum(a){return a.reduce((s,v)=>s+v,0);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function candleBody(c){return Math.abs(c.close-c.open);}
+function range(c){return Math.max(c.high-c.low,1e-12);}
+function upperWick(c){return c.high-Math.max(c.open,c.close);}
+function lowerWick(c){return Math.min(c.open,c.close)-c.low;}
+function bullish(c){return c.close>c.open;}
+function bearish(c){return c.close<c.open;}
+function doji(c){return candleBody(c)/range(c)<.10;}
+function sma(a,n){return a.length>=n?avg(a.slice(-n)):null;}
+function ema(a,n){
+ if(a.length<n)return null;
+ const k=2/(n+1);
+ let e=avg(a.slice(0,n));
+ for(let i=n;i<a.length;i++) e=a[i]*k+e*(1-k);
+ return e;
+}
+function atr(cs,n=14){
+ if(cs.length<n+1)return null;
+ const trs=[];
+ for(let i=1;i<cs.length;i++){
+  const c=cs[i],p=cs[i-1];
+  trs.push(Math.max(c.high-c.low,Math.abs(c.high-p.close),Math.abs(c.low-p.close)));
+ }
+ return avg(trs.slice(-n));
+}
+function safeNumber(v){const n=Number(v);return Number.isFinite(n)?n:null;}
 
-/* BYBIT DATA */
-async function bybitGet(path,params){
- let u=API+path+"?"+new URLSearchParams(params);
- let r=await fetch(u,{cache:"no-store"});
- if(!r.ok)throw Error("Bybit HTTP "+r.status);
- let j=await r.json();
- if(j.retCode!==0)throw Error(j.retMsg||"Bybit API error");
+async function fetchJSON(url){
+ const res=await fetch(url,{cache:"no-store"});
+ if(!res.ok) throw new Error("HTTP "+res.status);
+ const j=await res.json();
+ if(j.retCode!==0) throw new Error(j.retMsg||"Bybit API error");
  return j.result;
 }
-function parseKlines(result,tf){
- let ms=tf*60000,now=Date.now();
- let rows=(result.list||[]).map(r=>({time:Number(r[0]),open:Number(r[1]),high:Number(r[2]),low:Number(r[3]),close:Number(r[4]),volume:Number(r[5])})).sort((a,b)=>a.time-b.time);
- let closed=rows.filter(c=>c.time+ms<=now);
- let issues=[];
- for(let i=0;i<closed.length;i++){
-  let c=closed[i];
-  if(![c.time,c.open,c.high,c.low,c.close,c.volume].every(Number.isFinite))issues.push("Invalid numeric candle");
-  if(c.high<Math.max(c.open,c.close)||c.low>Math.min(c.open,c.close)||c.high<c.low)issues.push("Invalid OHLC values");
-  if(i&&c.time===closed[i-1].time)issues.push("Duplicate candle timestamp");
-  if(i&&c.time-closed[i-1].time>ms*1.5)issues.push("Missing candle interval");
+async function getKlines(symbol,interval){
+ const r=await fetchJSON(`${API}/v5/market/kline?category=linear&symbol=${symbol}&interval=${interval}&limit=${LIMIT}`);
+ const raw=r.list||[];
+ const parsed=raw.map(x=>({
+  time:Number(x[0]),open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5],turnover:+x[6]
+ })).filter(c=>Number.isFinite(c.time)&&[c.open,c.high,c.low,c.close,c.volume].every(Number.isFinite))
+ .sort((a,b)=>a.time-b.time);
+ const unique=[];
+ for(const c of parsed){
+  if(unique.length&&unique[unique.length-1].time===c.time) continue;
+  if(c.high<c.low||c.high<Math.max(c.open,c.close)||c.low>Math.min(c.open,c.close)) continue;
+  unique.push(c);
  }
- return {bars:closed,issues:[...new Set(issues)]};
+ const duration=Number(interval)*60*1000;
+ const now=Date.now();
+ return unique.filter(c=>c.time+duration<=now);
 }
-async function loadCandles(){
+async function getTicker(symbol){
+ const r=await fetchJSON(`${API}/v5/market/tickers?category=linear&symbol=${symbol}`);
+ return r.list?.[0]||null;
+}
+async function refresh(){
  if(state.busy)return;
  state.busy=true;
- let symbol=state.symbol,tf=state.tf,token=state.analysisToken;
+ $("refresh").disabled=true;
+ $("connection").textContent="FETCHING";
  try{
-  let r=await bybitGet("/v5/market/kline",{category:"linear",symbol,interval:INTERVALS[tf],limit:"1000"});
-  if(symbol!==state.symbol||tf!==state.tf||token!==state.analysisToken)return;
-  let parsed=parseKlines(r,tf);
-  state.candles=parsed.bars;
-  state.dataQuality=parsed.issues.length?parsed.issues.join("; "):"Data checks passed";
-  if(state.candles.length<80)throw Error("Not enough completed candles");
-  $("chartStatus").textContent=state.candles.length+" completed candles";
-  updateChart();
-  runPatternLab();
-  analyzeNewCompletedCandle();
-  $("connection").textContent="BYBIT CONNECTED";
-  $("connection").style.color="var(--green)";
-  $("lastUpdate").textContent="Updated "+new Date().toLocaleTimeString();
+  const symbol=$("symbol").value;
+  const results=await Promise.all([
+   getKlines(symbol,"5"),getKlines(symbol,"15"),
+   getKlines(symbol,"60"),getKlines(symbol,"240"),getTicker(symbol)
+  ]);
+  if(results[0].length<80) throw new Error("Not enough completed M5 candles.");
+  state.candles=results[0];state.m15=results[1];state.h1=results[2];state.h4=results[3];state.ticker=results[4];
+  $("connection").textContent="CONNECTED";
+  $("connection").className="pill good";
+  $("updated").textContent=new Date().toLocaleTimeString();
+  $("dataMessage").textContent=`Validated ${state.candles.length} completed M5 candles. Data sorted oldest to newest; unfinished candles excluded.`;
+  renderPrice();
+  analyse();
  }catch(e){
-  $("connection").textContent="FEED ERROR";$("connection").style.color="var(--red)";
-  $("chartStatus").textContent=e.message;state.reason="Data problem: "+e.message;
-  $("signalReason").textContent=state.reason;
- }finally{state.busy=false}
-}
-async function loadTicker(){
- let symbol=state.symbol;
- try{
-  let r=await bybitGet("/v5/market/tickers",{category:"linear",symbol});
-  if(symbol!==state.symbol)return;
-  let t=r.list&&r.list[0];if(!t)return;
-  state.price=Number(t.lastPrice);state.bid=Number(t.bid1Price);state.ask=Number(t.ask1Price);
-  state.spreadBps=state.bid>0&&state.ask>0&&state.price>0?(state.ask-state.bid)/state.price*10000:null;
-  $("price").textContent=priceFmt(state.price);
-  $("feed").textContent=state.spreadBps==null?"Spread unavailable":"Spread "+state.spreadBps.toFixed(2)+" bps";
-  monitorPaperTrade();renderSignalPanel();
- }catch(e){$("feed").textContent="Ticker update failed"}
-}
-function startFeed(){
- clearInterval(state.pollTimer);clearInterval(state.tickerTimer);
- state.busy=false;state.analysisToken++;
- loadCandles();loadTicker();
- state.pollTimer=setInterval(loadCandles,20000);
- state.tickerTimer=setInterval(loadTicker,2500);
+  $("connection").textContent="DATA ERROR";
+  $("connection").className="pill bad";
+  $("dataMessage").textContent=e.message;
+  log("Data error: "+e.message);
+ }finally{
+  state.busy=false;$("refresh").disabled=false;
+ }
 }
 
-/* INDICATORS */
-function ema(v,p){
- let out=Array(v.length).fill(NaN);if(v.length<p)return out;
- let k=2/(p+1),sum=0;for(let i=0;i<p;i++)sum+=v[i];
- let prev=sum/p;out[p-1]=prev;
- for(let i=p;i<v.length;i++){prev=v[i]*k+prev*(1-k);out[i]=prev}
- return out;
+function trendOf(cs){
+ const closes=cs.map(c=>c.close);
+ const e20=ema(closes,20),e50=ema(closes,50);
+ if(e20===null||e50===null)return "UNKNOWN";
+ const last=closes.at(-1);
+ if(e20>e50&&last>e20)return "BULLISH";
+ if(e20<e50&&last<e20)return "BEARISH";
+ return "MIXED";
 }
-function sma(v,p,end=v.length-1){if(end-p+1<0)return NaN;let s=0;for(let i=end-p+1;i<=end;i++)s+=v[i];return s/p}
-function atr(b,p=14){
- if(b.length<p+1)return NaN;let tr=[];
- for(let i=1;i<b.length;i++){let c=b[i],q=b[i-1];tr.push(Math.max(c.high-c.low,Math.abs(c.high-q.close),Math.abs(c.low-q.close)))}
- return sma(tr,p);
+function structureOf(cs){
+ if(cs.length<30)return "UNKNOWN";
+ const recent=cs.slice(-25);
+ const highs=recent.map(c=>c.high),lows=recent.map(c=>c.low);
+ const high=Math.max(...highs.slice(0,-3)),low=Math.min(...lows.slice(0,-3));
+ const last=cs.at(-1);
+ if(last.close>high)return "BULLISH BOS";
+ if(last.close<low)return "BEARISH BOS";
+ return "RANGE / NO BREAK";
 }
-function rsi(v,p=14){
- if(v.length<p+1)return 50;let g=0,l=0;
- for(let i=v.length-p;i<v.length;i++){let d=v[i]-v[i-1];if(d>0)g+=d;else l-=d}
- if(l===0)return 100;let rs=g/l;return 100-100/(1+rs);
-}
-function shape(c){
- let range=Math.max(c.high-c.low,1e-12),body=Math.abs(c.close-c.open),upper=c.high-Math.max(c.open,c.close),lower=Math.min(c.open,c.close)-c.low;
- return{range,body,upper,lower,bodyPct:body/range,upperPct:upper/range,lowerPct:lower/range,closePos:(c.close-c.low)/range};
-}
-function bull(c){return c.close>c.open}
-function bear(c){return c.close<c.open}
-function bh(c){return Math.max(c.open,c.close)}
-function bl(c){return Math.min(c.open,c.close)}
-function trendBefore(b,i){
- if(i<8)return"UNKNOWN";
- let old=b[i-7].close,now=b[i-1].close;
- if(now<old*.998)return"DOWN";
- if(now>old*1.002)return"UP";
- return"SIDEWAYS";
-}
-
-/* CANDLE TEACHING RULES */
-const LESSONS={
-"Hammer":["BUY","REVERSAL","Long lower wick shows rejection of lower prices after a decline.","Look for a completed close above the Hammer high, preferably at support or after a sell-side sweep.","A close below the Hammer low invalidates the setup."],
-"Inverted Hammer":["BUY","REVERSAL","Buyers pushed price higher during the candle, but the close did not prove control.","After a decline, wait for a completed close above its high and check market structure.","A break below its low invalidates the setup."],
-"Shooting Star":["SELL","REVERSAL","Long upper wick shows rejection of higher prices after an advance.","Look for a completed close below its low, preferably near resistance or after a buy-side sweep.","A close above its high invalidates the setup."],
-"Hanging Man":["SELL","REVERSAL","The long lower wick during an advance warns that sellers appeared.","Wait for a close below its low and bearish structure confirmation.","A break above its high invalidates the setup."],
-"Doji":["WAIT","NEUTRAL","Open and close are almost equal: the market shows indecision.","Do not trade the Doji alone. Wait for a range break and a separate setup.","A close back inside the Doji range means direction is unconfirmed."],
-"Dragonfly Doji":["BUY","REVERSAL","Price traded lower but returned near the open, showing rejection of lows.","Look for a close above its high at support after a decline.","A break below its low invalidates the idea."],
-"Gravestone Doji":["SELL","REVERSAL","Price traded higher but returned near the open, showing rejection of highs.","Look for a close below its low near resistance after an advance.","A break above its high invalidates the idea."],
-"Marubozu Bullish":["BUY","CONTINUATION","A large bullish body with small wicks shows strong buying pressure.","Do not chase an extended candle. Wait for a pullback or break-and-retest.","A close below the candle midpoint weakens the setup."],
-"Marubozu Bearish":["SELL","CONTINUATION","A large bearish body with small wicks shows strong selling pressure.","Avoid chasing the drop. Wait for a pullback or break-and-retest.","A close above the candle midpoint weakens the setup."],
-"Spinning Top":["WAIT","NEUTRAL","A small body with wicks on both sides shows two-way trading and indecision.","Wait for a completed break with structure and volume support.","A break without follow-through is not confirmation."],
-"Bullish Engulfing":["BUY","REVERSAL","The bullish body engulfs the previous bearish body, suggesting buyers took control.","Prefer after a decline at demand. Wait for a close above the formation high.","A break below the formation low invalidates the setup."],
-"Bearish Engulfing":["SELL","REVERSAL","The bearish body engulfs the previous bullish body, suggesting sellers took control.","Prefer after an advance at supply. Wait for a close below the formation low.","A break above the formation high invalidates the setup."],
-"Bullish Harami":["BUY","REVERSAL","A small body inside the prior large bearish body suggests selling pressure may be slowing.","Wait for a bullish close above the two-candle high at support.","A break below the formation low invalidates the setup."],
-"Bearish Harami":["SELL","REVERSAL","A small body inside the prior large bullish body suggests buying pressure may be slowing.","Wait for a bearish close below the two-candle low at resistance.","A break above the formation high invalidates the setup."],
-"Piercing Line":["BUY","REVERSAL","The bullish candle closes above the midpoint of the previous bearish body.","Look for a close above the formation high after a decline.","A break below the formation low invalidates the setup."],
-"Dark Cloud Cover":["SELL","REVERSAL","The bearish candle closes below the midpoint of the previous bullish body.","Look for a close below the formation low after an advance.","A break above the formation high invalidates the setup."],
-"Tweezer Bottom":["BUY","REVERSAL","Two nearby lows show repeated rejection of a similar price level.","Wait for a close above the two-candle high; check support and liquidity.","A break below the shared low invalidates the setup."],
-"Tweezer Top":["SELL","REVERSAL","Two nearby highs show repeated rejection of a similar price level.","Wait for a close below the two-candle low; check resistance.","A break above the shared high invalidates the setup."],
-"Bullish Kicker":["BUY","REVERSAL","A strong bearish candle is followed by a strong bullish displacement candle.","Require a close above the previous high and check the broader trend.","A break below the pattern low invalidates the setup."],
-"Bearish Kicker":["SELL","REVERSAL","A strong bullish candle is followed by a strong bearish displacement candle.","Require a close below the previous low and check the broader trend.","A break above the pattern high invalidates the setup."],
-"Morning Star":["BUY","REVERSAL","A large bearish candle, a small middle candle and a strong bullish candle suggest a shift in control.","Wait for a close above the three-candle formation high and bullish context.","A break below the formation low invalidates the setup."],
-"Evening Star":["SELL","REVERSAL","A large bullish candle, a small middle candle and a strong bearish candle suggest sellers are taking control.","Wait for a close below the formation low and bearish context.","A break above the formation high invalidates the setup."],
-"Morning Doji Star":["BUY","REVERSAL","A Doji between bearish and bullish candles highlights a possible reversal after a decline.","Wait for a close above the three-candle formation high.","A break below the formation low invalidates the setup."],
-"Evening Doji Star":["SELL","REVERSAL","A Doji between bullish and bearish candles highlights a possible reversal after an advance.","Wait for a close below the formation low.","A break above the formation high invalidates the setup."],
-"Three White Soldiers":["BUY","CONTINUATION","Three strong rising bullish candles show persistent buying pressure.","Avoid late entry. Wait for a pullback or fresh higher low.","A break below the three-candle low weakens the setup."],
-"Three Black Crows":["SELL","CONTINUATION","Three strong falling bearish candles show persistent selling pressure.","Avoid late entry. Wait for a pullback or fresh lower high.","A break above the three-candle high weakens the setup."],
-"Three Inside Up":["BUY","REVERSAL","A bullish Harami is followed by a bullish close beyond the first candle high.","The third candle confirms the pattern; check demand and higher-timeframe direction.","A break below the formation low invalidates the setup."],
-"Three Inside Down":["SELL","REVERSAL","A bearish Harami is followed by a bearish close below the first candle low.","The third candle confirms the pattern; check supply and higher-timeframe direction.","A break above the formation high invalidates the setup."],
-"Three Outside Up":["BUY","REVERSAL","A bullish engulfing is followed by another bullish close, reinforcing the reversal idea.","Check that the follow-through occurs near support and is not already extended.","A break below the formation low invalidates the setup."],
-"Three Outside Down":["SELL","REVERSAL","A bearish engulfing is followed by another bearish close, reinforcing the reversal idea.","Check that the follow-through occurs near resistance and is not already extended.","A break above the formation high invalidates the setup."],
-"Rising Three Methods":["BUY","CONTINUATION","A strong bullish candle, contained pullback and bullish expansion suggest trend continuation.","Wait for the expansion candle to close above the first candle high.","A break below the first candle low invalidates the setup."],
-"Falling Three Methods":["SELL","CONTINUATION","A strong bearish candle, contained pullback and bearish expansion suggest trend continuation.","Wait for the expansion candle to close below the first candle low.","A break above the first candle high invalidates the setup."],
-"Abandoned Baby Bullish":["BUY","REVERSAL","A rare three-candle reversal structure with a Doji isolated by gaps.","Crypto markets rarely form true gaps; treat this as educational unless a genuine gap exists.","A break below the formation low invalidates the setup."],
-"Abandoned Baby Bearish":["SELL","REVERSAL","A rare three-candle bearish reversal structure with a Doji isolated by gaps.","Crypto markets rarely form true gaps; require genuine gaps and bearish follow-through.","A break above the formation high invalidates the setup."],
-"Belt Hold Bullish":["BUY","REVERSAL","A strong bullish candle opens near its low and closes near its high.","Look for it after a decline and wait for a close above its high.","A break below its low invalidates the setup."],
-"Belt Hold Bearish":["SELL","REVERSAL","A strong bearish candle opens near its high and closes near its low.","Look for it after an advance and wait for a close below its low.","A break above its high invalidates the setup."],
-"Matching Low":["BUY","REVERSAL","Two bearish candles close near the same low, suggesting possible support.","Wait for a bullish close above the two-candle high.","A break below the matching lows invalidates the setup."],
-"Matching High":["SELL","REVERSAL","Two bullish candles close near the same high, suggesting possible resistance.","Wait for a bearish close below the two-candle low.","A break above the matching highs invalidates the setup."],
-"Stick Sandwich":["BUY","REVERSAL","A bearish candle is bracketed by bullish candles closing near the same level.","Wait for a close above the formation high and check support.","A break below the formation low invalidates the setup."],
-"Advance Block":["SELL","WARNING","Three bullish candles advance, but their bodies weaken, warning that buying momentum may be fading.","This is a warning, not a sell. Wait for bearish structure break and confirmation.","A new strong bullish close above the pattern high cancels the warning."],
-"Deliberation":["SELL","WARNING","A strong bullish advance followed by a smaller final candle can warn of slowing momentum.","Do not sell automatically. Wait for a bearish break and retest.","A fresh bullish expansion cancels the warning."],
-"Three Line Strike Bullish":["BUY","CONTINUATION","Three bearish candles are followed by a strong bullish candle that engulfs their move.","Require a close above the first candle high and confirm the broader trend.","A break below the strike candle low invalidates the setup."],
-"Three Line Strike Bearish":["SELL","CONTINUATION","Three bullish candles are followed by a strong bearish candle that engulfs their move.","Require a close below the first candle low and confirm the broader trend.","A break above the strike candle high invalidates the setup."],
-"Upside Gap Two Crows":["SELL","REVERSAL","A rare bearish reversal structure after an upward gap.","True gaps are uncommon in continuous crypto markets; require clear structure confirmation.","A break above the formation high invalidates the setup."],
-"Downside Tasuki Gap":["SELL","CONTINUATION","A bearish gap and partial bullish retracement can suggest continuation.","Only meaningful where a genuine gap exists; wait for bearish continuation.","A close above the gap area weakens the setup."],
-"Upside Tasuki Gap":["BUY","CONTINUATION","A bullish gap and partial bearish retracement can suggest continuation.","Only meaningful where a genuine gap exists; wait for bullish continuation.","A close below the gap area weakens the setup."],
-"On Neck":["SELL","CONTINUATION","A bullish retracement candle closes near the prior bearish low, suggesting sellers may remain in control.","Wait for a new close below the pattern low; check the existing downtrend.","A close above the formation high weakens the setup."],
-"In Neck":["SELL","CONTINUATION","A bullish candle retraces into the prior bearish candle but fails to recover much ground.","Wait for bearish continuation below the pattern low.","A close above the formation high weakens the setup."],
-"Thrusting Pattern":["SELL","CONTINUATION","A bullish candle pushes into the prior bearish body but fails to reach its midpoint.","Wait for a bearish continuation close; use trend context.","A close above the formation high weakens the setup."],
-"Hom ing Pigeon":["BUY","REVERSAL","A smaller bearish candle sits inside a larger bearish body, suggesting selling momentum may be slowing.","Wait for a bullish close above the formation high at support.","A break below the formation low invalidates the setup."]
-};
-
-function lesson(name){return LESSONS[name]||["WAIT","NEUTRAL","No teaching rule is available.","Wait for more evidence.","No defined invalidation level."]}
-function makeEvent(name,b,start,end){
- let part=b.slice(start,end+1),l=lesson(name);
- return{name,side:l[0],kind:l[1],meaning:l[2],action:l[3],invalidation:l[4],start,end,high:Math.max(...part.map(x=>x.high)),low:Math.min(...part.map(x=>x.low)),formedAt:b[end].time,status:"FORMED",confirmedAt:null,confirmationIndex:null,entry:null};
-}
-
-/* PATTERN RECOGNITION */
-function detectPatternsAt(b,i){
- if(i<1)return[];
- let out=[],c=b[i],p=b[i-1],s=shape(c),ps=shape(p),trend=trendBefore(b,i);
- const add=(name,n=1)=>out.push(makeEvent(name,b,i-n+1,i));
- if(s.bodyPct<=.36&&s.lower>=Math.max(s.body*1.8,s.range*.48)&&s.upper<=s.range*.22&&s.closePos>=.58){
-  if(trend==="DOWN")add("Hammer");else if(trend==="UP")add("Hanging Man");
+function getPattern(cs){
+ const n=cs.length;
+ if(n<5)return null;
+ const a=cs[n-1],b=cs[n-2],c=cs[n-3],d=cs[n-4];
+ const body=candleBody(a),r=range(a),uw=upperWick(a),lw=lowerWick(a);
+ const prevBody=candleBody(b);
+ const same=(x,y)=>Math.abs(x-y)/Math.max(Math.abs(x),Math.abs(y),1e-9)<.0015;
+ const inside=(x,y)=>Math.max(x.open,x.close)<Math.max(y.open,y.close)&&Math.min(x.open,x.close)>Math.min(y.open,y.close);
+ const out=(name,bias,why)=>({name,bias,why});
+ if(body/r<.035&&uw/r<.08&&lw/r<.08)return out("Four-Price Doji","WAIT","Almost no candle movement.");
+ if(doji(a)&&lw>r*.60&&uw<r*.12)return out("Dragonfly Doji","BULL","Long lower rejection wick.");
+ if(doji(a)&&uw>r*.60&&lw<r*.12)return out("Gravestone Doji","BEAR","Long upper rejection wick.");
+ if(doji(a)&&uw>r*.3&&lw>r*.3)return out("Long-Legged Doji","WAIT","Strong indecision.");
+ if(doji(a))return out("Doji","WAIT","Market indecision.");
+ if(body/r<.30&&uw>body*.7&&lw>body*.7)return out("Spinning Top","WAIT","Small body with two-sided rejection.");
+ if(body/r>.88&&uw<r*.08&&lw<r*.08)return out("Marubozu",bullish(a)?"BULL":"BEAR","Strong directional candle; avoid chasing.");
+ if(lw>body*2.2&&uw<body*.7&&body/r<.42){
+  if(cs.slice(-12,-1).at(-1).close>a.close){} 
+  return out("Hammer","BULL","Long lower wick; possible rejection, needs a later bullish close.");
  }
- if(s.bodyPct<=.38&&s.upper>=Math.max(s.body*1.8,s.range*.48)&&s.lower<=s.range*.22&&s.closePos<=.42){
-  if(trend==="DOWN")add("Inverted Hammer");else if(trend==="UP")add("Shooting Star");
- }
- if(s.bodyPct<=.09){
-  if(s.lowerPct>=.62&&s.upperPct<=.12)add("Dragonfly Doji");
-  else if(s.upperPct>=.62&&s.lowerPct<=.12)add("Gravestone Doji");
-  else add("Doji");
- }
- if(s.bodyPct>=.86){if(bull(c))add("Marubozu Bullish");if(bear(c))add("Marubozu Bearish")}
- if(s.bodyPct>.08&&s.bodyPct<=.30&&s.upperPct>=.20&&s.lowerPct>=.20)add("Spinning Top");
- if(s.bodyPct>=.72&&s.upperPct<.12&&s.lowerPct<.12){
-  if(bull(c)&&s.closePos>.9)add("Belt Hold Bullish");
-  if(bear(c)&&s.closePos<.1)add("Belt Hold Bearish");
- }
- if(bear(p)&&bull(c)&&bl(c)<=bl(p)&&bh(c)>=bh(p)&&s.body>ps.body*.85)add("Bullish Engulfing",2);
- if(bull(p)&&bear(c)&&bh(c)>=bh(p)&&bl(c)<=bl(p)&&s.body>ps.body*.85)add("Bearish Engulfing",2);
- if(bear(p)&&s.body<ps.body*.65&&bh(c)<=bh(p)&&bl(c)>=bl(p)&&bull(c))add("Bullish Harami",2);
- if(bull(p)&&s.body<ps.body*.65&&bh(c)<=bh(p)&&bl(c)>=bl(p)&&bear(c))add("Bearish Harami",2);
- if(bear(p)&&bull(c)&&c.close>=(p.open+p.close)/2&&c.close<p.open)add("Piercing Line",2);
- if(bull(p)&&bear(c)&&c.close<=(p.open+p.close)/2&&c.close>p.open)add("Dark Cloud Cover",2);
- let tol=Math.max((atr(b.slice(Math.max(0,i-20),i+1),10)||c.close*.001)*.12,c.close*.00015);
- if(bear(p)&&bull(c)&&Math.abs(p.low-c.low)<=tol)add("Tweezer Bottom",2);
- if(bull(p)&&bear(c)&&Math.abs(p.high-c.high)<=tol)add("Tweezer Top",2);
- if(bear(p)&&bull(c)&&ps.bodyPct>=.55&&s.bodyPct>=.65&&c.close>p.high)add("Bullish Kicker",2);
- if(bull(p)&&bear(c)&&ps.bodyPct>=.55&&s.bodyPct>=.65&&c.close<p.low)add("Bearish Kicker",2);
- if(Math.abs(p.close-c.close)<=tol&&bear(p)&&bear(c))add("Matching Low",2);
- if(Math.abs(p.close-c.close)<=tol&&bull(p)&&bull(c))add("Matching High",2);
- if(i>=2){
-  let a=b[i-2],m=p,as=shape(a),ms=shape(m),small=ms.bodyPct<=.38||ms.body<=as.body*.45;
-  if(bear(a)&&as.bodyPct>=.48&&small&&bull(c)&&c.close>(a.open+a.close)/2)add("Morning Star",3);
-  if(bull(a)&&as.bodyPct>=.48&&small&&bear(c)&&c.close<(a.open+a.close)/2)add("Evening Star",3);
-  if(bear(a)&&as.bodyPct>=.48&&ms.bodyPct<=.10&&bull(c)&&c.close>(a.open+a.close)/2)add("Morning Doji Star",3);
-  if(bull(a)&&as.bodyPct>=.48&&ms.bodyPct<=.10&&bear(c)&&c.close<(a.open+a.close)/2)add("Evening Doji Star",3);
-  if(bear(a)&&as.bodyPct>=.4&&bull(m)&&bh(m)<bh(a)&&bl(m)>bl(a)&&bull(c)&&c.close>a.high)add("Three Inside Up",3);
-  if(bull(a)&&as.bodyPct>=.4&&bear(m)&&bh(m)<bh(a)&&bl(m)>bl(a)&&bear(c)&&c.close<a.low)add("Three Inside Down",3);
-  if(bull(a)&&bull(m)&&bull(c)&&c.close>m.close&&m.close>a.close&&[a,m,c].every(x=>shape(x).bodyPct>.45))add("Three White Soldiers",3);
-  if(bear(a)&&bear(m)&&bear(c)&&c.close<m.close&&m.close<a.close&&[a,m,c].every(x=>shape(x).bodyPct>.45))add("Three Black Crows",3);
-  if(bear(a)&&bull(m)&&bh(m)>=bh(a)&&bl(m)<=bl(a)&&bull(c)&&c.close>m.close)add("Three Outside Up",3);
-  if(bull(a)&&bear(m)&&bh(m)>=bh(a)&&bl(m)<=bl(a)&&bear(c)&&c.close<m.close)add("Three Outside Down",3);
-  if(bull(a)&&bear(m)&&bear(c)&&Math.abs(a.close-c.close)<=tol)add("Stick Sandwich",3);
-  if(bear(a)&&bull(m)&&Math.abs(a.low-m.low)<=tol&&bull(c)&&c.close>Math.max(a.high,m.high))add("Three Line Strike Bullish",3);
-  if(bull(a)&&bear(m)&&Math.abs(a.high-m.high)<=tol&&bear(c)&&c.close<Math.min(a.low,m.low))add("Three Line Strike Bearish",3);
-  if(bear(a)&&bear(m)&&bull(c)&&c.close>m.close&&c.close<a.open&&c.close<a.close+(a.open-a.close)*.5)add("Thrusting Pattern",3);
-  if(bear(a)&&bear(m)&&bull(c)&&c.close<=a.close+Math.abs(a.open-a.close)*.2)add("On Neck",3);
-  if(bear(a)&&bear(m)&&bull(c)&&c.close>a.close&&c.close<(a.open+a.close)/2)add("In Neck",3);
- }
- if(i>=2){
-  let a=b[i-2],m=b[i-1],z=c,sa=shape(a),sm=shape(m),sz=shape(z);
-  if(bull(a)&&bull(m)&&bull(z)&&sa.bodyPct>.5&&sm.body<sa.body*.75&&sz.body<sm.body)add("Advance Block",3);
-  if(bull(a)&&bull(m)&&bull(z)&&sa.bodyPct>.55&&sm.bodyPct<.35&&sz.bodyPct<.2)add("Deliberation",3);
- }
- if(i>=4){
-  let a=b[i-4],mid=b.slice(i-3,i),z=b[i],as=shape(a),zs=shape(z);
-  let contained=mid.every(x=>x.high<a.high&&x.low>a.low);
-  if(bull(a)&&as.bodyPct>=.55&&contained&&mid.every(bear)&&bull(z)&&z.close>a.high&&zs.bodyPct>=.45)add("Rising Three Methods",5);
-  if(bear(a)&&as.bodyPct>=.55&&contained&&mid.every(bull)&&bear(z)&&z.close<a.low&&zs.bodyPct>=.45)add("Falling Three Methods",5);
- }
- return out;
-}
-
-function buildEvents(b){
- let events=[];
- for(let i=1;i<b.length;i++)events.push(...detectPatternsAt(b,i));
- return events;
-}
-function getContext(e,b){
- let prior=b.slice(Math.max(0,e.end-24),e.end);
- if(!prior.length)return{nearSupport:false,nearResistance:false,support:null,resistance:null};
- let av=atr(b.slice(Math.max(0,e.end-20),e.end+1),14)||b[e.end].close*.002;
- let support=Math.min(...prior.map(x=>x.low)),resistance=Math.max(...prior.map(x=>x.high));
- return{nearSupport:e.low<=support+av*.8,nearResistance:e.high>=resistance-av*.8,support,resistance,atr:av};
-}
-function confirmEvent(e,b,confirmationIndex){
- let c=b[confirmationIndex];
- if(!c||confirmationIndex<=e.end)return false;
- if(e.side==="BUY")return c.close>e.high&&c.close>c.open;
- if(e.side==="SELL")return c.close<e.low&&c.close<c.open;
- return false;
-}
-
-/* LIVE CONFIRMATION: only the newest completed candle can confirm an earlier pattern.
-   It never looks at future candles to generate a live signal. */
-function liveConfirmedPatterns(b){
- let idx=b.length-1,found=[];
- for(let i=Math.max(1,idx-4);i<idx;i++){
-  for(let e of detectPatternsAt(b,i)){
-   if(e.side!=="WAIT"&&e.side!=="BUY"&&e.side!=="SELL")continue;
-   if(confirmEvent(e,b,idx)){
-    e.status="CONFIRMED";e.confirmedAt=b[idx].time;e.confirmationIndex=idx;e.entry=b[idx].close;
-    found.push(e);
-   }
-  }
- }
- return found;
-}
-function runPatternLab(){
- let b=state.candles;if(b.length<30)return;
- let events=buildEvents(b),idx=b.length-1;
- let recent=events.filter(e=>e.end>=idx-7).slice(-15).reverse();
- state.patternEvents=events;
- $("recentPatterns").innerHTML=recent.map(e=>{
-  let ctx=getContext(e,b),where=ctx.nearSupport?"Near support":ctx.nearResistance?"Near resistance":"No nearby extreme";
-  return`<tr><td><b>${escapeHTML(e.name)}</b></td><td class="${e.side==="BUY"?"buy":e.side==="SELL"?"sell":"wait"}">${e.side}</td><td>${where}</td><td>${escapeHTML(e.action)}</td><td>FORMED — awaiting later candle</td></tr>`;
- }).join("")||'<tr><td colspan="5">No named pattern in the latest candles.</td></tr>';
- let latest=recent[0];
- if(latest){
-  let ctx=getContext(latest,b);
-  $("patternTeacher").innerHTML=`<div class="pattern-name">${escapeHTML(latest.name)}</div>
-  <span class="tag ${latest.side==="BUY"?"good":latest.side==="SELL"?"bad":"warn"}">${latest.side} LESSON</span>
-  <span class="tag">${latest.kind}</span>
-  <p><b>What it means:</b> ${escapeHTML(latest.meaning)}</p>
-  <p><b>What the bot should do:</b> ${escapeHTML(latest.action)}</p>
-  <p><b>Context:</b> ${ctx.nearSupport?"Near recent support.":ctx.nearResistance?"Near recent resistance.":"Not near recent 24-candle extremes."}</p>
-  <p><b>Pattern high:</b> ${priceFmt(latest.high)} · <b>Pattern low:</b> ${priceFmt(latest.low)}</p>
-  <div class="statusbox">This pattern has formed, but it is not a trade yet. The bot must wait for a separate completed candle to confirm it.</div>`;
- }else{
-  $("patternTeacher").innerHTML='<span class="tag warn">No recent pattern detected</span><p class="small">The engine will not invent a pattern. It will wait for a recognised candle formation.</p>';
- }
- state.patternStudy=buildStudy(b,events);
- renderStudy(state.patternStudy);
- renderLibrary();
-}
-function buildStudy(b,events){
- let map={};
- for(let e of events){
-  if(e.side!=="BUY"&&e.side!=="SELL")continue;
-  let confirm=null;
-  for(let k=e.end+1;k<Math.min(b.length,e.end+5);k++){
-   if(e.side==="BUY"&&b[k].close<e.low)break;
-   if(e.side==="SELL"&&b[k].close>e.high)break;
-   if(confirmEvent(e,b,k)){confirm=k;break}
-  }
-  if(confirm===null)continue;
-  let risk=e.side==="BUY"?b[confirm].close-e.low:e.high-b[confirm].close;
-  if(risk<=0)continue;
-  let stop=e.side==="BUY"?e.low:e.high,target=e.side==="BUY"?b[confirm].close+1.5*risk:b[confirm].close-1.5*risk;
-  let outcome="PENDING";
-  for(let k=confirm+1;k<Math.min(b.length,confirm+13);k++){
-   let q=b[k],sh=e.side==="BUY"?q.low<=stop:q.high>=stop,th=e.side==="BUY"?q.high>=target:q.low<=target;
-   if(sh){outcome="LOSS";break}if(th){outcome="WIN";break}
-  }
-  if(outcome==="PENDING"&&b.length-confirm>12)outcome="TIMEOUT";
-  let r=map[e.name]||(map[e.name]={name:e.name,side:e.side,confirmed:0,wins:0,losses:0,timeouts:0,pending:0});
-  r.confirmed++;r[outcome.toLowerCase()]++;
- }
- return Object.values(map).sort((a,b)=>b.confirmed-a.confirmed);
-}
-function renderStudy(rows){
- let totals=rows.reduce((a,r)=>({n:a.n+r.confirmed,w:a.w+r.wins,l:a.l+r.losses,p:a.p+r.pending}),{n:0,w:0,l:0,p:0});
- $("studySamples").textContent=totals.n;$("studyWins").textContent=totals.w;$("studyLosses").textContent=totals.l;$("studyPending").textContent=totals.p;
- $("studyRate").textContent=totals.w+totals.l?(totals.w/(totals.w+totals.l)*100).toFixed(1)+"%":"--";
- $("patternStats").innerHTML=rows.map(r=>`<tr><td>${escapeHTML(r.name)}</td><td class="${r.side==="BUY"?"buy":"sell"}">${r.side}</td><td>${r.confirmed}</td><td>${r.wins}</td><td>${r.losses}</td><td>${r.timeouts}</td><td>${r.pending}</td><td>${r.wins+r.losses?(r.wins/(r.wins+r.losses)*100).toFixed(1)+"%":"--"}</td></tr>`).join("")||'<tr><td colspan="8">No confirmed samples in loaded history.</td></tr>';
-}
-function renderLibrary(){
- $("patternLibrary").innerHTML='<table><thead><tr><th>Pattern</th><th>Lesson</th><th>Meaning</th><th>Action instruction</th><th>Invalidation</th></tr></thead><tbody>'+
- Object.keys(LESSONS).map(n=>{let l=LESSONS[n];return`<tr><td><b>${escapeHTML(n)}</b></td><td class="${l[0]==="BUY"?"buy":l[0]==="SELL"?"sell":"wait"}">${l[0]} · ${l[1]}</td><td>${escapeHTML(l[2])}</td><td>${escapeHTML(l[3])}</td><td>${escapeHTML(l[4])}</td></tr>`}).join("")+'</tbody></table>';
-}
-
-/* STRUCTURE AND MARKET CONTEXT */
-function pivots(b,left=3,right=3){
- let highs=[],lows=[];
- for(let i=left;i<b.length-right;i++){
-  let h=true,l=true;
-  for(let j=i-left;j<=i+right;j++){if(j===i)continue;if(b[j].high>=b[i].high)h=false;if(b[j].low<=b[i].low)l=false}
-  if(h)highs.push({index:i,price:b[i].high});if(l)lows.push({index:i,price:b[i].low});
- }
- return{highs,lows};
-}
-function structure(b){
- let recent=b.slice(-120),p=pivots(recent),hs=p.highs,ls=p.lows;
- let ph=hs.length?hs[hs.length-1].price:null,pl=ls.length?ls[ls.length-1].price:null;
- let prevH=hs.length>1?hs[hs.length-2].price:null,prevL=ls.length>1?ls[ls.length-2].price:null;
- let c=b[b.length-1],trend="RANGE",event="No confirmed break";
- if(ph&&c.close>ph){trend="BULLISH";event="Bullish BOS"}
- else if(pl&&c.close<pl){trend="BEARISH";event="Bearish BOS"}
- else if(ph&&prevH&&pl&&prevL){if(ph>prevH&&pl>prevL)trend="BULLISH";if(ph<prevH&&pl<prevL)trend="BEARISH"}
- return{trend,event,high:ph,low:pl};
-}
-function sweep(b){
- let c=b[b.length-1],prev=b.slice(-13,-1),sh=shape(c);
- if(!prev.length)return{bull:false,bear:false};
- let lo=Math.min(...prev.map(x=>x.low)),hi=Math.max(...prev.map(x=>x.high));
- return{bull:c.low<lo&&c.close>lo&&sh.lower>sh.body*1.05&&c.close>c.open,bear:c.high>hi&&c.close<hi&&sh.upper>sh.body*1.05&&c.close<c.open,lo,hi};
-}
-function fvg(b){
- for(let i=b.length-1;i>=Math.max(2,b.length-40);i--){
-  let a=b[i-2],c=b[i];if(c.low>a.high)return{side:"BULLISH",low:a.high,high:c.low};
-  if(c.high<a.low)return{side:"BEARISH",low:c.high,high:a.low};
- }
+ if(uw>body*2.2&&lw<body*.7&&body/r<.42)return out("Shooting Star","BEAR","Long upper wick; possible rejection, needs a later bearish close.");
+ if(body/r<.42&&lw>body*2&&uw<body)return out("Hanging Man / Inverted Hammer","WAIT","Shape depends on preceding trend; context decides.");
+ if(bearish(b)&&bullish(a)&&a.open<=b.close&&a.close>=b.open)return out("Bullish Engulfing","BULL","Bullish body engulfs prior bearish body.");
+ if(bullish(b)&&bearish(a)&&a.open>=b.close&&a.close<=b.open)return out("Bearish Engulfing","BEAR","Bearish body engulfs prior bullish body.");
+ if(bearish(b)&&bullish(a)&&inside(a,b))return out("Bullish Harami","BULL","Small body inside prior bearish body.");
+ if(bullish(b)&&bearish(a)&&inside(a,b))return out("Bearish Harami","BEAR","Small body inside prior bullish body.");
+ if(bearish(b)&&doji(a)&&inside(a,b))return out("Bullish Harami Cross","BULL","Doji inside bearish body.");
+ if(bullish(b)&&doji(a)&&inside(a,b))return out("Bearish Harami Cross","BEAR","Doji inside bullish body.");
+ if(bearish(b)&&bullish(a)&&a.open<b.low&&a.close>(b.open+b.close)/2&&a.close<b.open)return out("Piercing Line","BULL","Bullish close pierces prior bearish body.");
+ if(bullish(b)&&bearish(a)&&a.open>b.high&&a.close<(b.open+b.close)/2&&a.close>b.open)return out("Dark Cloud Cover","BEAR","Bearish close cuts into prior bullish body.");
+ if(bearish(c)&&body/range(c)>.45&&candleBody(b)<candleBody(c)*.45&&bullish(a)&&a.close>(c.open+c.close)/2)return out("Morning Star","BULL","Three-candle bullish reversal structure.");
+ if(bullish(c)&&candleBody(b)<candleBody(c)*.45&&bearish(a)&&a.close<(c.open+c.close)/2)return out("Evening Star","BEAR","Three-candle bearish reversal structure.");
+ if(bearish(c)&&doji(b)&&bullish(a)&&a.close>(c.open+c.close)/2)return out("Morning Doji Star","BULL","Doji-based bullish reversal structure.");
+ if(bullish(c)&&doji(b)&&bearish(a)&&a.close<(c.open+c.close)/2)return out("Evening Doji Star","BEAR","Doji-based bearish reversal structure.");
+ if(bullish(c)&&bullish(b)&&bullish(a)&&a.close>b.close&&b.close>c.close&&[a,b,c].every(x=>candleBody(x)/range(x)>.5))return out("Three White Soldiers","BULL","Three advancing bullish candles.");
+ if(bearish(c)&&bearish(b)&&bearish(a)&&a.close<b.close&&b.close<c.close&&[a,b,c].every(x=>candleBody(x)/range(x)>.5))return out("Three Black Crows","BEAR","Three advancing bearish candles.");
+ if(bearish(c)&&bullish(b)&&inside(b,c)&&bullish(a)&&a.close>c.open)return out("Three Inside Up","BULL","Harami followed by bullish break.");
+ if(bullish(c)&&bearish(b)&&inside(b,c)&&bearish(a)&&a.close<c.open)return out("Three Inside Down","BEAR","Harami followed by bearish break.");
+ if(bearish(b)&&bullish(a)&&a.close>b.open&&bullish(c))return out("Three Outside Up","BULL","Engulfing-like bullish follow-through.");
+ if(bullish(b)&&bearish(a)&&a.close<b.open&&bearish(c))return out("Three Outside Down","BEAR","Engulfing-like bearish follow-through.");
+ if(same(a.low,b.low)&&lw>body)return out("Tweezer Bottom","BULL","Repeated low rejection.");
+ if(same(a.high,b.high)&&uw>body)return out("Tweezer Top","BEAR","Repeated high rejection.");
+ if(body/r<.45&&uw>body&&a.close>a.open)return out("Bullish Belt Hold","BULL","Bullish candle with limited lower wick.");
+ if(body/r<.45&&lw>body&&a.close<a.open)return out("Bearish Belt Hold","BEAR","Bearish candle with limited upper wick.");
+ if(bullish(c)&&body/range(c)>.65&&bearish(b)&&candleBody(b)<candleBody(c)*.6&&bearish(a)&&a.close>c.open)return out("Rising Three Methods","BULL","Possible bullish continuation pause.");
+ if(bearish(c)&&candleBody(c)/range(c)>.65&&bullish(b)&&candleBody(b)<candleBody(c)*.6&&bullish(a)&&a.close<c.open)return out("Falling Three Methods","BEAR","Possible bearish continuation pause.");
+ if(bearish(a)&&uw>body*1.2)return out("Upper-Wick Rejection","BEAR","Price rejected higher levels.");
+ if(bullish(a)&&lw>body*1.2)return out("Lower-Wick Rejection","BULL","Price rejected lower levels.");
  return null;
 }
-function orderBlock(b){
- for(let i=b.length-2;i>=Math.max(1,b.length-35);i--){
-  let a=b[i],n=b[i+1],av=atr(b.slice(Math.max(0,i-15),i+1),10);
-  if(!av||Math.abs(n.close-n.open)<av*1.4)continue;
-  if(bear(a)&&bull(n))return{side:"BULLISH",low:a.low,high:a.high};
-  if(bull(a)&&bear(n))return{side:"BEARISH",low:a.low,high:a.high};
- }
+function marketRegime(cs){
+ const a=atr(cs,14);
+ if(!a)return {name:"UNKNOWN",chop:true,spike:false,atr:null};
+ const last=cs.at(-1),closes=cs.slice(-25).map(c=>c.close);
+ const travel=Math.abs(closes.at(-1)-closes[0]);
+ const total=sum(cs.slice(-24).map(c=>c.high-c.low));
+ const efficiency=total?travel/total:0;
+ const avgRange=avg(cs.slice(-30).map(range));
+ const spike=range(last)>avgRange*2.5;
+ const chop=efficiency<.16;
+ return {name:spike?"VOLATILITY SPIKE":chop?"CHOP / RANGE":efficiency>.42?"TRENDING":"MIXED",chop,spike,atr:a,efficiency};
+}
+function liquidityLevels(cs){
+ const prior=cs.slice(-25,-1);
+ return {high:Math.max(...prior.map(c=>c.high)),low:Math.min(...prior.map(c=>c.low))};
+}
+function detectSweep(cs){
+ if(cs.length<30)return null;
+ const levels=liquidityLevels(cs);
+ const last=cs.at(-1),prev=cs.slice(-8,-1);
+ const low=Math.min(...prev.map(c=>c.low)),high=Math.max(...prev.map(c=>c.high));
+ if(last.low<low&&last.close>low)return {side:"BUY",level:low,bar:last.time};
+ if(last.high>high&&last.close<high)return {side:"SELL",level:high,bar:last.time};
  return null;
 }
-function nearZone(px,z,av){return!!z&&!!av&&px>=z.low-av*.25&&px<=z.high+av*.25}
-async function getHTF(){
- let defs=[{key:"m15",tf:15},{key:"h1",tf:60},{key:"h4",tf:240}];
- let rs=await Promise.all(defs.map(d=>bybitGet("/v5/market/kline",{category:"linear",symbol:state.symbol,interval:String(d.tf),limit:"300"})));
- let out={};
- defs.forEach((d,i)=>{
-  let parsed=parseKlines(rs[i],d.tf),b=parsed.bars;
-  if(b.length<55){out[d.key]="UNKNOWN";return}
-  let c=b.map(x=>x.close),f=ema(c,20).at(-1),s=ema(c,50).at(-1);
-  out[d.key]=c.at(-1)>f&&f>s?"BULLISH":c.at(-1)<f&&f<s?"BEARISH":"NEUTRAL";
+function stagedSetup(cs){
+ const n=cs.length;
+ const recent=cs.slice(-40);
+ const a=atr(cs,14);
+ if(!a)return null;
+ const sweep=detectSweep(cs);
+ if(!sweep)return null;
+ const start=Math.max(0,n-8);
+ const later=cs.slice(start);
+ const sweepIndex=cs.findIndex(c=>c.time===sweep.bar);
+ if(sweepIndex<0||sweepIndex>=n-2)return null;
+ const after=cs.slice(sweepIndex+1);
+ if(after.length<2)return null;
+ const prior=cs.slice(Math.max(0,sweepIndex-8),sweepIndex);
+ if(!prior.length)return null;
+ const last=cs.at(-1);
+ const pivotHigh=Math.max(...prior.map(c=>c.high));
+ const pivotLow=Math.min(...prior.map(c=>c.low));
+ const mss=sweep.side==="BUY"?after.some(c=>c.close>pivotHigh):after.some(c=>c.close<pivotLow);
+ if(!mss)return {side:sweep.side,stage:"SWEEP",sweep,mss:false,displacement:false,retest:false};
+ const displacement=after.some(c=>candleBody(c)>a*1.15&&(sweep.side==="BUY"?bullish(c):bearish(c)));
+ if(!displacement)return {side:sweep.side,stage:"MSS",sweep,mss:true,displacement:false,retest:false};
+ const impulse=after.filter(c=>candleBody(c)>a*1.15&&(sweep.side==="BUY"?bullish(c):bearish(c))).at(-1);
+ if(!impulse)return null;
+ const retested=after.slice(-3).some(c=>{
+  const zoneLow=Math.min(impulse.open,impulse.close),zoneHigh=Math.max(impulse.open,impulse.close);
+  const touched=c.low<=zoneHigh&&c.high>=zoneLow;
+  const held=sweep.side==="BUY"?c.close>zoneLow:c.close<zoneHigh;
+  return touched&&held;
  });
- return out;
+ return {side:sweep.side,stage:retested?"RETEST": "DISPLACEMENT",sweep,mss:true,displacement:true,retest:retested,impulse};
 }
-
-/* DECISION ENGINE */
-function scoreMarket(b,htf){
- let closes=b.map(x=>x.close),c=b[b.length-1],e20=ema(closes,20).at(-1),e50=ema(closes,50).at(-1),e20p=ema(closes,20).at(-2),rv=rsi(closes),av=atr(b),st=structure(b),sw=sweep(b),z=fvg(b),ob=orderBlock(b),sh=shape(c),avg=sma(b.map(x=>x.volume),20),vr=avg?c.volume/avg:1;
- let buy=0,sell=0,wb=[],ws=[];
- if(c.close>e20&&e20>e50){buy+=14;wb.push("EMA trend bullish")}
- if(c.close<e20&&e20<e50){sell+=14;ws.push("EMA trend bearish")}
- if(e20>e20p){buy+=4;wb.push("EMA20 rising")}
- if(e20<e20p){sell+=4;ws.push("EMA20 falling")}
- if(rv>=52&&rv<=68){buy+=7;wb.push("RSI bullish momentum")}
- if(rv<=48&&rv>=32){sell+=7;ws.push("RSI bearish momentum")}
- if(st.trend==="BULLISH"){buy+=13;wb.push("Bullish market structure")}
- if(st.trend==="BEARISH"){sell+=13;ws.push("Bearish market structure")}
- if(sw.bull){buy+=14;wb.push("Sell-side liquidity sweep")}
- if(sw.bear){sell+=14;ws.push("Buy-side liquidity sweep")}
- if(bull(c)&&sh.closePos>.72&&sh.bodyPct>.4){buy+=6;wb.push("Strong bullish close")}
- if(bear(c)&&sh.closePos<.28&&sh.bodyPct>.4){sell+=6;ws.push("Strong bearish close")}
- if(vr>1.25&&bull(c)){buy+=6;wb.push("Volume supports buyers")}
- if(vr>1.25&&bear(c)){sell+=6;ws.push("Volume supports sellers")}
- let bv=[htf.m15,htf.h1,htf.h4].filter(x=>x==="BULLISH").length,sv=[htf.m15,htf.h1,htf.h4].filter(x=>x==="BEARISH").length;
- if(bv>=2){buy+=10;wb.push("Higher-timeframe bullish majority")}
- if(sv>=2){sell+=10;ws.push("Higher-timeframe bearish majority")}
- if(z&&z.side==="BULLISH"&&nearZone(c.close,z,av)){buy+=4;wb.push("Near bullish FVG estimate")}
- if(z&&z.side==="BEARISH"&&nearZone(c.close,z,av)){sell+=4;ws.push("Near bearish FVG estimate")}
- if(ob&&ob.side==="BULLISH"&&nearZone(c.close,ob,av)){buy+=4;wb.push("Near bullish OB estimate")}
- if(ob&&ob.side==="BEARISH"&&nearZone(c.close,ob,av)){sell+=4;ws.push("Near bearish OB estimate")}
- return{buy:Math.min(100,buy),sell:Math.min(100,sell),wb,ws,rv,av,e20,e50,st,sw,z,ob,vr,bv,sv};
+function spreadRatio(t){
+ const bid=+t?.bid1Price,ask=+t?.ask1Price;
+ if(!(bid>0&&ask>0&&ask>=bid))return null;
+ return (ask-bid)/((ask+bid)/2);
 }
-function makePlan(side,b,s,reason,pat){
- let c=b[b.length-1],entry=c.close,av=s.av;if(!av||!Number.isFinite(av))return null;
- let structural=side==="BUY"?pat.low:pat.high,atrStop=side==="BUY"?entry-av*1.35:entry+av*1.35;
- let sl=side==="BUY"?Math.min(structural,atrStop):Math.max(structural,atrStop);
- if(side==="BUY"&&sl>=entry)sl=atrStop;if(side==="SELL"&&sl<=entry)sl=atrStop;
- let risk=Math.abs(entry-sl);if(!risk||risk/entry>.04)return null;
- return{id:state.symbol+"-"+state.tf+"-"+c.time+"-"+side,symbol:state.symbol,tf:state.tf,side,entry,sl,tp1:side==="BUY"?entry+risk:entry-risk,tp2:side==="BUY"?entry+2*risk:entry-2*risk,tp3:side==="BUY"?entry+3*risk:entry-3*risk,createdAt:Date.now(),createdCandle:c.time,barsAlive:0,lastCountedCandle:c.time,oppositeCount:0,score:side==="BUY"?s.buy:s.sell,reason,pattern:pat.name,status:"ACTIVE"};
-}
-function closePlan(status){
- if(!state.plan)return;
- let all=readJSON(STORE.plan,{});all[marketKey()]={...state.plan,status,closedAt:Date.now()};saveJSON(STORE.plan,all);state.plan=null;persistPlan();
-}
-function updatePlan(c,s){
- let p=state.plan;if(!p||p.lastCountedCandle===c.time)return;
- p.lastCountedCandle=c.time;p.barsAlive++;
- let stop=p.side==="BUY"?c.close<=p.sl:c.close>=p.sl;
- if(stop){closePlan("INVALIDATED");return}
- if(p.barsAlive>=Number(state.settings.expiry)){closePlan("EXPIRED");return}
- let opp=p.side==="BUY"?s.sell:s.buy,same=p.side==="BUY"?s.buy:s.sell;
- p.oppositeCount=opp>=state.settings.threshold&&opp>same+12?p.oppositeCount+1:0;
- if(p.oppositeCount>=2){closePlan("OPPOSITE CONFIRMED");return}
- persistPlan();
-}
-function analyzeNewCompletedCandle(){
- if(state.candles.length<80)return;
- let c=state.candles.at(-1);
- if(state.lastProcessed===c.time)return;
- state.lastProcessed=c.time;
- processAnalysis(c.time);
-}
-async function processAnalysis(time){
- let b=state.candles.slice(),symbol=state.symbol,tf=state.tf,token=++state.analysisToken;
- try{
-  if(state.dataQuality!=="Data checks passed")throw Error("Data integrity warning: "+state.dataQuality);
-  let htf=await getHTF();
-  if(token!==state.analysisToken||symbol!==state.symbol||tf!==state.tf||state.candles.at(-1).time!==time)return;
-  state.htf=htf;
-  let s=scoreMarket(b,htf);
-  state.scores={buy:s.buy,sell:s.sell};
-  updatePlan(b.at(-1),s);
-  let confirmed=liveConfirmedPatterns(b);
-  let buys=confirmed.filter(x=>x.side==="BUY"),sells=confirmed.filter(x=>x.side==="SELL");
-  let buyPattern=buys[0]||null,sellPattern=sells[0]||null;
-  let threshold=Number(state.settings.threshold),spreadOK=state.spreadBps!==null&&state.spreadBps<=Number(state.settings.maxSpread);
-  let candidate=null,reason="WAIT: no pattern has completed its confirmation step.";
-  if(buyPattern&&sellPattern){reason="Conflicting candle confirmations. WAIT until direction becomes clear."}
-  else if(buyPattern&&s.buy>=threshold&&s.buy>s.sell+12&&s.bv>=1){candidate="BUY";reason=s.wb.join(" • ")}
-  else if(sellPattern&&s.sell>=threshold&&s.sell>s.buy+12&&s.sv>=1){candidate="SELL";reason=s.ws.join(" • ")}
-  if(state.plan){reason="Locked "+state.plan.side+" plan. One candle cannot reverse it. The plan needs invalidation, expiry or two strong opposite completed candles."}
-  else if(candidate&&!spreadOK){reason=state.spreadBps===null?"Pattern confirmed, but spread is unavailable. Entry blocked.":"Pattern confirmed, but spread exceeds your limit. Entry blocked."}
-  else if(candidate){
-   let pat=candidate==="BUY"?buyPattern:sellPattern,ctx=getContext(pat,b);
-   let location=pat.kind!=="REVERSAL"||(candidate==="BUY"?ctx.nearSupport||s.sw.bull||s.st.trend==="BULLISH":ctx.nearResistance||s.sw.bear||s.st.trend==="BEARISH");
-   if(!location)reason="Pattern confirmed, but its market location is poor. WAIT.";
-   else{
-    let plan=makePlan(candidate,b,s,reason,pat);
-    if(plan){state.plan=plan;persistPlan();addSignal(candidate,plan.entry,plan.sl,reason,plan.score,pat.name);reason="Confirmed "+pat.name+". Pattern lesson, confirmation, context and evidence checks passed. Paper plan created."}
-    else reason="Pattern confirmed, but stop distance is invalid or too wide. WAIT.";
-   }
+function buildDecision(){
+ const cs=state.candles, last=cs.at(-1),closes=cs.map(c=>c.close);
+ const t15=trendOf(state.m15),t60=trendOf(state.h1),t240=trendOf(state.h4);
+ const trend5=trendOf(cs),structure=structureOf(cs),regime=marketRegime(cs);
+ const pattern=getPattern(cs),setup=stagedSetup(cs);
+ const levels=liquidityLevels(cs),price=state.ticker?+state.ticker.lastPrice:last.close;
+ const spread=spreadRatio(state.ticker);
+ const fee=Number($("feePct").value)/100;
+ const spreadOkay=spread!==null&&spread<.001;
+ const cost=spread===null?null:spread+fee*2;
+ const avgVol=avg(cs.slice(-30).map(c=>c.volume));
+ const volRatio=avgVol?last.volume/avgVol:1;
+ const e20=ema(closes,20),e50=ema(closes,50);
+ const alignBuy=[t15,t60,t240].filter(x=>x==="BULLISH").length;
+ const alignSell=[t15,t60,t240].filter(x=>x==="BEARISH").length;
+ const bullStructure=structure==="BULLISH BOS";
+ const bearStructure=structure==="BEARISH BOS";
+ const bullPattern=pattern?.bias==="BULL";
+ const bearPattern=pattern?.bias==="BEAR";
+ const side=setup?.side;
+ let score=0,reason="No complete setup. Wait for clearer evidence.";
+ let decision="WAIT",stage=setup?.stage||"NO SETUP";
+ const filters=[];
+ if(regime.chop)filters.push("Choppy range");
+ if(regime.spike)filters.push("Volatility spike");
+ if(!spreadOkay)filters.push("Spread unavailable or too wide");
+ if(cost!==null&&cost>.0025)filters.push("High estimated trading cost");
+ if(!state.m15.length||!state.h1.length||!state.h4.length)filters.push("Higher-timeframe data missing");
+ const aligned=side==="BUY"?alignBuy:alignSell;
+ if(side&&setup.retest){
+  score=35+aligned*10+(side==="BUY"?(bullStructure?10:0):(bearStructure?10:0))+
+   (side==="BUY"?(bullPattern?5:0):(bearPattern?5:0));
+  if(trend5===(side==="BUY"?"BULLISH":"BEARISH"))score+=8;
+  if(volRatio>1.1)score+=4;
+  score=clamp(score,0,95);
+  const opposing=side==="BUY"?alignSell:alignBuy;
+  const trendConflict=opposing>=2;
+  if(!regime.chop&&!regime.spike&&spreadOkay&&cost!==null&&cost<.0025&&!trendConflict&&score>=72){
+   decision=side;
+   reason=`${side} setup: liquidity sweep, structure shift, displacement and retest detected.`;
+  }else{
+   reason="Retest detected, but one or more filters block entry: "+filters.concat(trendConflict?["Higher-timeframe conflict"]:[]).join(", ");
   }
-  if(!candidate&&!buyPattern&&!sellPattern&&s.buy>=threshold)reason="Bullish technical evidence exists, but no fresh bullish pattern confirmation. WAIT.";
-  if(!candidate&&!buyPattern&&!sellPattern&&s.sell>=threshold)reason="Bearish technical evidence exists, but no fresh bearish pattern confirmation. WAIT.";
-  state.reason=reason;renderAnalysis(s,htf);
- }catch(e){
-  state.reason="Analysis blocked: "+e.message;
-  $("signalReason").textContent=state.reason;
+ }else if(setup){
+  reason=`${setup.stage} detected. Waiting for the next required confirmation.`;
+  score=side?30+(setup.mss?15:0)+(setup.displacement?15:0):0;
+ }else if(pattern){
+  reason=`${pattern.name}: ${pattern.why} Pattern alone cannot trigger an entry.`;
+  score=pattern.bias==="WAIT"?10:20;
  }
+ if(state.lock){
+  const lock=state.lock;
+  const age=cs.at(-1).time-lock.created;
+  const expired=age>5*60*1000*6;
+  const invalid=lock.side==="BUY"?last.close<lock.sl:last.close>lock.sl;
+  if(expired||invalid){
+   log(expired?"Signal lock expired.":"Signal lock invalidated by stop-level break.");
+   state.lock=null;
+  }else{
+   decision=lock.side;
+   score=lock.score;
+   reason="LOCKED "+lock.side+" plan remains active. A single opposite candle cannot reverse it.";
+   stage="SIGNAL LOCKED";
+  }
+ }
+ if(decision!=="WAIT"&&!state.lock){
+  state.lock={side:decision,created:last.time,score,entry:last.close,sl:decision==="BUY"?last.close-regime.atr*1.35:last.close+regime.atr*1.35,
+   tp1:decision==="BUY"?last.close+regime.atr*1.35:last.close-regime.atr*1.35,
+   tp2:decision==="BUY"?last.close+regime.atr*2.7:last.close-regime.atr*2.7};
+  log("New "+decision+" signal locked from confirmed completed candle.");
+ }
+ return {decision,score,reason,stage,setup,pattern,trend5,t15,t60,t240,structure,regime,spread,cost,price,levels,volRatio,e20,e50,filters};
+}
+function renderPrice(){
+ const t=state.ticker;
+ if(!t)return;
+ $("price").textContent=fmt(+t.lastPrice,2);
+ const ch=+t.price24hPcnt;
+ $("change").textContent=(ch>=0?"+":"")+pct(ch);
+ $("change").style.color=ch>=0?"var(--green)":"var(--red)";
+}
+function setText(id,value){$(id).textContent=value;}
+function analyse(){
+ const cs=state.candles;
+ if(!cs.length)return;
+ const last=cs.at(-1);
+ if(last.time<state.lastProcessed){
+  log("Older candle batch ignored.");
+  return;
+ }
+ const isNew=last.time>state.lastProcessed;
+ const a=buildDecision();
+ state.lastAnalysis=a;
+ if(isNew){
+  state.lastProcessed=last.time;
+  managePaper(last);
+  if(a.decision!=="WAIT"&&a.decision!==state.lastSignal){
+   state.lastSignal=a.decision;
+   log(a.decision+" signal confirmed at "+fmt(last.close,2));
+  }
+  if(a.decision==="WAIT")state.lastSignal=null;
+ }
+ const d=$("decision");
+ d.textContent=a.decision;
+ d.className="signal "+(a.decision==="BUY"?"buy":a.decision==="SELL"?"sell":"wait");
+ setText("reason",a.reason);
+ setText("confidence",a.score+" / 100");
+ $("confidenceBar").style.width=a.score+"%";
+ setText("regime",a.regime.name);
+ setText("trend",a.trend5);
+ setText("spread",a.spread===null?"N/A":pct(a.spread));
+ setText("stage",a.stage);
+ setText("stageExplain",a.setup?`${a.setup.sweep?"Sweep found. ":""}${a.setup.mss?"Structure shift confirmed. ":""}${a.setup.displacement?"Displacement found. ":""}${a.setup.retest?"Retest found. ":""}Waiting for all checks and filters.`:"No complete sweep-to-retest sequence.");
+ setText("lock",state.lock?state.lock.side+" · "+fmt(state.lock.entry,2):"NONE");
+ setText("expiry",state.lock?"6 M5 candles after creation":"--");
+ setText("entry",state.lock?fmt(state.lock.entry,2):"--");
+ setText("sl",state.lock?fmt(state.lock.sl,2):"--");
+ setText("tp1",state.lock?fmt(state.lock.tp1,2):"--");
+ setText("tp2",state.lock?fmt(state.lock.tp2,2):"--");
+ setText("planNote",state.lock?"Paper plan only. Entry reference uses the latest completed M5 close.":"No confirmed trade plan.");
+ $("paperOpen").disabled=!!state.paper||!state.lock;
+ $("paperClose").disabled=!state.paper;
+ setText("tf15",a.t15);setText("tf60",a.t60);setText("tf240",a.t240);
+ setText("structure",a.structure);
+ setText("sweep",a.setup?.sweep?"FOUND · "+a.setup.side:"WAITING");
+ setText("mss",a.setup?.mss?"CONFIRMED":"WAITING");
+ setText("displacement",a.setup?.displacement?"CONFIRMED":"WAITING");
+ setText("retest",a.setup?.retest?"CONFIRMED":"WAITING");
+ setText("chop",a.regime.chop?"BLOCKED · CHOP":"PASS");
+ setText("volatility",a.regime.spike?"BLOCKED · SPIKE":"NORMAL");
+ setText("location",a.price>a.levels.high?"ABOVE RECENT RANGE":a.price<a.levels.low?"BELOW RECENT RANGE":"INSIDE RANGE");
+ setText("costCheck",a.cost===null?"UNKNOWN":a.cost<.0025?"PASS":"HIGH COST");
+ renderPattern(a.pattern);
+ renderEvidence(a);
+ renderPaper();
+}
+function renderPattern(p){
+ if(!p){$("patternStatus").textContent="NO CLEAR PATTERN";$("patternResult").textContent="No strong recognized pattern on the latest completed candle.";return;}
+ $("patternStatus").textContent=p.name;
+ $("patternResult").innerHTML="";
+ const b=document.createElement("b");b.textContent=p.name+" · "+p.bias;
+ const desc=document.createElement("div");desc.textContent=p.why;
+ const note=document.createElement("div");note.className="note";note.textContent="Educational interpretation only — not an entry instruction.";
+ $("patternResult").append(b,desc,note);
+}
+function renderEvidence(a){
+ const rows=[
+ ["M5 trend",a.trend5,"EMA 20 / EMA 50 and price location"],
+ ["M15 trend",a.t15,"Higher timeframe context"],
+ ["H1 trend",a.t60,"Higher timeframe context"],
+ ["H4 trend",a.t240,"Higher timeframe context"],
+ ["Structure",a.structure,"Recent range break check"],
+ ["Volume ratio",fmt(a.volRatio,2)+"x","Latest closed candle vs 30-candle average"],
+ ["Efficiency",fmt(a.regime.efficiency,2),"Directional travel divided by total range"],
+ ["Pattern",a.pattern?.name||"None","Pattern is not sufficient alone"]
+ ];
+ $("evidence").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
+function renderPatternLibrary(){
+ $("patternTable").innerHTML=patterns.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join("");
 }
 
-/* PAPER TRADING */
-function openPaperTrade(){
- let p=state.plan;if(!p||p.status!=="ACTIVE")return;
- if(activeTrade()){alert("An open paper trade already exists for this market and timeframe.");return}
- if(state.spreadBps===null||state.spreadBps>Number(state.settings.maxSpread)){alert("Spread unavailable or too wide.");return}
- let balance=Number(state.settings.balance),riskCash=balance*Number(state.settings.risk)/100,distance=Math.abs(p.entry-p.sl);
- if(!distance)return;
- let qty=riskCash/distance;
- let t={id:"paper-"+Date.now(),symbol:p.symbol,tf:p.tf,side:p.side,entry:p.entry,sl:p.sl,tp1:p.tp1,tp2:p.tp2,tp3:p.tp3,qty,remaining:qty,openTime:Date.now(),exit:null,result:null,netPnl:null,status:"OPEN",hit1:false,hit2:false,hit3:false,realizedGross:0,entryCost:p.entry*qty*Number(state.settings.cost)/200};
- let rows=getTrades();rows.push(t);saveJSON(STORE.trades,rows);renderTradeHistory();renderSignalPanel();
+function feeRate(){return clamp(Number($("feePct").value)/100,0,.01);}
+function riskRate(){return clamp(Number($("riskPct").value)/100,.001,.02);}
+function openPaper(){
+ if(state.paper||!state.lock)return;
+ const p=state.lock,entry=p.entry,sl=p.sl;
+ const riskPerUnit=Math.abs(entry-sl);
+ if(!riskPerUnit||!Number.isFinite(riskPerUnit))return;
+ const riskCash=state.balance*riskRate();
+ const qty=riskCash/riskPerUnit;
+ const entryFee=entry*qty*feeRate();
+ state.paper={symbol:$("symbol").value,side:p.side,entry,sl,tp1:p.tp1,tp2:p.tp2,qty,remaining:qty,
+  opened:Date.now(),entryFee,realized:0,exitFees:0,partial1:false,partial2:false};
+ log("Paper "+p.side+" opened. Estimated quantity "+fmt(qty,5));
+ renderPaper();
 }
-function updateTrade(id,fn){let rows=getTrades(),i=rows.findIndex(x=>x.id===id);if(i<0)return;fn(rows[i]);saveJSON(STORE.trades,rows)}
-function closeTrade(t,price,result){
- let gross=t.realizedGross+(t.side==="BUY"?price-t.entry:t.entry-price)*t.remaining;
- let exitCost=price*t.remaining*Number(state.settings.cost)/200;
- let net=gross-(t.entryCost||0)-exitCost;
- updateTrade(t.id,x=>{x.exit=price;x.result=result;x.netPnl=net;x.status="CLOSED";x.closeTime=Date.now();x.remaining=0});
- renderTradeHistory();
+function closePaper(price,reason){
+ const p=state.paper;if(!p)return;
+ const qty=p.remaining;
+ if(qty<=0){finishPaper(reason);return;}
+ const gross=(price-p.entry)*(p.side==="BUY"?1:-1)*qty;
+ const fee=price*qty*feeRate();
+ p.realized+=gross;p.exitFees+=fee;p.remaining=0;
+ finishPaper(reason);
 }
-function monitorPaperTrade(){
- if(!Number.isFinite(state.price))return;
- let t=activeTrade();if(!t)return;
- let px=state.price,buy=t.side==="BUY",stop=buy?px<=t.sl:px>=t.sl;
- if(stop){closeTrade(t,t.sl,"STOP LOSS");renderSignalPanel();return}
- let target=x=>buy?px>=x:px<=x;
- if(!t.hit1&&target(t.tp1)){
-  let part=t.qty*.4,pnl=(buy?1:-1)*(t.tp1-t.entry)*part;
-  updateTrade(t.id,x=>{x.hit1=true;x.remaining-=part;x.realizedGross+=pnl;x.exitCosts=(x.exitCosts||0)+t.tp1*part*Number(state.settings.cost)/200});
+function finishPaper(reason){
+ const p=state.paper;if(!p)return;
+ const net=p.realized-p.entryFee-p.exitFees;
+ const row={time:Date.now(),symbol:p.symbol,side:p.side,entry:p.entry,exit:p.lastExit||"--",net,reason};
+ state.history.unshift(row);
+ state.balance+=net;
+ state.paper=null;
+ log("Paper trade closed: "+reason+" · net "+fmt(net,2)+" USDT");
+ renderPaper();
+}
+function partialExit(price,fraction,tag){
+ const p=state.paper;if(!p)return;
+ const qty=Math.min(p.remaining,p.qty*fraction);
+ if(qty<=0)return;
+ const gross=(price-p.entry)*(p.side==="BUY"?1:-1)*qty;
+ const fee=price*qty*feeRate();
+ p.realized+=gross;p.exitFees+=fee;p.remaining-=qty;p.lastExit=price;
+ log(tag+" paper exit: "+fmt(gross-fee,2)+" USDT before entry fee.");
+ if(p.remaining<p.qty*.000001)finishPaper(tag);
+}
+function managePaper(c){
+ const p=state.paper;if(!p)return;
+ const long=p.side==="BUY";
+ const stop=long?c.low<=p.sl:c.high>=p.sl;
+ if(stop){
+  closePaper(p.sl,"STOP LOSS");
+  return;
  }
- let fresh=getTrades().find(x=>x.id===t.id);
- if(fresh&&!fresh.hit2&&target(fresh.tp2)){
-  let part=fresh.qty*.3,pnl=(buy?1:-1)*(fresh.tp2-fresh.entry)*part;
-  updateTrade(t.id,x=>{x.hit2=true;x.remaining-=part;x.realizedGross+=pnl;x.exitCosts=(x.exitCosts||0)+fresh.tp2*part*Number(state.settings.cost)/200});
+ const tp1=long?c.high>=p.tp1:c.low<=p.tp1;
+ const tp2=long?c.high>=p.tp2:c.low<=p.tp2;
+ if(tp1&&!p.partial1){p.partial1=true;partialExit(p.tp1,.5,"TP1");}
+ if(state.paper&&tp2&&!p.partial2){p.partial2=true;partialExit(p.tp2,1,"TP2");}
+ if(state.paper&&p.remaining>0&&Date.now()-p.opened>24*60*60*1000){
+  closePaper(c.close,"TIME EXIT");
  }
- fresh=getTrades().find(x=>x.id===t.id);
- if(fresh&&!fresh.hit3&&target(fresh.tp3)){
-  let part=fresh.remaining,pnl=(buy?1:-1)*(fresh.tp3-fresh.entry)*part;
-  updateTrade(t.id,x=>{x.hit3=true;x.remaining=0;x.realizedGross+=pnl;x.exitCosts=(x.exitCosts||0)+fresh.tp3*part*Number(state.settings.cost)/200});
-  fresh=getTrades().find(x=>x.id===t.id);
-  updateTrade(t.id,x=>{x.exit=fresh.tp3;x.result="TP3";x.netPnl=x.realizedGross-(x.entryCost||0)-(x.exitCosts||0);x.status="CLOSED";x.closeTime=Date.now()});
- }
- renderTradeHistory();renderSignalPanel();
+}
+function renderPaper(){
+ const trades=state.history;
+ const wins=trades.filter(t=>t.net>0),losses=trades.filter(t=>t.net<0);
+ const net=sum(trades.map(t=>t.net));
+ const grossWin=sum(wins.map(t=>t.net)),grossLoss=Math.abs(sum(losses.map(t=>t.net)));
+ setText("equity",fmt(state.balance+(state.paper?state.paper.realized-state.paper.entryFee-state.paper.exitFees:0),2)+" USDT");
+ setText("tradeCount",trades.length);
+ setText("winRate",trades.length?fmt(wins.length/trades.length*100,1)+"%":"--");
+ setText("netPnl",fmt(net,2)+" USDT");
+ setText("profitFactor",grossLoss?fmt(grossWin/grossLoss,2):grossWin?"∞":"--");
+ $("history").innerHTML=trades.length?trades.slice(0,60).map(t=>`<tr><td>${new Date(t.time).toLocaleString()}</td><td>${t.symbol}</td><td>${t.side}</td><td>${fmt(t.entry,2)}</td><td>${typeof t.exit==="number"?fmt(t.exit,2):t.exit}</td><td>${fmt(t.net,2)}</td><td>${t.net>=0?"WIN":"LOSS"}</td></tr>`).join(""):'<tr><td colspan="7">No closed paper trades yet.</td></tr>';
+ if(state.paper){
+  const p=state.paper;
+  const mark=state.ticker?+state.ticker.lastPrice:p.entry;
+  const unreal=(mark-p.entry)*(p.side==="BUY"?1:-1)*p.remaining;
+  setText("paperStatus",`${p.side} ${p.symbol} · Entry ${fmt(p.entry,2)} · Remaining ${fmt(p.remaining,5)} · Unrealized before fees ${fmt(unreal,2)} USDT`);
+ }else setText("paperStatus","No active paper position.");
+ $("paperOpen").disabled=!!state.paper||!state.lock;
+ $("paperClose").disabled=!state.paper;
+}
+function manualClose(){
+ if(!state.paper)return;
+ const price=state.ticker?+state.ticker.lastPrice:state.candles.at(-1).close;
+ closePaper(price,"MANUAL CLOSE");
+}
+function resetPaper(){
+ if(state.paper&&!confirm("An open paper position exists. Reset and discard it?"))return;
+ if(!confirm("Reset paper balance and trade history?"))return;
+ state.paper=null;state.history=[];state.balance=START_BALANCE;
+ renderPaper();log("Paper account reset.");
 }
 
-/* DISPLAY */
-function renderAnalysis(s,htf){
- $("buyScore").textContent=Math.round(s.buy)+" / 100";$("sellScore").textContent=Math.round(s.sell)+" / 100";
- $("buyMeter").style.width=s.buy+"%";$("sellMeter").style.width=s.sell+"%";
- $("structureRows").innerHTML=`<div class="data-row"><span>Trend</span><b>${s.st.trend}</b></div><div class="data-row"><span>Structure event</span><b>${s.st.event}</b></div><div class="data-row"><span>M15</span><b>${htf.m15}</b></div><div class="data-row"><span>H1</span><b>${htf.h1}</b></div><div class="data-row"><span>H4</span><b>${htf.h4}</b></div><div class="data-row"><span>Liquidity sweep</span><b>${s.sw.bull?"Sell-side":s.sw.bear?"Buy-side":"Not detected"}</b></div>`;
- $("zoneRows").innerHTML=`<div class="data-row"><span>FVG estimate</span><b>${s.z?s.z.side:"Not detected"}</b></div><div class="data-row"><span>Order block estimate</span><b>${s.ob?s.ob.side:"Not detected"}</b></div><div class="data-row"><span>Volume ratio</span><b>${s.vr.toFixed(2)}x</b></div><div class="data-row"><span>ATR(14)</span><b>${priceFmt(s.av)}</b></div>`;
- $("indicatorRows").innerHTML=`<div class="data-row"><span>RSI(14)</span><b>${s.rv.toFixed(1)}</b></div><div class="data-row"><span>EMA20</span><b>${priceFmt(s.e20)}</b></div><div class="data-row"><span>EMA50</span><b>${priceFmt(s.e50)}</b></div><div class="data-row"><span>Spread</span><b>${state.spreadBps===null?"Unavailable":state.spreadBps.toFixed(2)+" bps"}</b></div><div class="data-row"><span>Data check</span><b>${escapeHTML(state.dataQuality)}</b></div>`;
- renderSignalPanel();
+function onSymbolChange(){
+ state.lastProcessed=0;state.lock=null;state.setup=null;state.lastSignal=null;
+ state.candles=[];state.m15=[];state.h1=[];state.h4=[];
+ $("decision").textContent="WAIT";$("decision").className="signal wait";
+ $("reason").textContent="Loading selected market.";
+ refresh();
 }
-function renderSignalPanel(){
- let p=state.plan,side=$("signalSide"),open=activeTrade();
- if(p&&p.status==="ACTIVE"){
-  side.textContent=p.side+" PLAN LOCKED";side.className="signal-title "+(p.side==="BUY"?"buy":"sell");
-  $("entry").textContent=priceFmt(p.entry);$("stop").textContent=priceFmt(p.sl);
-  $("tp1").textContent=priceFmt(p.tp1);$("tp2").textContent=priceFmt(p.tp2);$("tp3").textContent=priceFmt(p.tp3);
-  $("planStatus").textContent="LOCKED · "+p.barsAlive+" bars";
-  $("paperOpen").disabled=!!open||state.spreadBps===null||state.spreadBps>Number(state.settings.maxSpread);
-  $("paperOpen").textContent=open?"Paper trade already open":"Open paper trade";
-  $("signalReason").textContent=state.reason||p.reason;
- }else{
-  side.textContent="WAIT";side.className="signal-title wait";
-  ["entry","stop","tp1","tp2","tp3"].forEach(id=>$(id).textContent="--");
-  $("planStatus").textContent="No active plan";$("paperOpen").disabled=true;$("paperOpen").textContent="No active plan";
-  $("signalReason").textContent=state.reason;
- }
- if(open){
-  let pnl=(state.price-open.entry)*(open.side==="BUY"?1:-1)*open.remaining;
-  $("activeTradeNotice").innerHTML=`<b class="${open.side==="BUY"?"buy":"sell"}">OPEN PAPER ${open.side}</b><br>Entry: ${priceFmt(open.entry)} · Current: ${priceFmt(state.price)}<br>Remaining unrealised estimate: ${fmt(pnl)} USDT<br>Targets: ${open.hit1?"TP1 ✓":"TP1 pending"} / ${open.hit2?"TP2 ✓":"TP2 pending"} / ${open.hit3?"TP3 ✓":"TP3 pending"}`;
- }else $("activeTradeNotice").textContent="No open paper trade for this market and timeframe.";
-}
+$("refresh").addEventListener("click",refresh);
+$("symbol").addEventListener("change",onSymbolChange);
+$("paperOpen").addEventListener("click",openPaper);
+$("paperClose").addEventListener("click",manualClose);
+$("resetPaper").addEventListener("click",resetPaper);
 
-/* CONTROLS */
-function switchPage(page){
- document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===page));
- document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
- if(page==="signals")renderSignalHistory();if(page==="trades")renderTradeHistory();if(page==="patterns")renderStudy(state.patternStudy);
-}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchPage(b.dataset.page)));
-document.querySelectorAll(".tf").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".tf").forEach(x=>x.classList.remove("active"));b.classList.add("active");
- state.tf=Number(b.dataset.tf);state.lastProcessed=null;loadPlan();
- $("chartStatus").textContent="Loading "+b.textContent+" candles...";startFeed();renderSignalPanel();
-}));
-$("market").addEventListener("change",()=>{
- state.symbol=$("market").value;state.lastProcessed=null;$("chartSymbol").textContent=state.symbol;loadPlan();startFeed();renderSignalPanel();
-});
-$("paperOpen").addEventListener("click",openPaperTrade);
-$("saveSettings").addEventListener("click",()=>{
- const n=(id,d)=>Number.isFinite(Number($(id).value))?Number($(id).value):d;
- state.settings={
-  threshold:Math.max(50,Math.min(95,n("threshold",72))),
-  maxSpread:Math.max(1,n("maxSpread",12)),
-  expiry:Math.max(3,Math.min(30,n("expiry",12))),
-  balance:Math.max(10,n("balance",1000)),
-  risk:Math.max(.1,Math.min(5,n("risk",.5))),
-  cost:Math.max(0,Math.min(1,n("cost",.12)))
- };
- saveJSON(STORE.settings,state.settings);$("engineStatus").textContent="Settings saved in this browser.";renderSignalPanel();
-});
-function init(){
- loadSettings();createChart();
- $("market").value=state.symbol;$("chartSymbol").textContent=state.symbol;
- $("engineStatus").innerHTML="<b>V14 engine status</b><br>Bybit public linear market data.<br>Completed candle processing and basic OHLC integrity checks.<br>"+Object.keys(LESSONS).length+" teaching entries in the pattern library.<br>Live signals require a later completed candle to confirm the pattern and separate market evidence checks.<br>Historical pattern study is educational, not a full strategy backtest.<br>Paper trading only. No exchange orders. No cloud AI model or guaranteed profitability.";
- renderLibrary();renderSignalHistory();renderTradeHistory();startFeed();
-}
-init();
+renderPatternLibrary();
+renderPaper();
+refresh();
+setInterval(refresh,15000);
 </script>
 </body>
 </html>
