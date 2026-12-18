@@ -1,102 +1,417 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b12"><title>AI SCALPER ELITE V23</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>AI SCALPER ELITE V24</title>
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 :root{--bg:#080b12;--panel:#111722;--line:#263244;--gold:#e6bd59;--text:#edf1f7;--muted:#8d9aab;--green:#22c58b;--red:#ff6474}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#121b29 0,#080b12 48%);color:var(--text);font:14px/1.45 system-ui,sans-serif}header{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;background:#090d15} .brand{font-weight:900;color:var(--gold);letter-spacing:.8px;font-size:17px}.sub,.muted,small{color:var(--muted)}.wrap{max-width:1150px;margin:auto;padding:12px;display:grid;gap:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.card{background:linear-gradient(145deg,var(--panel),#0e141e);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.card h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 12px}select,input,button{background:#0b111a;color:var(--text);border:1px solid #344257;border-radius:9px;padding:9px;font:inherit}button{cursor:pointer;color:var(--gold);border-color:#80672e;font-weight:700}.pill{border:1px solid var(--line);background:#101722;border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:5px}.ok{background:var(--green)}.bad{background:var(--red)}.signal{font-size:26px;font-weight:900}.buy,.green{color:var(--green)}.sell,.red{color:var(--red)}.wait,.gold{color:var(--gold)}.small{font-size:11px}.metric{font-size:23px;font-weight:850}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0c131d;border:1px solid #202c3d;border-radius:10px;padding:9px}.stat small{display:block;font-size:10px;text-transform:uppercase}.stat b{font-size:15px}.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #202a38;font-size:12px}.kv:last-child{border:0}.chartbox{height:300px}.bar{height:7px;background:#202a38;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0}.notice{border:1px solid #5e4a22;background:#241e11;color:#e9d39a;border-radius:10px;padding:10px;font-size:11px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.twocol label{font-size:11px;color:var(--muted)}.twocol input{display:block;width:100%;margin-top:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}td,th{text-align:left;padding:8px;border-bottom:1px solid #202a38}th{color:var(--muted)}.foot{text-align:center;color:var(--muted);font-size:10px;padding:8px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#121b29 0,#080b12 48%);color:var(--text);font:14px/1.45 system-ui,sans-serif}
+header{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;background:#090d15}
+.brand{font-weight:900;color:var(--gold);letter-spacing:.8px;font-size:17px}.sub,.muted,small{color:var(--muted)}
+.wrap{max-width:1150px;margin:auto;padding:12px;display:grid;gap:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.card{background:linear-gradient(145deg,var(--panel),#0e141e);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 12px}
+select,input,button{background:#0b111a;color:var(--text);border:1px solid #344257;border-radius:9px;padding:9px;font:inherit}
+button{cursor:pointer;color:var(--gold);border-color:#80672e;font-weight:700}button:disabled{opacity:.5;cursor:wait}
+.pill{border:1px solid var(--line);background:#101722;border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:5px}.ok{background:var(--green)}.bad{background:var(--red)}
+.signal{font-size:26px;font-weight:900}.buy,.green{color:var(--green)}.sell,.red{color:var(--red)}.wait,.gold{color:var(--gold)}
+.small{font-size:11px}.metric{font-size:23px;font-weight:850}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0c131d;border:1px solid #202c3d;border-radius:10px;padding:9px;min-width:0}
+.stat small{display:block;font-size:10px;text-transform:uppercase}.stat b{font-size:15px;overflow-wrap:anywhere}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #202a38;font-size:12px}.kv:last-child{border:0}
+.chartbox{height:300px}.bar{height:7px;background:#202a38;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0}
+.notice{border:1px solid #5e4a22;background:#241e11;color:#e9d39a;border-radius:10px;padding:10px;font-size:11px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.twocol label{font-size:11px;color:var(--muted)}.twocol input{display:block;width:100%;margin-top:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}td,th{text-align:left;padding:8px;border-bottom:1px solid #202a38}th{color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:10px;padding:8px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}.chartbox{height:260px}}
-</style></head>
+</style>
+</head>
 <body>
-<header><div><div class="brand">AI SCALPER ELITE <span style="color:white">V23</span></div><div class="sub">PERSISTENT PAPER TRACKING · M5 EXECUTION · BACKTEST LAB</div></div><div class="pill"><i id="dot" class="dot"></i><span id="connection">CONNECTING</span></div></header>
+<header>
+ <div><div class="brand">AI SCALPER ELITE <span style="color:white">V24</span></div>
+ <div class="sub">MARKET FLOW · SMC · M5 EXECUTION · PAPER ONLY</div></div>
+ <div class="pill"><i id="dot" class="dot"></i><span id="connection">CONNECTING</span></div>
+</header>
 <main class="wrap">
-<div class="row"><label class="small muted">MARKET</label><select id="market"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option><option>BNBUSDT</option></select><span class="pill">Execution: <b class="gold">M5 FIXED</b></span><span class="pill">Context: M15 · H1 · H4</span><button id="refresh">REFRESH</button><span class="pill" id="updated">Starting…</span></div>
-<div class="notice">Paper analysis only. No Bybit account connection and no exchange orders. Browser storage survives refreshes/restarts on this browser, but does not run while the device/browser is offline. Historical backtests use OHLCV candles and an assumed spread/cost model; historical bid/ask spread is not available from this candle endpoint.</div>
+<div class="row">
+ <label class="small muted">MARKET</label>
+ <select id="market"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option><option>BNBUSDT</option></select>
+ <span class="pill">Execution: <b class="gold">M5 FIXED</b></span>
+ <span class="pill">Context: M15 · H1 · H4</span>
+ <button id="refresh">REFRESH</button><span class="pill" id="updated">Starting…</span>
+</div>
+<div class="notice">Paper analysis only. No exchange account connection and no real orders. Browser storage saves your journal but cannot update while your device/browser is offline. Backtests use historical OHLCV and an assumed spread/cost model, not historical bid/ask spreads. Signals and engine scores are rule-based estimates, not guaranteed win probabilities.</div>
+
 <div class="grid">
-<section class="card"><div class="row" style="justify-content:space-between"><h3>Live M5 chart · up to 500 candles</h3><span class="pill" id="price">--</span></div><div id="chart" class="chartbox"></div><div class="small muted" id="bars">Bars: --</div><div class="small muted" id="lastCandle">Last closed: --</div></section>
-<section class="card"><h3>Decision engine</h3><div id="signalTitle" class="signal wait">WAIT</div><div id="reason" class="small muted">Loading market data…</div>
-<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span class="small muted">BUY evidence</span><b id="buyScore" class="green">0%</b></div><div class="bar"><i id="buyBar"></i></div></div>
-<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span class="small muted">SELL evidence</span><b id="sellScore" class="red">0%</b></div><div class="bar"><i id="sellBar"></i></div></div>
-<div class="statgrid"><div class="stat"><small>Setup</small><b id="setupType">None</b></div><div class="stat"><small>Stage</small><b id="stage">Scanning</b></div><div class="stat"><small>Quality</small><b id="quality">--</b></div></div>
-<div class="kv"><span>Entry</span><b id="entry">--</b></div><div class="kv"><span>Stop</span><b id="stop">--</b></div><div class="kv"><span>TP1</span><b id="tp1">--</b></div><div class="kv"><span>TP2</span><b id="tp2">--</b></div><div class="kv"><span>TP3</span><b id="tp3">--</b></div><div class="kv"><span>Signal state</span><b id="signalState">No active signal</b></div></section></div>
-<div class="grid"><section class="card"><h3>Market protection & context</h3><div class="statgrid"><div class="stat"><small>Spread</small><b id="spread">--</b></div><div class="stat"><small>M15</small><b id="m15">--</b></div><div class="stat"><small>H1</small><b id="h1">--</b></div><div class="stat"><small>H4</small><b id="h4">--</b></div><div class="stat"><small>ATR</small><b id="volatility">--</b></div><div class="stat"><small>Regime</small><b id="regime">--</b></div></div><div class="kv"><span>Spread limit</span><b id="spreadLimit">15 bps</b></div><div class="kv"><span>Last candle</span><b id="candleFlow">--</b></div><div class="kv"><span>Six-candle flow</span><b id="sixFlow">--</b></div><div class="kv"><span>Liquidity</span><b id="liquidity">--</b></div><div class="kv"><span>Structure</span><b id="structure">--</b></div></section>
-<section class="card"><h3>Strategy votes</h3><div class="kv"><span>Trend continuation</span><b id="trendVote">--</b></div><div class="kv"><span>Liquidity reversal</span><b id="reversalVote">--</b></div><div class="kv"><span>Order block / FVG</span><b id="obVote">--</b></div><div class="kv"><span>MTF alignment</span><b id="mtfVote">--</b></div><div class="kv"><span>Spread protection</span><b id="spreadVote">--</b></div><div class="kv"><span>Closed-candle rule</span><b class="green">ON</b></div><div class="kv"><span>Signal lock</span><b class="gold">OFF · multi-entry</b></div><div class="kv"><span>Exchange orders</span><b class="gold">DISABLED</b></div></section></div>
-<div class="grid"><section class="card"><h3>Settings</h3><div class="twocol">
-<label>Minimum evidence (%)<input id="threshold" type="number" min="55" max="95" value="70"></label><label>Maximum spread (bps)<input id="maxSpread" type="number" min="1" max="100" value="15"></label><label>Round-trip cost (%)<input id="cost" type="number" min="0" max="2" step=".01" value=".12"></label><label>Signal expiry (M5 bars)<input id="expiry" type="number" min="1" max="12" value="3"></label><label>Backtest assumed spread (bps)<input id="btSpread" type="number" min="0" max="100" value="5"></label><label>Backtest extra slippage (bps/side)<input id="slippage" type="number" min="0" max="100" value="2"></label></div><div class="actions"><button id="saveSettings">SAVE SETTINGS</button><button id="clearPending">CLEAR PENDING</button><button id="backup">DOWNLOAD BACKUP</button><button id="restore">RESTORE BACKUP</button><input id="restoreFile" type="file" accept="application/json" hidden></div><p class="small muted">Journal, open positions and pending entries are saved locally and restored after reload. Download backups regularly; clearing browser data can erase local records.</p></section>
-<section class="card"><h3>Six completed candles</h3><div id="sixRows" class="small muted">Waiting…</div></section></div>
-<section class="card"><div class="row" style="justify-content:space-between"><h3>Persistent paper journal</h3><div class="actions"><button id="export">EXPORT CSV</button><button id="reset">RESET JOURNAL</button></div></div><div class="statgrid" style="margin-bottom:10px"><div class="stat"><small>Total entries</small><b id="jTotal">0</b></div><div class="stat"><small>Wins</small><b id="jWins" class="green">0</b></div><div class="stat"><small>Losses</small><b id="jLosses" class="red">0</b></div><div class="stat"><small>Open trades</small><b id="jOpen">0</b></div><div class="stat"><small>Win rate</small><b id="jWin">--</b></div><div class="stat"><small>Net result</small><b id="jNetR">0.00R</b></div></div><div class="tablewrap"><table><thead><tr><th>Time</th><th>Market</th><th>Side</th><th>Setup</th><th>Entry</th><th>SL</th><th>TP1</th><th>Outcome</th><th>Net R</th></tr></thead><tbody id="signalTable"><tr><td colspan="9">No paper signals yet.</td></tr></tbody></table></div></section>
-<section class="card"><h3>Historical backtest · causal M5 replay</h3><p class="small muted">Downloads up to 1,000 recent M5 candles and replays them in time order. The strategy sees only candles/context that had closed at each decision point. The spread value below is an assumption, not a measured historical spread.</p><div class="row"><button id="runBacktest">RUN BACKTEST</button><span id="btStatus" class="small muted">Not run yet</span></div><div class="statgrid" style="margin-top:10px"><div class="stat"><small>Trades</small><b id="btTrades">--</b></div><div class="stat"><small>Win rate</small><b id="btWin">--</b></div><div class="stat"><small>Profit factor</small><b id="btPF">--</b></div><div class="stat"><small>Net R</small><b id="btNet">--</b></div><div class="stat"><small>Max drawdown</small><b id="btDD">--</b></div><div class="stat"><small>Expectancy</small><b id="btExp">--</b></div></div><div id="btNotes" class="small muted" style="margin-top:10px">Backtest results will appear here.</div></section>
-<div class="foot">V23 · Local persistent paper tracker · Public Bybit data · No exchange execution</div></main>
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h3>Live M5 chart · up to 500 candles</h3><span class="pill" id="price">--</span></div>
+ <div id="chart" class="chartbox"></div><div class="small muted" id="bars">Bars: --</div><div class="small muted" id="lastCandle">Last closed: --</div>
+</section>
+<section class="card">
+ <h3>Decision engine</h3><div id="signalTitle" class="signal wait">WAIT</div><div id="reason" class="small muted">Loading market data…</div>
+ <div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span class="small muted">BUY evidence</span><b id="buyScore" class="green">0</b></div><div class="bar"><i id="buyBar"></i></div></div>
+ <div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span class="small muted">SELL evidence</span><b id="sellScore" class="red">0</b></div><div class="bar"><i id="sellBar"></i></div></div>
+ <div class="statgrid"><div class="stat"><small>Setup</small><b id="setupType">None</b></div><div class="stat"><small>Stage</small><b id="stage">Scanning</b></div><div class="stat"><small>Quality</small><b id="quality">--</b></div></div>
+ <div class="kv"><span>Entry</span><b id="entry">--</b></div><div class="kv"><span>Stop</span><b id="stop">--</b></div>
+ <div class="kv"><span>TP1</span><b id="tp1">--</b></div><div class="kv"><span>TP2</span><b id="tp2">--</b></div>
+ <div class="kv"><span>TP3</span><b id="tp3">--</b></div><div class="kv"><span>Signal state</span><b id="signalState">No active signal</b></div>
+</section>
+</div>
+
+<div class="grid">
+<section class="card">
+ <h3>Market protection & context</h3>
+ <div class="statgrid"><div class="stat"><small>Spread</small><b id="spread">--</b></div><div class="stat"><small>M15</small><b id="m15">--</b></div><div class="stat"><small>H1</small><b id="h1">--</b></div><div class="stat"><small>H4</small><b id="h4">--</b></div><div class="stat"><small>ATR</small><b id="volatility">--</b></div><div class="stat"><small>Regime</small><b id="regime">--</b></div></div>
+ <div class="kv"><span>Spread limit</span><b id="spreadLimit">15 bps</b></div>
+ <div class="kv"><span>Last candle</span><b id="candleFlow">--</b></div><div class="kv"><span>Six-candle flow</span><b id="sixFlow">--</b></div>
+ <div class="kv"><span>Liquidity</span><b id="liquidity">--</b></div><div class="kv"><span>Structure</span><b id="structure">--</b></div>
+</section>
+<section class="card">
+ <h3>Independent engine checks</h3>
+ <div class="kv"><span>Trend engine</span><b id="trendVote">--</b></div>
+ <div class="kv"><span>Liquidity engine</span><b id="reversalVote">--</b></div>
+ <div class="kv"><span>SMC / OB / FVG</span><b id="obVote">--</b></div>
+ <div class="kv"><span>Market Flow engine</span><b id="flowVote">--</b></div>
+ <div class="kv"><span>MTF alignment</span><b id="mtfVote">--</b></div>
+ <div class="kv"><span>Risk / spread gate</span><b id="spreadVote">--</b></div>
+ <div class="kv"><span>Closed-candle processing</span><b class="green">ON</b></div>
+ <div class="kv"><span>Exposure control</span><b class="gold">1 TRADE / MARKET</b></div>
+ <div class="kv"><span>Exchange orders</span><b class="gold">DISABLED</b></div>
+</section>
+</div>
+
+<div class="grid">
+<section class="card">
+ <h3>Settings</h3>
+ <div class="twocol">
+ <label>Minimum evidence (%)<input id="threshold" type="number" min="55" max="95" value="70"></label>
+ <label>Maximum spread (bps)<input id="maxSpread" type="number" min="1" max="100" value="15"></label>
+ <label>Round-trip cost (%)<input id="cost" type="number" min="0" max="2" step=".01" value=".12"></label>
+ <label>Signal expiry (M5 bars)<input id="expiry" type="number" min="1" max="12" value="3"></label>
+ <label>Backtest assumed spread (bps)<input id="btSpread" type="number" min="0" max="100" value="5"></label>
+ <label>Backtest extra slippage (bps/side)<input id="slippage" type="number" min="0" max="100" value="2"></label>
+ </div>
+ <div class="actions">
+ <button id="saveSettings">SAVE SETTINGS</button><button id="clearPending">CLEAR PENDING</button>
+ <button id="backup">DOWNLOAD BACKUP</button><button id="restore">RESTORE BACKUP</button>
+ <input id="restoreFile" type="file" accept="application/json" hidden>
+ </div>
+ <p class="small muted">Your local journal and positions are saved in this browser. Download backups regularly. Clearing browser data can erase records.</p>
+</section>
+<section class="card">
+ <h3>Six completed candles</h3><div id="sixRows" class="small muted">Waiting…</div>
+</section>
+</div>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h3>Persistent paper journal</h3><div class="actions"><button id="export">EXPORT CSV</button><button id="reset">RESET JOURNAL</button></div></div>
+ <div class="statgrid" style="margin-bottom:10px">
+ <div class="stat"><small>Closed trades</small><b id="jTotal">0</b></div><div class="stat"><small>Wins</small><b id="jWins" class="green">0</b></div>
+ <div class="stat"><small>Losses</small><b id="jLosses" class="red">0</b></div><div class="stat"><small>Open trades</small><b id="jOpen">0</b></div>
+ <div class="stat"><small>Win rate</small><b id="jWin">--</b></div><div class="stat"><small>Net result</small><b id="jNetR">0.00R</b></div>
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>Time</th><th>Market</th><th>Side</th><th>Setup</th><th>Entry</th><th>SL</th><th>TP1</th><th>Outcome</th><th>Net R</th></tr></thead><tbody id="signalTable"><tr><td colspan="9">No paper signals yet.</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+ <h3>Historical backtest · causal M5 replay</h3>
+ <p class="small muted">Replays completed M5 candles in chronological order. The same signal scoring and engine confirmation rules are used for live paper decisions and historical signals. Backtest spread is assumed because historical bid/ask data is unavailable from the kline endpoint. If both SL and TP are touched in one candle, SL is counted first.</p>
+ <div class="row"><button id="runBacktest">RUN BACKTEST</button><span id="btStatus" class="small muted">Not run yet</span></div>
+ <div class="statgrid" style="margin-top:10px">
+ <div class="stat"><small>Closed trades</small><b id="btTrades">--</b></div><div class="stat"><small>Wins</small><b id="btWins">--</b></div><div class="stat"><small>Losses</small><b id="btLosses">--</b></div>
+ <div class="stat"><small>Win rate</small><b id="btWin">--</b></div><div class="stat"><small>Profit factor</small><b id="btPF">--</b></div><div class="stat"><small>Net R</small><b id="btNet">--</b></div>
+ <div class="stat"><small>Max drawdown</small><b id="btDD">--</b></div><div class="stat"><small>Expectancy</small><b id="btExp">--</b></div>
+ </div><div id="btNotes" class="small muted" style="margin-top:10px">Backtest results will appear here.</div>
+</section>
+<div class="foot">V24 · Market Flow + SMC + Quant filters · Persistent paper tracker · Public Bybit data · No exchange execution</div>
+</main>
+
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),API='https://api.bybit.com',STORE='ase23_state_v1',SETTINGS='ase23_settings_v1';
-let chart,series,candles=[],contexts={15:[],60:[],240:[]},ticker=null,tickerAt=0,busy=false,lastAnalysis=null;
-let state={version:1,markets:{},journal:[]};
-const market=()=> $('market').value;
-function blankMarket(){return {pending:[],open:[],lastProcessed:0,lastSignalCandle:0,updatedAt:null}}
-function ms(){if(!state.markets[market()])state.markets[market()]=blankMarket();return state.markets[market()]}
+const $=id=>document.getElementById(id),API='https://api.bybit.com',STORE='ase24_state_v1',SETTINGS='ase24_settings_v1',M5=300;
+let chart,series,candles=[],contexts={15:[],60:[],240:[]},ticker=null,tickerAt=0,busy=false;
+let state={version:2,markets:{},journal:[]};
+const market=()=>$('market').value;
+function blankMarket(){return{pending:[],open:[],lastProcessed:0,lastSignalCandle:0}}
+function ms(sym=market()){if(!state.markets[sym])state.markets[sym]=blankMarket();return state.markets[sym]}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){$('updated').textContent='Storage error: '+e.message}}
-function load(){try{let x=JSON.parse(localStorage.getItem(STORE)||'null');if(x&&x.version===1){state=x;state.markets=state.markets||{};state.journal=state.journal||[]}}catch(e){console.warn('Could not load saved journal',e)}}
+function load(){try{let x=JSON.parse(localStorage.getItem(STORE)||'null');if(x&&x.version===2){state=x;state.markets=state.markets||{};state.journal=Array.isArray(state.journal)?state.journal:[]}}catch(e){console.warn(e)}}
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'--';
 const px=n=>fmt(n,n>100?2:5),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),closes=a=>a.map(x=>x.close);
 const ema=(a,n)=>{if(a.length<n)return NaN;let k=2/(n+1),v=avg(a.slice(0,n));for(let i=n;i<a.length;i++)v=a[i]*k+v*(1-k);return v};
 function rsi(a,n=14){if(a.length<n+1)return 50;let g=0,l=0;for(let i=a.length-n;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-100/(1+g/l)}
 function atr(a,n=14){if(a.length<n+1)return 0;let tr=[];for(let i=1;i<a.length;i++)tr.push(Math.max(a[i].high-a[i].low,Math.abs(a[i].high-a[i-1].close),Math.abs(a[i].low-a[i-1].close)));return avg(tr.slice(-n))}
 function bias(a){if(a.length<55)return'UNKNOWN';let c=closes(a),e20=ema(c,20),e50=ema(c,50),v=c.at(-1);return v>e20&&e20>e50?'BULLISH':v<e20&&e20<e50?'BEARISH':'NEUTRAL'}
-async function getKlines(symbol,interval,limit){let r=await fetch(`${API}/v5/market/kline?category=linear&symbol=${symbol}&interval=${interval}&limit=${limit}`,{cache:'no-store'});if(!r.ok)throw Error('Bybit HTTP '+r.status);let j=await r.json();if(j.retCode!==0)throw Error(j.retMsg||'Bybit data error');return j.result.list.map(x=>({time:Math.floor(+x[0]/1000),open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]})).reverse()}
-async function getTicker(symbol){let r=await fetch(`${API}/v5/market/tickers?category=linear&symbol=${symbol}`,{cache:'no-store'});if(!r.ok)throw Error('Ticker HTTP '+r.status);let j=await r.json();if(j.retCode!==0||!j.result.list.length)throw Error('Ticker unavailable');let t=j.result.list[0];ticker={last:+t.lastPrice,bid:+t.bid1Price,ask:+t.ask1Price};tickerAt=Date.now()}
+async function getKlines(symbol,interval,limit){
+ let r=await fetch(`${API}/v5/market/kline?category=linear&symbol=${symbol}&interval=${interval}&limit=${limit}`,{cache:'no-store'});
+ if(!r.ok)throw Error('Bybit HTTP '+r.status);let j=await r.json();if(j.retCode!==0)throw Error(j.retMsg||'Bybit data error');
+ return j.result.list.map(x=>({time:Math.floor(+x[0]/1000),open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]})).reverse()
+}
+async function getTicker(symbol){
+ let r=await fetch(`${API}/v5/market/tickers?category=linear&symbol=${symbol}`,{cache:'no-store'});
+ if(!r.ok)throw Error('Ticker HTTP '+r.status);let j=await r.json();if(j.retCode!==0||!j.result.list.length)throw Error('Ticker unavailable');
+ let t=j.result.list[0];ticker={last:+t.lastPrice,bid:+t.bid1Price,ask:+t.ask1Price};tickerAt=Date.now()
+}
 function spreadBps(t=ticker,at=tickerAt){if(!t||Date.now()-at>15000||!t.bid||!t.ask||t.ask<t.bid)return Infinity;return(t.ask-t.bid)/((t.ask+t.bid)/2)*10000}
 function pivotHigh(a,i,l=2,r=2){if(i-l<0||i+r>=a.length)return false;for(let k=i-l;k<=i+r;k++)if(k!==i&&a[k].high>=a[i].high)return false;return true}
 function pivotLow(a,i,l=2,r=2){if(i-l<0||i+r>=a.length)return false;for(let k=i-l;k<=i+r;k++)if(k!==i&&a[k].low<=a[i].low)return false;return true}
-function structure(a){let hs=[],ls=[];for(let i=Math.max(0,a.length-60);i<a.length-2;i++){if(pivotHigh(a,i))hs.push(a[i].high);if(pivotLow(a,i))ls.push(a[i].low)}let c=a.at(-1);return{high:hs.at(-1),low:ls.at(-1),bosUp:!!hs.length&&c.close>hs.at(-1),bosDn:!!ls.length&&c.close<ls.at(-1)}}
-function detectSweep(a){if(a.length<25)return null;let c=a.at(-1),p=a.slice(-21,-1),lo=Math.min(...p.map(x=>x.low)),hi=Math.max(...p.map(x=>x.high));let bull=c.low<lo&&c.close>lo&&c.close>c.open,bear=c.high>hi&&c.close<hi&&c.close<c.open;return bull?{side:'BUY',level:lo}:bear?{side:'SELL',level:hi}:null}
-function detectFvg(a,side){for(let i=a.length-2;i>=Math.max(2,a.length-18);i--){let x=a[i-2],z=a[i];if(side==='BUY'&&x.high<z.low)return{low:x.high,high:z.low};if(side==='SELL'&&x.low>z.high)return{low:z.high,high:x.low}}return null}
-function detectOB(a,side){for(let i=a.length-3;i>=Math.max(3,a.length-14);i--){let x=a[i],later=a.slice(i+1,i+4);if(side==='BUY'&&x.close<x.open&&later.some(y=>y.close>y.open&&y.close>x.high))return{low:x.low,high:x.high};if(side==='SELL'&&x.close>x.open&&later.some(y=>y.close<y.open&&y.close<x.low))return{low:x.low,high:x.high}}return null}
-function score(a,ctx){let c=a.at(-1),prev=a.at(-2),cs=closes(a),e9=ema(cs,9),e20=ema(cs,20),e50=ema(cs,50),r=rsi(cs),at=atr(a),st=structure(a),sw=detectSweep(a),m15=bias(ctx[15]||[]),h1=bias(ctx[60]||[]),h4=bias(ctx[240]||[]),buy=0,sell=0,whyB=[],whyS=[];
-if(e9>e20&&e20>e50&&c.close>e9){buy+=18;whyB.push('EMA trend stack')}if(e9<e20&&e20<e50&&c.close<e9){sell+=18;whyS.push('EMA trend stack')}
-if(st.bosUp){buy+=16;whyB.push('Bullish structure break')}if(st.bosDn){sell+=16;whyS.push('Bearish structure break')}
-if(c.close>prev.high){buy+=8;whyB.push('Close above prior high')}if(c.close<prev.low){sell+=8;whyS.push('Close below prior low')}
-if(r>50&&r<72){buy+=8;whyB.push('RSI momentum')}if(r<50&&r>28){sell+=8;whyS.push('RSI momentum')}
-for(let [v,w] of [[m15,9],[h1,12],[h4,7]]){if(v==='BULLISH')buy+=w;if(v==='BEARISH')sell+=w}
-if(sw?.side==='BUY'){buy+=25;whyB.push('Sell-side sweep and reclaim')}if(sw?.side==='SELL'){sell+=25;whyS.push('Buy-side sweep and rejection')}
-let fb=detectFvg(a,'BUY'),fs=detectFvg(a,'SELL'),ob=detectOB(a,'BUY'),os=detectOB(a,'SELL');if(ob&&fb)buy+=8;if(os&&fs)sell+=8;
-let range=at?(c.high-c.low)/at:0;if(range>2.8){buy-=8;sell-=8}
-let rr=a.slice(-20).map(x=>x.high-x.low),v=avg(rr),old=avg(rr.slice(0,10)),regime=v<old*.65?'CHOP / LOW VOL':v>old*1.8?'VOLATILITY SPIKE':'NORMAL';
-return{buy:clamp(Math.round(buy),0,100),sell:clamp(Math.round(sell),0,100),whyB,whyS,sw,m15,h1,h4,st,at,r,regime,fb,fs,ob,os}}
-function candidate(a,s,spr){let side=s.buy>=s.sell?'BUY':'SELL',sc=side==='BUY'?s.buy:s.sell,threshold=+$('threshold').value||70,limit=+$('maxSpread').value||15;if(sc<threshold||Math.abs(s.buy-s.sell)<12||!Number.isFinite(spr)||spr>limit||s.regime!=='NORMAL')return null;let aligns=[s.m15,s.h1,s.h4].filter(x=>x===(side==='BUY'?'BULLISH':'BEARISH')).length;if(aligns<1||!s.at)return null;let c=a.at(-1),entry=ticker?.last||c.close,stop=side==='BUY'?Math.min(c.low,entry-s.at*1.25):Math.max(c.high,entry+s.at*1.25),risk=Math.abs(entry-stop);if(risk<s.at*.45||risk>s.at*2.5)return null;return{side,score:sc,setup:s.sw?.side===side?'Liquidity-sweep reversal':'Trend continuation',created:c.time,signalLow:c.low,signalHigh:c.high,atr:s.at,expires:+$('expiry').value||3,why:side==='BUY'?s.whyB:s.whyS,spread:spr}}
+function structure(a){
+ let hs=[],ls=[];for(let i=Math.max(0,a.length-60);i<a.length-2;i++){if(pivotHigh(a,i))hs.push(a[i].high);if(pivotLow(a,i))ls.push(a[i].low)}
+ let c=a.at(-1);return{high:hs.at(-1),low:ls.at(-1),bosUp:!!hs.length&&c.close>hs.at(-1),bosDn:!!ls.length&&c.close<ls.at(-1)}
+}
+function detectSweep(a){
+ if(a.length<25)return null;let c=a.at(-1),p=a.slice(-21,-1),lo=Math.min(...p.map(x=>x.low)),hi=Math.max(...p.map(x=>x.high));
+ if(c.low<lo&&c.close>lo&&c.close>c.open)return{side:'BUY',level:lo};
+ if(c.high>hi&&c.close<hi&&c.close<c.open)return{side:'SELL',level:hi};return null
+}
+function detectFvg(a,side){
+ for(let i=a.length-2;i>=Math.max(2,a.length-18);i--){let x=a[i-2],z=a[i];
+  if(side==='BUY'&&x.high<z.low)return{low:x.high,high:z.low};
+  if(side==='SELL'&&x.low>z.high)return{low:z.high,high:x.low}
+ }return null
+}
+function detectOB(a,side){
+ for(let i=a.length-4;i>=Math.max(3,a.length-16);i--){let x=a[i],later=a.slice(i+1,i+4);
+  if(side==='BUY'&&x.close<x.open&&later.some(y=>y.close>y.open&&y.close>x.high))return{low:x.low,high:x.high};
+  if(side==='SELL'&&x.close>x.open&&later.some(y=>y.close<y.open&&y.close<x.low))return{low:x.low,high:x.high}
+ }return null
+}
+function score(a,ctx){
+ let c=a.at(-1),prev=a.at(-2),cs=closes(a),e9=ema(cs,9),e20=ema(cs,20),e50=ema(cs,50),r=rsi(cs),at=atr(a),st=structure(a),sw=detectSweep(a);
+ let m15=bias(ctx[15]||[]),h1=bias(ctx[60]||[]),h4=bias(ctx[240]||[]),buy=0,sell=0,whyB=[],whyS=[];
+ if(e9>e20&&e20>e50&&c.close>e9){buy+=18;whyB.push('EMA trend stack')}
+ if(e9<e20&&e20<e50&&c.close<e9){sell+=18;whyS.push('EMA trend stack')}
+ if(st.bosUp){buy+=16;whyB.push('Bullish structure break')}
+ if(st.bosDn){sell+=16;whyS.push('Bearish structure break')}
+ if(c.close>prev.high){buy+=8;whyB.push('Close above prior high')}
+ if(c.close<prev.low){sell+=8;whyS.push('Close below prior low')}
+ if(r>50&&r<72){buy+=8;whyB.push('RSI momentum')}
+ if(r<50&&r>28){sell+=8;whyS.push('RSI momentum')}
+ for(let [v,w] of [[m15,9],[h1,12],[h4,7]]){if(v==='BULLISH')buy+=w;if(v==='BEARISH')sell+=w}
+ if(sw?.side==='BUY'){buy+=25;whyB.push('Sell-side sweep and reclaim')}
+ if(sw?.side==='SELL'){sell+=25;whyS.push('Buy-side sweep and rejection')}
+ let fb=detectFvg(a,'BUY'),fs=detectFvg(a,'SELL'),ob=detectOB(a,'BUY'),os=detectOB(a,'SELL');
+ if(ob&&fb)buy+=8;if(os&&fs)sell+=8;
+ let rr=a.slice(-20).map(x=>x.high-x.low),v=avg(rr),old=avg(rr.slice(0,10)),regime=v<old*.65?'CHOP / LOW VOL':v>old*1.8?'VOLATILITY SPIKE':'NORMAL';
+ if(at&&c.high-c.low>2.8*at){buy-=8;sell-=8}
+ return{buy:clamp(Math.round(buy),0,100),sell:clamp(Math.round(sell),0,100),whyB,whyS,sw,m15,h1,h4,st,at,r,regime,fb,fs,ob,os}
+}
+/* Market Flow checks whether the proposed direction has room and structural support. */
+function marketFlow(a,s,side){
+ let c=a.at(-1),atrv=s.at||0;if(!atrv)return{pass:false,text:'ATR unavailable'};
+ let oppOB=detectOB(a,side==='BUY'?'SELL':'BUY'),oppFVG=detectFvg(a,side==='BUY'?'SELL':'BUY');
+ let nearOB=oppOB&&(side==='BUY'?oppOB.low>c.close&&oppOB.low-c.close<atrv*1.25:oppOB.high<c.close&&c.close-oppOB.high<atrv*1.25);
+ let nearFVG=oppFVG&&(side==='BUY'?oppFVG.low>c.close&&oppFVG.low-c.close<atrv*.8:oppFVG.high<c.close&&c.close-oppFVG.high<atrv*.8);
+ let opposingStructure=side==='BUY'?s.st.bosDn:s.st.bosUp;
+ let aligned=side==='BUY'?s.m15==='BULLISH'||s.h1==='BULLISH':s.m15==='BEARISH'||s.h1==='BEARISH';
+ if(opposingStructure)return{pass:false,text:'Opposing structure break'};
+ if(nearOB)return{pass:false,text:'Opposing order block too close'};
+ if(nearFVG)return{pass:false,text:'Opposing FVG overhead/underfoot'};
+ if(!aligned)return{pass:false,text:'No M15/H1 flow alignment'};
+ return{pass:true,text:'Flow aligned · no nearby opposing zone'}
+}
+function evaluate(a,ctx,spr,settings){
+ if(a.length<60)return{ok:false,reason:'Need at least 60 completed M5 candles'};
+ let s=score(a,ctx),side=s.buy>=s.sell?'BUY':'SELL',sc=side==='BUY'?s.buy:s.sell,op=side==='BUY'?s.sell:s.buy;
+ let aligns=[s.m15,s.h1,s.h4].filter(x=>x===(side==='BUY'?'BULLISH':'BEARISH')).length;
+ let flow=marketFlow(a,s,side),smc=!!(s.sw?.side===side||(side==='BUY'?s.ob&&s.fb:s.os&&s.fs)|| (side==='BUY'?s.st.bosUp:s.st.bosDn));
+ let threshold=settings.threshold,spreadOK=Number.isFinite(spr)&&spr<=settings.maxSpread;
+ let checks=[
+  [sc>=threshold,'Evidence threshold'],
+  [sc-op>=12,'Directional separation'],
+  [s.regime==='NORMAL','Volatility regime'],
+  [aligns>=1,'Higher-timeframe alignment'],
+  [flow.pass,'Market Flow'],
+  [spreadOK,'Spread protection'],
+  [smc,'SMC confirmation'],
+  [s.at>0,'ATR / stop validation']
+ ];
+ let failed=checks.filter(x=>!x[0]).map(x=>x[1]);
+ return{ok:failed.length===0,side,score:sc,s,flow,smc,aligns,spreadOK,failed,reason:failed.length?'WAIT · '+failed.join(', '):(side+' confirmed · '+(s.sw?.side===side?'Liquidity sweep':smc?'SMC setup':'Structure continuation'))}
+}
+function settings(){
+ return{threshold:clamp(+$('threshold').value||70,55,95),maxSpread:clamp(+$('maxSpread').value||15,1,100),cost:Math.max(0,+$('cost').value||0),expiry:clamp(+$('expiry').value||3,1,12),btSpread:Math.max(0,+$('btSpread').value||0),slippage:Math.max(0,+$('slippage').value||0)}
+}
 function decision(t,r,cls='wait'){$('signalTitle').textContent=t;$('signalTitle').className='signal '+cls;$('reason').textContent=r}
 function addJournal(rec){state.journal.unshift(rec);if(state.journal.length>5000)state.journal.length=5000;save()}
-function enterPending(bar){let m=ms(),due=m.pending.splice(0);for(let p of due){if(bar.time!==p.expectedEntryBar)continue;let entry=bar.open,stop=p.side==='BUY'?Math.min(p.signalLow,entry-p.atr*1.25):Math.max(p.signalHigh,entry+p.atr*1.25),risk=Math.abs(entry-stop);if(!risk||risk<p.atr*.45||risk>p.atr*3)continue;let tp=p.side==='BUY'?[entry+risk,entry+2*risk,entry+3*risk]:[entry-risk,entry-2*risk,entry-3*risk],id=p.id,rec={id,time:new Date(bar.time*1000).toISOString(),market:p.market,side:p.side,setup:p.setup,entry,stop,tp1:tp[0],tp2:tp[1],tp3:tp[2],outcome:'OPEN',netR:0};m.open.push({...p,entry,stop,tp,risk,remaining:p.expires,recordId:id});addJournal(rec)}save()}
-function resolveTrades(bar){let m=ms(),keep=[];for(let t of m.open){let sl=t.side==='BUY'?bar.low<=t.stop:bar.high>=t.stop,tp=t.side==='BUY'?bar.high>=t.tp[0]:bar.low<=t.tp[0],cost=(Math.max(0,+$('cost').value||0)/100)/(t.risk/t.entry)+(2*(+$('slippage').value||0)/10000)/(t.risk/t.entry),rec=state.journal.find(x=>x.id===t.recordId);if(sl){rec.outcome='LOSS · SL';rec.netR=-1-cost;rec.closedAt=new Date(bar.time*1000).toISOString()}else if(tp){rec.outcome='WIN · TP1';rec.netR=1-cost;rec.closedAt=new Date(bar.time*1000).toISOString();if(rec.netR<=0)rec.outcome='LOSS · COSTS'}else{t.remaining--;if(t.remaining<=0){let gross=(t.side==='BUY'?bar.close-t.entry:t.entry-bar.close)/t.risk;rec.netR=gross-cost;rec.outcome=rec.netR>0?'WIN · EXPIRED':rec.netR<0?'LOSS · EXPIRED':'BREAKEVEN · EXPIRED';rec.closedAt=new Date(bar.time*1000).toISOString()}else keep.push(t)}}m.open=keep;save()}
-function processClosedBars(newBars,forming){let m=ms();for(let b of newBars){enterPending(b);resolveTrades(b);let hist=candles.filter(x=>x.time<=b.time);if(hist.length<60)continue;let ctx={15:contexts[15].filter(x=>x.time+900<=b.time),60:contexts[60].filter(x=>x.time+3600<=b.time),240:contexts[240].filter(x=>x.time+14400<=b.time)},s=score(hist,ctx),spr=spreadBps();if(m.lastSignalCandle!==b.time){m.lastSignalCandle=b.time;let p=candidate(hist,s,spr);if(p){p.id=market()+'-'+b.time+'-'+p.side;p.market=market();p.expectedEntryBar=b.time+300;m.pending.push(p)}}m.lastProcessed=b.time}if(forming&&m.pending.length){let due=m.pending.filter(p=>p.expectedEntryBar===forming.time);if(due.length){enterPending(forming);m.pending=m.pending.filter(p=>p.expectedEntryBar>forming.time);}}save()}
-function candleName(c){let b=Math.abs(c.close-c.open),r=Math.max(c.high-c.low,1e-12),uw=c.high-Math.max(c.open,c.close),lw=Math.min(c.open,c.close)-c.low;if(b/r<.1)return'Doji';if(lw/r>.55&&uw/r<.2)return'Lower-wick rejection';if(uw/r>.55&&lw/r<.2)return'Upper-wick rejection';return c.close>c.open?'Bullish candle':'Bearish candle'}
-function render(){if(candles.length<60)return;let s=score(candles,contexts),c=candles.at(-1),spr=spreadBps(),m=ms();lastAnalysis=s;$('price').textContent=px(ticker?.last||c.close);$('bars').textContent='Bars: '+candles.length+' · M5';$('lastCandle').textContent='Last closed: '+new Date(c.time*1000).toLocaleString();$('buyScore').textContent=s.buy+'%';$('sellScore').textContent=s.sell+'%';$('buyBar').style.width=s.buy+'%';$('sellBar').style.width=s.sell+'%';
-for(let [id,v] of [['m15',s.m15],['h1',s.h1],['h4',s.h4],['volatility',fmt(s.at,2)],['regime',s.regime],['spread',Number.isFinite(spr)?fmt(spr,2)+' bps':'STALE / N/A'],['spreadLimit',($('maxSpread').value||15)+' bps'],['candleFlow',candleName(c)],['sixFlow',candles.slice(-6).filter(x=>x.close>x.open).length+' bullish / '+candles.slice(-6).filter(x=>x.close<=x.open).length+' bearish'],['liquidity',s.sw?s.sw.side+' sweep/reclaim':'No fresh sweep'],['structure',s.st.bosUp?'Bullish BOS':s.st.bosDn?'Bearish BOS':'No confirmed BOS'],['trendVote',s.buy>s.sell?'BUY '+s.buy+'%':s.sell>s.buy?'SELL '+s.sell+'%':'Balanced'],['reversalVote',s.sw?s.sw.side+' sweep':'No sweep'],['obVote',(s.ob?'Bull OB ':'')+(s.os?'Bear OB':'')||'No clean OB'],['mtfVote',`15m ${s.m15} · 1h ${s.h1} · 4h ${s.h4}`],['spreadVote',Number.isFinite(spr)&&spr<=+$('maxSpread').value?'PASS':'BLOCK']])$(id).textContent=v;
-$('quality').textContent=Math.max(s.buy,s.sell)+'%';$('sixRows').innerHTML=candles.slice(-6).reverse().map(x=>`<div class="kv"><span>${new Date(x.time*1000).toLocaleTimeString()} · ${candleName(x)}</span><b class="${x.close>=x.open?'green':'red'}">${px(x.close)}</b></div>`).join('');
-let active=m.pending.at(-1)||m.open.at(-1);if(active){$('setupType').textContent=active.setup;$('stage').textContent=active.entry?'TRADE OPEN':'ENTRY PENDING';$('entry').textContent=active.entry?px(active.entry):'Next M5 open';$('stop').textContent=active.stop?px(active.stop):'At entry';$('tp1').textContent=active.tp?px(active.tp[0]):'At entry';$('tp2').textContent=active.tp?px(active.tp[1]):'At entry';$('tp3').textContent=active.tp?px(active.tp[2]):'At entry';$('signalState').textContent=m.open.length+' open · '+m.pending.length+' pending';decision(active.side+(active.entry?' · OPEN':' · PENDING'),active.setup+' · saved locally',active.side==='BUY'?'buy':'sell')}else{$('setupType').textContent='None';$('stage').textContent='Scanning';$('entry').textContent=$('stop').textContent=$('tp1').textContent=$('tp2').textContent=$('tp3').textContent='--';$('signalState').textContent='No open or pending entries';decision('WAIT',!Number.isFinite(spr)||spr>+$('maxSpread').value?'Spread protection: WAIT':s.regime!=='NORMAL'?'Market regime filter: WAIT':'No fully confirmed setup; scanning next completed candle')}
-updateJournalUI()}
-function updateJournalUI(){let j=state.journal,w=j.filter(x=>String(x.outcome).startsWith('WIN')).length,l=j.filter(x=>String(x.outcome).startsWith('LOSS')).length,done=w+l,net=j.reduce((a,x)=>a+(Number.isFinite(+x.netR)?+x.netR:0),0),opens=Object.values(state.markets).reduce((a,m)=>a+(m.open||[]).length,0);$('jTotal').textContent=j.length;$('jWins').textContent=w;$('jLosses').textContent=l;$('jOpen').textContent=opens;$('jWin').textContent=done?fmt(w/done*100,1)+'%':'--';$('jNetR').textContent=(net>=0?'+':'')+fmt(net,2)+'R';$('signalTable').innerHTML=j.length?j.slice(0,100).map(x=>`<tr><td>${new Date(x.time).toLocaleString()}</td><td>${x.market}</td><td class="${x.side==='BUY'?'green':'red'}">${x.side}</td><td>${x.setup}</td><td>${px(x.entry)}</td><td>${px(x.stop)}</td><td>${px(x.tp1)}</td><td>${x.outcome}</td><td>${fmt(+x.netR||0,2)}</td></tr>`).join(''):'<tr><td colspan="9">No paper signals yet.</td></tr>'}
-function initChart(){if(!window.LightweightCharts)return;chart=LightweightCharts.createChart($('chart'),{layout:{background:{color:'#111722'},textColor:'#9aa8ba'},grid:{vertLines:{color:'#1d2938'},horzLines:{color:'#1d2938'}},timeScale:{timeVisible:true},rightPriceScale:{borderColor:'#2a3749'}});series=chart.addCandlestickSeries({upColor:'#22c58b',downColor:'#ff6474',borderUpColor:'#22c58b',borderDownColor:'#ff6474',wickUpColor:'#22c58b',wickDownColor:'#ff6474'});new ResizeObserver(()=>chart.applyOptions({width:$('chart').clientWidth})).observe($('chart'))}
-async function refresh(){if(busy)return;busy=true;try{$('connection').textContent='UPDATING';let sym=market(),[m5,m15,h1,h4]=await Promise.all([getKlines(sym,'5',500),getKlines(sym,'15',200),getKlines(sym,'60',200),getKlines(sym,'240',200)]);let now=Date.now()/1000;candles=m5.filter(x=>x.time+300<=now);contexts={15:m15.filter(x=>x.time+900<=now),60:h1.filter(x=>x.time+3600<=now),240:h4.filter(x=>x.time+14400<=now)};await getTicker(sym);let forming=m5.find(x=>x.time+300>now)||null,m=ms();if(!m.lastProcessed){m.lastProcessed=candles.at(-1)?.time||0;/* Fresh install starts tracking from now; it does not invent old trades. */}else{let fresh=candles.filter(x=>x.time>m.lastProcessed);if(fresh.length)processClosedBars(fresh,forming);else if(forming&&m.pending.some(p=>p.expectedEntryBar===forming.time)) {enterPending(forming);m.pending=m.pending.filter(p=>p.expectedEntryBar!==forming.time);save()}}if(series)series.setData(candles.map(x=>({...x})));render();$('connection').textContent='LIVE · PUBLIC DATA';$('dot').className='dot ok';$('updated').textContent='Updated '+new Date().toLocaleTimeString();save()}catch(e){$('connection').textContent='DATA ERROR';$('dot').className='dot bad';$('updated').textContent=e.message;decision('WAIT','Market data unavailable. No new signal is allowed.')}finally{busy=false}}
-function exportCSV(){let rows=[['time','market','side','setup','entry','stop','tp1','tp2','tp3','outcome','netR','closedAt'],...state.journal.map(x=>[x.time,x.market,x.side,x.setup,x.entry,x.stop,x.tp1,x.tp2,x.tp3,x.outcome,x.netR,x.closedAt||''])],csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ai-scalper-v23-journal.csv';a.click();URL.revokeObjectURL(a.href)}
+function hasExposure(m){return m.pending.length>0||m.open.length>0}
+function makePending(a,ev,sym,spr){
+ let c=a.at(-1),side=ev.side,entry=c.close,stop=side==='BUY'?Math.min(c.low,entry-ev.s.at*1.25):Math.max(c.high,entry+ev.s.at*1.25),risk=Math.abs(entry-stop);
+ if(!risk||risk<ev.s.at*.45||risk>ev.s.at*2.5)return null;
+ return{id:sym+'-'+c.time+'-'+side,market:sym,side,score:ev.score,setup:ev.s.sw?.side===side?'Liquidity-sweep reversal':ev.s.ob||ev.s.os?'SMC OB/FVG':'Trend continuation',created:c.time,expectedEntryBar:c.time+M5,signalLow:c.low,signalHigh:c.high,atr:ev.s.at,expires:settings().expiry,spread:spr,flow:ev.flow.text,why:side==='BUY'?ev.s.whyB:ev.s.whyS}
+}
+function enterPendingAt(m,bar){
+ let keep=[];
+ for(let p of m.pending){
+  if(bar.time<p.expectedEntryBar){keep.push(p);continue}
+  if(bar.time>p.expectedEntryBar)continue;
+  let entry=bar.open,stop=p.side==='BUY'?Math.min(p.signalLow,entry-p.atr*1.25):Math.max(p.signalHigh,entry+p.atr*1.25),risk=Math.abs(entry-stop);
+  if(!risk||risk<p.atr*.45||risk>p.atr*3)continue;
+  let tp=p.side==='BUY'?[entry+risk,entry+2*risk,entry+3*risk]:[entry-risk,entry-2*risk,entry-3*risk];
+  let rec={id:p.id,time:new Date(bar.time*1000).toISOString(),market:p.market,side:p.side,setup:p.setup,entry,stop,tp1:tp[0],tp2:tp[1],tp3:tp[2],outcome:'OPEN',netR:0,flow:p.flow};
+  m.open.push({...p,entry,stop,tp,risk,remaining:p.expires,recordId:p.id});
+  addJournal(rec);
+ }
+ m.pending=keep;
+}
+function tradeCost(t,assumedSpread=null){
+ let pct=settings().cost/100,spread=assumedSpread===null?0:assumedSpread/10000,slip=2*settings().slippage/10000;
+ return(pct+spread+slip)/(t.risk/t.entry)
+}
+function resolveAt(m,bar,assumedSpread=null){
+ let keep=[];
+ for(let t of m.open){
+  let sl=t.side==='BUY'?bar.low<=t.stop:bar.high>=t.stop;
+  let tp=t.side==='BUY'?bar.high>=t.tp[0]:bar.low<=t.tp[0];
+  let rec=state.journal.find(x=>x.id===t.recordId);if(!rec)continue;
+  let cost=tradeCost(t,assumedSpread);
+  if(sl){rec.outcome='LOSS · SL';rec.netR=-1-cost;rec.closedAt=new Date(bar.time*1000).toISOString()}
+  else if(tp){rec.netR=1-cost;rec.outcome=rec.netR>0?'WIN · TP1':'LOSS · COSTS';rec.closedAt=new Date(bar.time*1000).toISOString()}
+  else{t.remaining--;if(t.remaining<=0){let gross=(t.side==='BUY'?bar.close-t.entry:t.entry-bar.close)/t.risk;rec.netR=gross-cost;rec.outcome=rec.netR>0?'WIN · EXPIRED':rec.netR<0?'LOSS · EXPIRED':'BREAKEVEN · EXPIRED';rec.closedAt=new Date(bar.time*1000).toISOString()}else keep.push(t)}
+ }
+ m.open=keep;save()
+}
+/* Each replayed candle gets only its own past history. No future-candle look-ahead. */
+function processOneClosedBar(allBars,index,ctxAll,sym,spr,assumedSpread=null){
+ let bar=allBars[index],m=ms(sym);
+ enterPendingAt(m,bar);resolveAt(m,bar,assumedSpread);
+ let hist=allBars.slice(0,index+1);
+ if(hist.length>=60&&!hasExposure(m)&&m.lastSignalCandle!==bar.time){
+  let ctx={15:ctxAll[15].filter(x=>x.time+900<=bar.time),60:ctxAll[60].filter(x=>x.time+3600<=bar.time),240:ctxAll[240].filter(x=>x.time+14400<=bar.time)};
+  let ev=evaluate(hist,ctx,spr,settings());m.lastSignalCandle=bar.time;
+  if(ev.ok){let p=makePending(hist,ev,sym,spr);if(p)m.pending.push(p)}
+ }
+ m.lastProcessed=bar.time;
+}
+function candleName(c){
+ let b=Math.abs(c.close-c.open),r=Math.max(c.high-c.low,1e-12),uw=c.high-Math.max(c.open,c.close),lw=Math.min(c.open,c.close)-c.low;
+ if(b/r<.1)return'Doji';if(lw/r>.55&&uw/r<.2)return'Lower-wick rejection';if(uw/r>.55&&lw/r<.2)return'Upper-wick rejection';return c.close>c.open?'Bullish candle':'Bearish candle'
+}
+function render(){
+ if(candles.length<60)return;
+ let ev=evaluate(candles,contexts,spreadBps(),settings()),s=ev.s,c=candles.at(-1),spr=spreadBps(),m=ms();
+ $('price').textContent=px(ticker?.last||c.close);$('bars').textContent='Bars: '+candles.length+' · M5';$('lastCandle').textContent='Last closed: '+new Date(c.time*1000).toLocaleString();
+ $('buyScore').textContent=s.buy;$('sellScore').textContent=s.sell;$('buyBar').style.width=s.buy+'%';$('sellBar').style.width=s.sell+'%';
+ let vals={m15:s.m15,h1:s.h1,h4:s.h4,volatility:fmt(s.at,2),regime:s.regime,spread:Number.isFinite(spr)?fmt(spr,2)+' bps':'STALE / N/A',spreadLimit:settings().maxSpread+' bps',candleFlow:candleName(c),sixFlow:candles.slice(-6).filter(x=>x.close>x.open).length+' bullish / '+candles.slice(-6).filter(x=>x.close<=x.open).length+' bearish',liquidity:s.sw?s.sw.side+' sweep/reclaim':'No fresh sweep',structure:s.st.bosUp?'Bullish BOS':s.st.bosDn?'Bearish BOS':'No confirmed BOS',trendVote:s.buy>s.sell?'BUY '+s.buy:s.sell>s.buy?'SELL '+s.sell:'Balanced',reversalVote:s.sw?s.sw.side+' sweep':'No sweep',obVote:(s.ob?'Bull OB ':'')+(s.os?'Bear OB ':'')+(s.fb?'Bull FVG ':'')+(s.fs?'Bear FVG':'')||'No clean zone',flowVote:ev.flow.text,mtfVote:`15m ${s.m15} · 1h ${s.h1} · 4h ${s.h4}`,spreadVote:ev.spreadOK?'PASS':'BLOCK'};
+ for(let [id,v] of Object.entries(vals))$(id).textContent=v;
+ $('quality').textContent=Math.max(s.buy,s.sell);$('sixRows').innerHTML=candles.slice(-6).reverse().map(x=>`<div class="kv"><span>${new Date(x.time*1000).toLocaleTimeString()} · ${candleName(x)}</span><b class="${x.close>=x.open?'green':'red'}">${px(x.close)}</b></div>`).join('');
+ let active=m.pending.at(-1)||m.open.at(-1);
+ if(active){
+  let opened=!!active.entry;$('setupType').textContent=active.setup;$('stage').textContent=opened?'TRADE OPEN':'ENTRY PENDING';
+  $('entry').textContent=opened?px(active.entry):'Next M5 open';$('stop').textContent=opened?px(active.stop):'Calculated at entry';
+  $('tp1').textContent=opened?px(active.tp[0]):'Calculated at entry';$('tp2').textContent=opened?px(active.tp[1]):'Calculated at entry';$('tp3').textContent=opened?px(active.tp[2]):'Calculated at entry';
+  $('signalState').textContent=m.open.length+' open · '+m.pending.length+' pending';
+  decision(active.side+(opened?' · OPEN':' · PENDING'),active.setup+' · '+active.flow,active.side==='BUY'?'buy':'sell')
+ }else{
+  $('setupType').textContent='None';$('stage').textContent='Scanning';$('entry').textContent=$('stop').textContent=$('tp1').textContent=$('tp2').textContent=$('tp3').textContent='--';
+  $('signalState').textContent='No open or pending entries';decision('WAIT',ev.reason,'wait')
+ }
+ updateJournalUI()
+}
+function updateJournalUI(){
+ let j=state.journal,closed=j.filter(x=>x.outcome!=='OPEN'),w=closed.filter(x=>String(x.outcome).startsWith('WIN')).length,l=closed.filter(x=>String(x.outcome).startsWith('LOSS')).length,done=w+l,net=closed.reduce((a,x)=>a+(Number.isFinite(+x.netR)?+x.netR:0),0),opens=Object.values(state.markets).reduce((a,m)=>a+(m.open||[]).length,0);
+ $('jTotal').textContent=closed.length;$('jWins').textContent=w;$('jLosses').textContent=l;$('jOpen').textContent=opens;$('jWin').textContent=done?fmt(w/done*100,1)+'%':'--';$('jNetR').textContent=(net>=0?'+':'')+fmt(net,2)+'R';
+ $('signalTable').innerHTML=j.length?j.slice(0,100).map(x=>`<tr><td>${new Date(x.time).toLocaleString()}</td><td>${x.market}</td><td class="${x.side==='BUY'?'green':'red'}">${x.side}</td><td>${x.setup}</td><td>${px(x.entry)}</td><td>${px(x.stop)}</td><td>${px(x.tp1)}</td><td>${x.outcome}</td><td>${fmt(+x.netR||0,2)}</td></tr>`).join(''):'<tr><td colspan="9">No paper signals yet.</td></tr>'
+}
+function initChart(){
+ if(!window.LightweightCharts)return;
+ chart=LightweightCharts.createChart($('chart'),{layout:{background:{color:'#111722'},textColor:'#9aa8ba'},grid:{vertLines:{color:'#1d2938'},horzLines:{color:'#1d2938'}},timeScale:{timeVisible:true},rightPriceScale:{borderColor:'#2a3749'}});
+ series=chart.addCandlestickSeries({upColor:'#22c58b',downColor:'#ff6474',borderUpColor:'#22c58b',borderDownColor:'#ff6474',wickUpColor:'#22c58b',wickDownColor:'#ff6474'});
+ new ResizeObserver(()=>chart.applyOptions({width:$('chart').clientWidth})).observe($('chart'))
+}
+async function refresh(){
+ if(busy)return;busy=true;
+ try{
+  $('connection').textContent='UPDATING';let sym=market();
+  let [m5,m15,h1,h4]=await Promise.all([getKlines(sym,'5',500),getKlines(sym,'15',200),getKlines(sym,'60',200),getKlines(sym,'240',200)]);
+  let now=Date.now()/1000;candles=m5.filter(x=>x.time+M5<=now);
+  contexts={15:m15.filter(x=>x.time+900<=now),60:h1.filter(x=>x.time+3600<=now),240:h4.filter(x=>x.time+14400<=now)};
+  await getTicker(sym);let m=ms(sym),fresh=candles.filter(x=>x.time>m.lastProcessed);
+  if(!m.lastProcessed){m.lastProcessed=candles.at(-1)?.time||0;m.lastSignalCandle=m.lastProcessed}
+  else if(fresh.length){
+   for(let b of fresh){let idx=candles.findIndex(x=>x.time===b.time);processOneClosedBar(candles,idx,contexts,sym,spreadBps())}
+  }
+  /* Enter a pending signal only when its exact next M5 candle is visible. */
+  let forming=m5.find(x=>x.time+M5>now);
+  if(forming&&m.pending.some(p=>p.expectedEntryBar===forming.time)){
+   enterPendingAt(m,forming);save()
+  }
+  if(series)series.setData(candles.map(x=>({...x})));render();
+  $('connection').textContent='LIVE · PUBLIC DATA';$('dot').className='dot ok';$('updated').textContent='Updated '+new Date().toLocaleTimeString();save()
+ }catch(e){
+  $('connection').textContent='DATA ERROR';$('dot').className='dot bad';$('updated').textContent=e.message;decision('WAIT','Market data unavailable. No new signal is allowed.','wait')
+ }finally{busy=false}
+}
+function exportCSV(){
+ let rows=[['time','market','side','setup','entry','stop','tp1','tp2','tp3','outcome','netR','closedAt','flow'],...state.journal.map(x=>[x.time,x.market,x.side,x.setup,x.entry,x.stop,x.tp1,x.tp2,x.tp3,x.outcome,x.netR,x.closedAt||'',x.flow||''])];
+ let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ai-scalper-v24-journal.csv';a.click();URL.revokeObjectURL(a.href)
+}
 function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-async function runBacktest(){let btn=$('runBacktest');btn.disabled=true;$('btStatus').textContent='Downloading historical candles…';try{let sym=market(),[raw,raw15,raw60,raw240]=await Promise.all([getKlines(sym,'5',1000),getKlines(sym,'15',200),getKlines(sym,'60',200),getKlines(sym,'240',200)]),now=Date.now()/1000,a=raw.filter(x=>x.time+300<=now),c15=raw15.filter(x=>x.time+900<=now),c60=raw60.filter(x=>x.time+3600<=now),c240=raw240.filter(x=>x.time+14400<=now),trades=[],pending=null,open=null,assumed=+$('btSpread').value||0,limit=+$('maxSpread').value||15,costPct=(+$('cost').value||0)/100,slip=2*(+$('slippage').value||0)/10000,spreadCost=assumed/10000;
-if(a.length<100)throw Error('Not enough completed M5 candles for a useful replay.');
-for(let i=60;i<a.length;i++){let bar=a[i];if(pending){if(bar.time===pending.expected){let entry=bar.open,stop=pending.side==='BUY'?Math.min(pending.low,entry-pending.atr*1.25):Math.max(pending.high,entry+pending.atr*1.25),risk=Math.abs(entry-stop);if(risk>0&&risk>=pending.atr*.45&&risk<=pending.atr*3){open={...pending,entry,stop,risk,tp:pending.side==='BUY'?entry+risk:entry-risk,remaining:pending.expires,cost:(costPct+slip+spreadCost)/(risk/entry)}}pending=null}
-else if(bar.time>pending.expected)pending=null}
-if(open){let sl=open.side==='BUY'?bar.low<=open.stop:bar.high>=open.stop,tp=open.side==='BUY'?bar.high>=open.tp:bar.low<=open.tp;if(sl){trades.push(-1-open.cost);open=null}else if(tp){trades.push(1-open.cost);open=null}else{open.remaining--;if(open.remaining<=0){let gross=(open.side==='BUY'?bar.close-open.entry:open.entry-bar.close)/open.risk;trades.push(gross-open.cost);open=null}}}
-let hist=a.slice(0,i+1),ctx={15:c15.filter(x=>x.time+900<=bar.time),60:c60.filter(x=>x.time+3600<=bar.time),240:c240.filter(x=>x.time+14400<=bar.time)},s=score(hist,ctx);if(!pending&&!open&&assumed<=limit&&s.regime==='NORMAL'){let side=s.buy>=s.sell?'BUY':'SELL',sc=side==='BUY'?s.buy:s.sell,align=[s.m15,s.h1,s.h4].filter(x=>x===(side==='BUY'?'BULLISH':'BEARISH')).length;if(sc>=(+$('threshold').value||70)&&Math.abs(s.buy-s.sell)>=12&&align>=1&&s.at){let stop=side==='BUY'?Math.min(bar.low,bar.close-s.at*1.25):Math.max(bar.high,bar.close+s.at*1.25),risk=Math.abs(bar.close-stop);if(risk>=s.at*.45&&risk<=s.at*2.5)pending={side,low:bar.low,high:bar.high,atr:s.at,expires:+$('expiry').value||3,expected:bar.time+300}}}}
-if(open)trades.push((open.side==='BUY'?(a.at(-1).close-open.entry):(open.entry-a.at(-1).close))/open.risk-open.cost);
-let wins=trades.filter(x=>x>0),losses=trades.filter(x=>x<0),grossWin=wins.reduce((x,y)=>x+y,0),grossLoss=-losses.reduce((x,y)=>x+y,0),net=trades.reduce((x,y)=>x+y,0),pf=grossLoss?grossWin/grossLoss:grossWin?Infinity:0;let eq=0,peak=0,dd=0;for(let x of trades){eq+=x;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq)}
-$('btTrades').textContent=trades.length;$('btWin').textContent=trades.length?fmt(wins.length/trades.length*100,1)+'%':'--';$('btPF').textContent=pf===Infinity?'∞':fmt(pf,2);$('btNet').textContent=(net>=0?'+':'')+fmt(net,2)+'R';$('btDD').textContent=fmt(dd,2)+'R';$('btExp').textContent=trades.length?fmt(net/trades.length,3)+'R':'--';$('btStatus').textContent='Completed · '+a.length+' closed M5 bars';$('btNotes').textContent=`${sym}: replayed ${new Date(a[0].time*1000).toLocaleString()} to ${new Date(a.at(-1).time*1000).toLocaleString()}. Assumed spread ${fmt(assumed,1)} bps (limit ${limit}), round-trip cost ${fmt(costPct*100,3)}%, extra slippage ${fmt(+$('slippage').value||0,1)} bps per side. Conservative SL-first handling. Results are simulated and do not prove future profitability.`}
-catch(e){$('btStatus').textContent='Backtest failed: '+e.message}finally{btn.disabled=false}}
-$('market').addEventListener('change',()=>{ticker=null;tickerAt=0;refresh()});$('refresh').onclick=refresh;$('saveSettings').onclick=()=>{let v={};for(let k of ['threshold','maxSpread','cost','expiry','btSpread','slippage'])v[k]=$(k).value;localStorage.setItem(SETTINGS,JSON.stringify(v));render();$('updated').textContent='Settings saved'};
-$('clearPending').onclick=()=>{ms().pending=[];save();render()};$('export').onclick=exportCSV;$('reset').onclick=()=>{if(confirm('Delete the entire saved paper journal, pending setups and open paper trades for all markets?')){state={version:1,markets:{},journal:[]};save();updateJournalUI();render()}};
-$('backup').onclick=()=>download('ai-scalper-v23-backup.json',JSON.stringify(state,null,2),'application/json');$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.version!==1||!x.markets||!Array.isArray(x.journal))throw Error('Invalid V23 backup');if(confirm('Replace current local journal and trade state with this backup?')){state=x;save();updateJournalUI();refresh()}}catch(err){alert('Restore failed: '+err.message)}e.target.value=''};
+function backtestClose(open,bar,assumed){
+ let sl=open.side==='BUY'?bar.low<=open.stop:bar.high>=open.stop,tp=open.side==='BUY'?bar.high>=open.tp:bar.low<=open.tp,cost=(settings().cost/100+assumed/10000+2*settings().slippage/10000)/(open.risk/open.entry);
+ if(sl)return-1-cost;if(tp)return 1-cost;
+ open.remaining--;if(open.remaining<=0){let gross=(open.side==='BUY'?bar.close-open.entry:open.entry-bar.close)/open.risk;return gross-cost}
+ return null
+}
+async function runBacktest(){
+ let btn=$('runBacktest');btn.disabled=true;$('btStatus').textContent='Downloading historical candles…';
+ try{
+  let sym=market(),[raw,r15,r60,r240]=await Promise.all([getKlines(sym,'5',1000),getKlines(sym,'15',200),getKlines(sym,'60',200),getKlines(sym,'240',200)]);
+  let now=Date.now()/1000,a=raw.filter(x=>x.time+M5<=now),ctxAll={15:r15.filter(x=>x.time+900<=now),60:r60.filter(x=>x.time+3600<=now),240:r240.filter(x=>x.time+14400<=now)};
+  if(a.length<100)throw Error('Not enough completed M5 candles for a useful replay.');
+  let trades=[],pending=null,open=null,assumed=settings().btSpread,limit=settings().maxSpread;
+  for(let i=60;i<a.length;i++){
+   let bar=a[i];
+   if(pending&&bar.time===pending.expected){
+    let entry=bar.open,stop=pending.side==='BUY'?Math.min(pending.low,entry-pending.atr*1.25):Math.max(pending.high,entry+pending.atr*1.25),risk=Math.abs(entry-stop);
+    if(risk>0&&risk>=pending.atr*.45&&risk<=pending.atr*3)open={...pending,entry,stop,risk,tp:pending.side==='BUY'?entry+risk:entry-risk,remaining:pending.expires};
+    pending=null
+   }else if(pending&&bar.time>pending.expected)pending=null;
+   if(open){let result=backtestClose(open,bar,assumed);if(result!==null){trades.push(result);open=null}}
+   let hist=a.slice(0,i+1),ctx={15:ctxAll[15].filter(x=>x.time+900<=bar.time),60:ctxAll[60].filter(x=>x.time+3600<=bar.time),240:ctxAll[240].filter(x=>x.time+14400<=bar.time)};
+   if(!pending&&!open&&assumed<=limit){
+    let ev=evaluate(hist,ctx,assumed,settings());
+    if(ev.ok){let p=makePending(hist,ev,sym,assumed);if(p)pending={side:p.side,low:p.signalLow,high:p.signalHigh,atr:p.atr,expires:p.expires,expected:p.expectedEntryBar}}
+   }
+  }
+  /* Do not count an unfinished position as a completed win/loss. */
+  let wins=trades.filter(x=>x>0),losses=trades.filter(x=>x<0),grossWin=wins.reduce((x,y)=>x+y,0),grossLoss=-losses.reduce((x,y)=>x+y,0),net=trades.reduce((x,y)=>x+y,0),pf=grossLoss?grossWin/grossLoss:grossWin?Infinity:0;
+  let eq=0,peak=0,dd=0;for(let x of trades){eq+=x;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq)}
+  $('btTrades').textContent=trades.length;$('btWins').textContent=wins.length;$('btLosses').textContent=losses.length;
+  $('btWin').textContent=trades.length?fmt(wins.length/trades.length*100,1)+'%':'--';$('btPF').textContent=pf===Infinity?'∞':fmt(pf,2);
+  $('btNet').textContent=(net>=0?'+':'')+fmt(net,2)+'R';$('btDD').textContent=fmt(dd,2)+'R';$('btExp').textContent=trades.length?fmt(net/trades.length,3)+'R':'--';
+  $('btStatus').textContent='Completed · '+a.length+' closed M5 bars';
+  $('btNotes').textContent=`${sym}: ${new Date(a[0].time*1000).toLocaleString()} to ${new Date(a.at(-1).time*1000).toLocaleString()}. Assumed spread ${fmt(assumed,1)} bps; limit ${fmt(limit,1)} bps; round-trip cost ${fmt(settings().cost,3)}%; extra slippage ${fmt(settings().slippage,1)} bps per side. Incomplete final trades are excluded. Conservative SL-first handling. Historical results do not prove future profitability.`
+ }catch(e){$('btStatus').textContent='Backtest failed: '+e.message}
+ finally{btn.disabled=false}
+}
+$('market').addEventListener('change',()=>{ticker=null;tickerAt=0;candles=[];if(series)series.setData([]);refresh()});
+$('refresh').onclick=refresh;
+$('saveSettings').onclick=()=>{localStorage.setItem(SETTINGS,JSON.stringify(settings()));render();$('updated').textContent='Settings saved'};
+$('clearPending').onclick=()=>{ms().pending=[];save();render()};
+$('export').onclick=exportCSV;
+$('reset').onclick=()=>{if(confirm('Delete the entire saved paper journal, pending setups and open paper trades for all markets?')){state={version:2,markets:{},journal:[]};save();updateJournalUI();render()}};
+$('backup').onclick=()=>download('ai-scalper-v24-backup.json',JSON.stringify(state,null,2),'application/json');
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{let x=JSON.parse(await f.text());if(x.version!==2||!x.markets||!Array.isArray(x.journal))throw Error('Invalid V24 backup');
+ if(confirm('Replace current local journal and trade state with this backup?')){state=x;save();updateJournalUI();refresh()}}
+ catch(err){alert('Restore failed: '+err.message)}e.target.value=''
+};
 $('runBacktest').onclick=runBacktest;
 try{let v=JSON.parse(localStorage.getItem(SETTINGS)||'{}');for(let k in v)if($(k))$(k).value=v[k]}catch{}
-load();initChart();updateJournalUI();refresh();setInterval(refresh,12000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('beforeunload',save);
+load();initChart();updateJournalUI();refresh();setInterval(refresh,12000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+window.addEventListener('beforeunload',save);
 })();
-</script></body></html>
+</script>
+</body>
+</html>
