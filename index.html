@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gold M5 Signal Bot</title>
+<title>Gold M5 Signal Bot V3</title>
 <style>
 body{font-family:Arial,sans-serif;background:#0b0f14;color:#eee;margin:0;padding:14px}
 .card{background:#151c24;border-radius:14px;padding:16px;margin:12px 0}
@@ -10,217 +10,195 @@ button,select{width:100%;padding:13px;margin:6px 0;border:0;border-radius:10px;f
 button{background:#f5b301;font-weight:bold}table{width:100%;font-size:14px;border-collapse:collapse}
 td{padding:7px;border-bottom:1px solid #333}.small{color:#aaa;font-size:13px}
 </style></head><body>
-<h2>🥇 Gold Signal Bot M5</h2>
-<div class="small">Bybit XAUUSDT live • Channel breakout • 1 signal only • No martingale</div>
+<h2>🥇 Gold Signal Bot V3</h2>
+<div class="small">M15 channel + M5 entry • Bybit XAUUSDT • London/NY only</div>
 
 <div class="card">
 <label>Preset</label>
 <select id="preset">
-<option value="safe">Combo Safe (balanced)</option>
-<option value="hiwr">HiWR (strict, fewer signals)</option>
-<option value="active">Safe Active (more signals)</option>
-<option value="triple">Triple Plus (aggressive)</option>
+<option value="safe">Combo Safe (max 3/day)</option>
+<option value="hiwr">HiWR (max 2/day)</option>
+<option value="active">Safe Active (max 5/day)</option>
+<option value="triple">Triple Plus (max 6/day)</option>
 </select>
 <button id="refreshBtn" type="button">Refresh Live Signal</button>
 <div id="statusBox" class="small">Loading...</div>
 </div>
 
 <div class="card">
-<div>Live Price</div>
-<div class="big" id="priceBox">-</div>
+<div>Live Price</div><div class="big" id="priceBox">-</div>
 <div class="big wait" id="signalBox">WAIT</div>
 <table>
+<tr><td>Session</td><td id="sessionBox">-</td></tr>
 <tr><td>Spread</td><td id="spreadBox">-</td></tr>
-<tr><td>Buy Stop level</td><td id="buyBox">-</td></tr>
-<tr><td>Sell Stop level</td><td id="sellBox">-</td></tr>
+<tr><td>Buy Stop (M15 high)</td><td id="buyBox">-</td></tr>
+<tr><td>Sell Stop (M15 low)</td><td id="sellBox">-</td></tr>
 <tr><td>Entry</td><td id="entryBox">-</td></tr>
 <tr><td>Stop Loss</td><td id="slBox">-</td></tr>
 <tr><td>Breakeven at</td><td id="beBox">-</td></tr>
 <tr><td>Take Profit</td><td id="tpBox">-</td></tr>
 <tr><td>Reason</td><td id="reasonBox">-</td></tr>
 <tr><td>Updated</td><td id="timeBox">-</td></tr>
-</table>
-</div>
+</table></div>
 
-<div class="card">
-<h3>Backtest</h3>
+<div class="card"><h3>Backtest</h3>
 <select id="daysBox">
-<option value="3">Last 3 days</option>
-<option value="7" selected>Last 7 days</option>
-<option value="14">Last 14 days</option>
+<option value="7">Last 7 days</option>
+<option value="14" selected>Last 14 days</option>
+<option value="30">Last 30 days</option>
 </select>
 <button id="btBtn" type="button">Run Backtest All Presets</button>
-<div id="btBox">Press button</div>
-</div>
+<div id="btBox">Press button</div></div>
 
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
-const KLINE = "https://api.bybit.com/v5/market/kline?category=linear&symbol=XAUUSDT&interval=5";
-const TICKER = "https://api.bybit.com/v5/market/tickers?category=linear&symbol=XAUUSDT";
-const PRESETS = {
-  safe:   {name:"Combo Safe",  lookback:96,  buffer:0.30, rr:1.5, slMult:0.60, maxHold:72},
-  hiwr:   {name:"HiWR",        lookback:144, buffer:0.60, rr:1.2, slMult:0.50, maxHold:96},
-  active: {name:"Safe Active", lookback:48,  buffer:0.20, rr:1.5, slMult:0.60, maxHold:48},
-  triple: {name:"Triple Plus", lookback:32,  buffer:0.10, rr:2.0, slMult:0.70, maxHold:36}
+const $=id=>document.getElementById(id);
+const BASE="https://api.bybit.com/v5/market/kline?category=linear&symbol=XAUUSDT&interval=";
+const TICKER="https://api.bybit.com/v5/market/tickers?category=linear&symbol=XAUUSDT";
+/* lookback = M15 bars. 32 bars = 8 hours, like original M15 bot */
+const PRESETS={
+ safe:{name:"Combo Safe",lookback:32,buffer:0.40,rr:1.6,atrMult:2.0,maxHold:60,maxDay:3},
+ hiwr:{name:"HiWR",lookback:48,buffer:0.70,rr:1.4,atrMult:1.8,maxHold:72,maxDay:2},
+ active:{name:"Safe Active",lookback:20,buffer:0.30,rr:1.6,atrMult:2.0,maxHold:48,maxDay:5},
+ triple:{name:"Triple Plus",lookback:16,buffer:0.20,rr:1.8,atrMult:2.2,maxHold:36,maxDay:6}
 };
-const fmt = n => (n === null || n === undefined || isNaN(n)) ? "-" : Number(n).toFixed(2);
+const fmt=n=>(n===null||n===undefined||isNaN(n))?"-":Number(n).toFixed(2);
 
-async function fetchCandles(limit, end) {
-  let url = KLINE + "&limit=" + limit + (end ? "&end=" + end : "");
-  let res = await fetch(url);
-  let json = await res.json();
-  if (json.retCode !== 0) throw new Error(json.retMsg || "Bybit kline error");
-  return json.result.list
-    .map(x => ({t:Number(x[0]), o:Number(x[1]), h:Number(x[2]), l:Number(x[3]), c:Number(x[4])}))
-    .sort((a,b) => a.t - b.t);
+async function fetchCandles(interval,limit,end){
+ let url=BASE+interval+"&limit="+limit+(end?"&end="+end:"");
+ let j=await (await fetch(url)).json();
+ if(j.retCode!==0)throw new Error(j.retMsg||"Bybit error");
+ return j.result.list.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4]}))
+   .sort((a,b)=>a.t-b.t);
 }
-
-async function fetchSpread() {
-  try {
-    let res = await fetch(TICKER);
-    let json = await res.json();
-    let t = json.result.list[0];
-    return Math.abs(Number(t.ask1Price) - Number(t.bid1Price));
-  } catch(e) { return null; }
+async function fetchMany(interval,need){
+ let all=[],end=null;
+ while(all.length<need){
+  let part=await fetchCandles(interval,1000,end);
+  if(!part.length)break;
+  all=part.concat(all);end=part[0].t-1;
+ }
+ let map={};all.forEach(x=>map[x.t]=x);
+ return Object.values(map).sort((a,b)=>a.t-b.t);
 }
-
-function getChannel(data, i, p) {
-  let part = data.slice(i - p.lookback, i);
-  return {
-    high: Math.max.apply(null, part.map(x => x.h)),
-    low:  Math.min.apply(null, part.map(x => x.l))
-  };
+async function fetchSpread(){
+ try{let j=await (await fetch(TICKER)).json();let t=j.result.list[0];
+  return Math.abs(+t.ask1Price-+t.bid1Price);}catch(e){return null;}
 }
-
-function makeSignal(data, p, spread) {
-  let i = data.length - 2;              // last CLOSED M5 candle
-  let ch = getChannel(data, i, p);
-  let last = data[i];
-  let price = data[data.length - 1].c;  // live candle price
-  let buyLevel = ch.high + p.buffer;
-  let sellLevel = ch.low - p.buffer;
-  let width = ch.high - ch.low;
-  let out = {price:price, buyLevel:buyLevel, sellLevel:sellLevel,
-             sig:"WAIT", entry:null, sl:null, be:null, tp:null,
-             reason:"Price inside channel. No trade. Wait for M5 close outside."};
-
-  if (spread !== null && spread > 1.00) {
-    out.reason = "Spread too high. WAIT.";
-    return out;
+/* Uganda = UTC+3. Trade 11:00-21:00 EAT = 08:00-18:00 UTC, Mon-Fri */
+function inSession(ts){
+ let d=new Date(ts),day=d.getUTCDay(),h=d.getUTCHours();
+ return day>=1&&day<=5&&h>=8&&h<18;
+}
+function atr(data,i){
+ let sum=0,n=0;
+ for(let j=Math.max(1,i-13);j<=i;j++){
+  let tr=Math.max(data[j].h-data[j].l,
+    Math.abs(data[j].h-data[j-1].c),Math.abs(data[j].l-data[j-1].c));
+  sum+=tr;n++;
+ }
+ return n?sum/n:1;
+}
+/* M15 channel using only CLOSED M15 bars before time ts */
+function channelAt(m15,ts,p){
+ let closed=m15.filter(x=>x.t+15*60000<=ts);
+ if(closed.length<p.lookback)return null;
+ let part=closed.slice(closed.length-p.lookback);
+ return{high:Math.max.apply(null,part.map(x=>x.h)),
+        low:Math.min.apply(null,part.map(x=>x.l))};
+}
+function signalAt(m5,m15,i,p){
+ let c=m5[i],ch=channelAt(m15,c.t+5*60000,p);
+ if(!ch)return null;
+ let buy=ch.high+p.buffer,sell=ch.low-p.buffer;
+ let side=c.c>buy?1:(c.c<sell?-1:0);
+ let risk=Math.min(Math.max(atr(m5,i)*p.atrMult,1.5),6); /* SL capped 1.5 to 6 dollars */
+ return{ch:ch,buy:buy,sell:sell,side:side,risk:risk};
+}
+async function loadLive(){
+ try{
+  $("statusBox").textContent="Loading Bybit...";
+  let m5=await fetchCandles(5,300);
+  let m15=await fetchCandles(15,200);
+  let spread=await fetchSpread();
+  let p=PRESETS[$("preset").value];
+  let i=m5.length-2; /* last closed M5 */
+  let s=signalAt(m5,m15,i,p);
+  let price=m5[m5.length-1].c;
+  let ok=inSession(Date.now());
+  $("priceBox").textContent=fmt(price);
+  $("sessionBox").textContent=ok?"London/NY ✅":"Closed ❌ WAIT (11:00-21:00 UG)";
+  $("spreadBox").textContent=fmt(spread);
+  $("buyBox").textContent=fmt(s.buy);$("sellBox").textContent=fmt(s.sell);
+  let sig="WAIT",entry=null,sl=null,be=null,tp=null;
+  let reason="Price inside M15 channel. Wait M5 close outside.";
+  if(!ok)reason="Outside session. Original bot also avoids dead hours.";
+  else if(spread!==null&&spread>1)reason="Spread too high. WAIT.";
+  else if(s.side!==0){
+   sig=s.side===1?"BUY":"SELL";entry=price;
+   sl=price-s.side*s.risk;be=price+s.side*s.risk*0.7;tp=price+s.side*s.risk*p.rr;
+   reason="M5 closed outside M15 channel. Breakout "+sig+".";
   }
-  if (last.c > buyLevel) {
-    let risk = width * p.slMult;
-    out.sig = "BUY"; out.entry = price;
-    out.sl = price - risk; out.be = price + risk * 0.5;
-    out.tp = price + risk * p.rr;
-    out.reason = "M5 candle closed above channel high. Breakout BUY.";
-  } else if (last.c < sellLevel) {
-    let risk = width * p.slMult;
-    out.sig = "SELL"; out.entry = price;
-    out.sl = price + risk; out.be = price - risk * 0.5;
-    out.tp = price - risk * p.rr;
-    out.reason = "M5 candle closed below channel low. Breakout SELL.";
-  }
-  return out;
+  $("signalBox").textContent=sig;
+  $("signalBox").className="big "+sig.toLowerCase();
+  $("entryBox").textContent=fmt(entry);$("slBox").textContent=fmt(sl);
+  $("beBox").textContent=fmt(be);$("tpBox").textContent=fmt(tp);
+  $("reasonBox").textContent=reason;
+  $("timeBox").textContent=new Date().toLocaleTimeString();
+  $("statusBox").textContent="Live ✅ Refresh every 30 seconds";
+ }catch(e){$("statusBox").textContent="Error: "+e.message;}
 }
-
-async function loadLive() {
-  try {
-    $("statusBox").textContent = "Loading Bybit...";
-    let data = await fetchCandles(300);
-    if (data.length < 160) throw new Error("Not enough candles");
-    let spread = await fetchSpread();
-    let p = PRESETS[$("preset").value];
-    let s = makeSignal(data, p, spread);
-
-    $("priceBox").textContent = fmt(s.price);
-    $("signalBox").textContent = s.sig;
-    $("signalBox").className = "big " + s.sig.toLowerCase();
-    $("spreadBox").textContent = fmt(spread);
-    $("buyBox").textContent = fmt(s.buyLevel);
-    $("sellBox").textContent = fmt(s.sellLevel);
-    $("entryBox").textContent = fmt(s.entry);
-    $("slBox").textContent = fmt(s.sl);
-    $("beBox").textContent = fmt(s.be);
-    $("tpBox").textContent = fmt(s.tp);
-    $("reasonBox").textContent = s.reason;
-    $("timeBox").textContent = new Date().toLocaleTimeString();
-    $("statusBox").textContent = "Live ✅ Auto refresh every 30 seconds";
-  } catch(e) {
-    $("statusBox").textContent = "Error: " + e.message;
+function backtest(m5,m15,p){
+ let trades=[],perDay={},i=60;
+ while(i<m5.length-1){
+  let c=m5[i];
+  if(!inSession(c.t)){i++;continue;}
+  let day=new Date(c.t).toISOString().slice(0,10);
+  if((perDay[day]||0)>=p.maxDay){i++;continue;}
+  let s=signalAt(m5,m15,i,p);
+  if(!s||s.side===0){i++;continue;}
+  let side=s.side,entry=m5[i+1].o,risk=s.risk;
+  let sl=entry-side*risk,tp=entry+side*risk*p.rr,beLevel=entry+side*risk*0.7;
+  let beDone=false,result=null;
+  let exitBar=Math.min(i+p.maxHold,m5.length-1);
+  for(let j=i+1;j<=exitBar;j++){
+   let b=m5[j];
+   if(side===1&&b.l<=sl){result=beDone?0:-risk;exitBar=j;break;}
+   if(side===1&&b.h>=tp){result=risk*p.rr;exitBar=j;break;}
+   if(side===-1&&b.h>=sl){result=beDone?0:-risk;exitBar=j;break;}
+   if(side===-1&&b.l<=tp){result=risk*p.rr;exitBar=j;break;}
+   if(!beDone&&((side===1&&b.h>=beLevel)||(side===-1&&b.l<=beLevel))){
+     beDone=true;sl=entry; /* move SL to breakeven */
+   }
   }
+  if(result===null)result=side*(m5[exitBar].c-entry);
+  trades.push(result);perDay[day]=(perDay[day]||0)+1;
+  i=exitBar+6; /* cooldown 30 min */
+ }
+ let wins=trades.filter(x=>x>0).length;
+ let net=trades.reduce((a,b)=>a+b,0);
+ let bal=0,peak=0,dd=0;
+ trades.forEach(x=>{bal+=x;peak=Math.max(peak,bal);dd=Math.max(dd,peak-bal);});
+ return{n:trades.length,win:trades.length?wins/trades.length*100:0,net:net,dd:dd};
 }
-
-function backtest(data, p) {
-  let trades = [], i = p.lookback;
-  while (i < data.length - 1) {
-    let ch = getChannel(data, i, p);
-    let c = data[i];
-    let side = 0;
-    if (c.c > ch.high + p.buffer) side = 1;
-    if (c.c < ch.low - p.buffer) side = -1;
-    if (side === 0) { i++; continue; }
-
-    let entry = data[i + 1].o;
-    let risk = (ch.high - ch.low) * p.slMult;
-    let sl = entry - side * risk;
-    let tp = entry + side * risk * p.rr;
-    let result = null;
-    let exitBar = Math.min(i + p.maxHold, data.length - 1);
-
-    for (let j = i + 1; j <= exitBar; j++) {
-      let b = data[j];
-      if (side === 1 && b.l <= sl)  { result = -risk;        exitBar = j; break; }
-      if (side === 1 && b.h >= tp)  { result = risk * p.rr;  exitBar = j; break; }
-      if (side === -1 && b.h >= sl) { result = -risk;        exitBar = j; break; }
-      if (side === -1 && b.l <= tp) { result = risk * p.rr;  exitBar = j; break; }
-    }
-    if (result === null) result = side * (data[exitBar].c - entry);
-    trades.push(result);
-    i = exitBar + 1; // 1 trade at a time, like original
-  }
-  let wins = trades.filter(x => x > 0).length;
-  let net = trades.reduce((a,b) => a + b, 0);
-  let bal = 0, peak = 0, dd = 0;
-  trades.forEach(x => { bal += x; peak = Math.max(peak, bal); dd = Math.max(dd, peak - bal); });
-  return {n:trades.length, win:trades.length ? wins / trades.length * 100 : 0, net:net, dd:dd};
+async function runBacktest(){
+ $("btBox").textContent="Loading candles...";
+ try{
+  let days=+$("daysBox").value;
+  let m5=await fetchMany(5,days*288+200);
+  let m15=await fetchMany(15,days*96+200);
+  let html="<table><tr><td><b>Preset</b></td><td><b>Trades</b></td><td><b>Win%</b></td><td><b>Net</b></td><td><b>Max DD</b></td></tr>";
+  Object.keys(PRESETS).forEach(k=>{
+   let r=backtest(m5,m15,PRESETS[k]);
+   html+="<tr><td>"+PRESETS[k].name+"</td><td>"+r.n+"</td><td>"+fmt(r.win)+
+     "%</td><td>"+fmt(r.net)+"</td><td>"+fmt(r.dd)+"</td></tr>";
+  });
+  html+="</table><p class='small'>With breakeven + session filter. Before spread/fees.</p>";
+  $("btBox").innerHTML=html;
+ }catch(e){$("btBox").textContent="Error: "+e.message;}
 }
-
-async function runBacktest() {
-  $("btBox").textContent = "Loading old M5 candles...";
-  try {
-    let days = Number($("daysBox").value);
-    let need = days * 288 + 200;
-    let all = [], end = null;
-    while (all.length < need) {
-      let part = await fetchCandles(1000, end);
-      if (!part.length) break;
-      all = part.concat(all);
-      end = part[0].t - 1;
-    }
-    let map = {};
-    all.forEach(x => { map[x.t] = x; });
-    all = Object.values(map).sort((a,b) => a.t - b.t);
-
-    let html = "<table><tr><td><b>Preset</b></td><td><b>Trades</b></td>" +
-               "<td><b>Win%</b></td><td><b>Net move</b></td><td><b>Max DD</b></td></tr>";
-    Object.keys(PRESETS).forEach(k => {
-      let r = backtest(all, PRESETS[k]);
-      html += "<tr><td>" + PRESETS[k].name + "</td><td>" + r.n + "</td><td>" +
-              fmt(r.win) + "%</td><td>" + fmt(r.net) + "</td><td>" + fmt(r.dd) + "</td></tr>";
-    });
-    html += "</table><p class='small'>Before spread/fees. Past test does not guarantee future.</p>";
-    $("btBox").innerHTML = html;
-  } catch(e) {
-    $("btBox").textContent = "Error: " + e.message;
-  }
-}
-
-$("refreshBtn").addEventListener("click", loadLive);
-$("btBtn").addEventListener("click", runBacktest);
-$("preset").addEventListener("change", loadLive);
-loadLive();
-setInterval(loadLive, 30000);
-</script>
-</body></html>
+$("refreshBtn").addEventListener("click",loadLive);
+$("btBtn").addEventListener("click",runBacktest);
+$("preset").addEventListener("change",loadLive);
+loadLive();setInterval(loadLive,30000);
+</script></body></html>
