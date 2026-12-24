@@ -14,8 +14,8 @@ h1{font-size:16px;margin:0;color:var(--gold)}
 .BUY{color:var(--buy)}.SELL{color:var(--sell)}.WAIT{color:var(--mute)}
 small,#status{color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td{padding:5px 0;border-bottom:1px solid var(--line)}td+td{text-align:right}
-canvas{width:100%;height:150px;margin:10px 0}
+td{padding:5px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;padding-left:4px}#bt{font-size:13px}
+canvas{width:100%;margin:10px 0;background:#fff!important}
 button{font:inherit;padding:9px 14px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px}
 ul{padding-left:18px}
 /* poster style: dark navy, gold, glowing panels */
@@ -40,7 +40,7 @@ button{border-color:var(--gold);color:var(--gold);font-weight:700}
 <div id="react" class="WAIT">Wisest Engine is reading the market…</div>
 <table id="trade"></table>
 <small>Live M5 candles</small>
-<canvas id="chart" width="520" height="150"></canvas>
+<canvas id="chart" width="720" height="760"></canvas>
 <table id="info"></table>
 <p><button id="sound">Turn sound on</button></p>
 <h1>Backtest</h1>
@@ -71,6 +71,7 @@ async function loadHistory(){
 async function connect(){
   try{liveCandles=await loadHistory()}
   catch(e){$('status').textContent='Could not load Bybit candles: '+e.message+'. Retrying…';setTimeout(connect,5000);return}
+  livePrice=liveCandles[liveCandles.length-1].c;marks.clear();evaluate();draw();
   ws=new WebSocket('wss://stream.bybit.com/v5/public/linear');
   ws.onopen=()=>ws.send(JSON.stringify({op:'subscribe',args:['kline.5.BTCUSDT']}));
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.topic)m.data.forEach(onKline)};
@@ -154,7 +155,7 @@ function evaluate(history){
   let buy=bs>=C.minScore&&bs>ss&&m1>0&&bullPat&&trend>0&&!dnRev&&bc>=2&&!sweepS&&!obS&&!brkS&&rsi<70;
   let sell=ss>=C.minScore&&ss>bs&&m1<0&&bearPat&&trend<0&&!upRev&&sc>=2&&!sweepB&&!obB&&!brkB&&rsi>30;
   if(doji)buy=sell=false;
-  const side=buy?'BUY':sell?'SELL':null,result={side,atr,score:buy?bs:ss};
+  const side=buy?'BUY':sell?'SELL':null,result={side,atr,score:buy?bs:ss,trend,strong:max(bull,bear)>=5};
   if(history)return result;
   const strong=max(bull,bear)>=5?'Strong ':'';
   const msg=upRev&&trend>=0?['WAIT','⚠️ Uptrend may be reversing']:dnRev&&trend<=0?['WAIT','⚠️ Downtrend may be reversing']:trend>0?['BUY','▲ '+strong+'Uptrend detected by the Wisest Engine']:trend<0?['SELL','▼ '+strong+'Downtrend detected by the Wisest Engine']:['WAIT','Ranging market. Waiting.'];
@@ -188,16 +189,43 @@ function show(){
 }
 function rows(id,data){$(id).innerHTML=data.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')}
 function log(t){const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString()+'  '+t;$('log').prepend(li)}
+const marks=new Map(); // Wisest Engine result per closed candle
+function mark(i){
+  const t=liveCandles[i].t;
+  if(!marks.has(t))marks.set(t,evaluate(liveCandles.slice(max(0,i-1499),i+1))||{});
+  return marks.get(t);
+}
 function draw(){
-  const g=$('chart').getContext('2d'),a=liveCandles.slice(-60),s=getComputedStyle(document.body);
-  const top=max(...a.map(c=>c.h)),bot=min(...a.map(c=>c.l)),y=v=>5+(top-v)/(top-bot||1)*140;
-  g.clearRect(0,0,520,150);
-  a.forEach((c,i)=>{
-    g.fillStyle=s.getPropertyValue(c.c>=c.o?'--buy':'--sell');
-    g.fillRect(i*8.6+3,y(c.h),1,y(c.l)-y(c.h));
-    g.fillRect(i*8.6+1,y(max(c.o,c.c)),5,max(1,abs(y(c.o)-y(c.c))));
+  const g=$('chart').getContext('2d'),N=60,start=max(0,liveCandles.length-N),a=liveCandles.slice(start);
+  const top=max(...a.map(c=>c.h)),bot=min(...a.map(c=>c.l)),y=v=>90+(top-v)/(top-bot||1)*580,x=i=>8+i*10.3;
+  g.clearRect(0,0,720,760);g.font='18px sans-serif';g.textAlign='left';
+  for(let n=0;n<5;n++){const v=top-(top-bot)*n/4;g.fillStyle='#eee';g.fillRect(0,y(v),630,1);g.fillStyle='#777';g.fillText(v.toFixed(1),636,y(v)+6)}
+  [[7,'#e0a800'],[14,'#3d85b0'],[28,'#b5439b']].forEach(([n,col],m)=>{
+    g.strokeStyle=g.fillStyle=col;g.lineWidth=2;g.beginPath();let v=0;
+    a.forEach((c,i)=>{const k=start+i;if(k<n-1)return;v=0;for(let j=k-n+1;j<=k;j++)v+=liveCandles[j].c;v/=n;g.lineTo(x(i)+3,y(v))});
+    g.stroke();g.fillText('MA'+n+' '+v.toFixed(1),8+m*210,24);
   });
-  g.fillStyle=s.getPropertyValue('--gold');g.fillRect(0,y(livePrice??a[a.length-1].c),520,1);
+  let prev=null;
+  a.forEach((c,i)=>{
+    g.fillStyle=c.c>=c.o?'#20b26c':'#ef454a';
+    g.fillRect(x(i)+3,y(c.h),2,y(c.l)-y(c.h));
+    g.fillRect(x(i),y(max(c.o,c.c)),8,max(2,abs(y(c.o)-y(c.c))));
+    g.fillStyle='#777';if(i%15===0)g.fillText(new Date(c.t*1000).toTimeString().slice(0,5),x(i),740);
+    if(i===a.length-1||start+i<400)return;
+    const m=mark(start+i),changed=prev&&m.trend!==prev.trend;
+    const text=m.side||(changed&&m.trend?(m.trend>0?'▲UP':'▼DOWN'):'');
+    if(text){
+      const up=m.side?m.side==='BUY':m.trend>0,w=g.measureText(text).width+8,ly=up?min(y(c.l)+8,690):max(y(c.h)-32,40),lx=min(x(i)-w/2,625-w);
+      g.fillStyle=up?'#20b26c':'#ef454a';
+      if(m.side){g.fillRect(lx,ly,w,24);g.fillStyle='#fff'}
+      g.fillText(text,lx+4,ly+18);
+    }
+    prev=m;
+  });
+  const p=livePrice??a[a.length-1].c,left=max(0,Math.round(a[a.length-1].t+300-Date.now()/1000));
+  g.fillStyle='#333';for(let k=0;k<630;k+=10)g.fillRect(k,y(p),5,1);
+  g.fillRect(630,y(p)-22,90,48);g.fillStyle='#fff';g.fillText(p.toFixed(1),636,y(p)-2);
+  g.fillText(Math.floor(left/60)+':'+String(left%60).padStart(2,'0'),636,y(p)+20);
 }
 function beep(){
   if(!audio)return;
@@ -205,33 +233,42 @@ function beep(){
   navigator.vibrate&&navigator.vibrate(300);
 }
 // Enter at next candle open. If stop and target share a candle, count the stop.
-function backtest(){
-  const all=liveCandles.slice(0,-1);
-  if(all.length<600){rows('bt',[['Not enough candles yet','']]);return}
+function simulate(all,sig,o){
   let pos=null,res=[];
-  const exit=price=>{res.push(((price-pos.entry)*pos.d-(price+pos.entry)*.00055)/(pos.atr*C.stopATR));pos=null};
+  const exit=price=>{const risk=pos.atr*o.stop,raw=(price-pos.entry)*pos.d/risk,fee=(price+pos.entry)*.00055/risk;res.push({raw,net:raw-fee,i:pos.i});pos=null};
   for(let i=500;i<all.length-1;i++){
     const k=all[i];
     if(pos){
       const {d,entry,atr,sl,tp}=pos,bad=d>0?k.l:k.h,good=d>0?k.h:k.l;
       if((bad-sl)*d<=0)exit((k.o-sl)*d<0?k.o:sl);
       else if((good-tp)*d>=0)exit(tp);
-      else{
+      else if(o.trail){
         const gain=(k.c-entry)*d;
         if(gain>=atr*C.beATR)pos.sl=d>0?max(pos.sl,entry+atr*C.beLock):min(pos.sl,entry-atr*C.beLock);
         if(gain>=atr*C.trailStart)pos.sl=d>0?max(pos.sl,k.c-atr*C.trailDist):min(pos.sl,k.c+atr*C.trailDist);
       }
     }
-    const x=evaluate(all.slice(max(0,i-1499),i+1));
-    if(!x.side)continue;
+    const x=sig[i];
+    if(!x.side||(o.strong&&!x.strong))continue;
     const d=x.side==='BUY'?1:-1,entry=all[i+1].o;
     if(pos&&pos.d===d)continue;
     if(pos)exit(entry);
-    pos={d,entry,atr:x.atr,sl:entry-d*x.atr*C.stopATR,tp:entry+d*x.atr*C.tpATR};
+    pos={d,entry,i,atr:x.atr,sl:entry-d*x.atr*o.stop,tp:entry+d*x.atr*o.tp};
   }
-  let eq=0,peak=0,dd=0,win=0,up=0,down=0;
-  res.forEach(v=>{eq+=v;peak=max(peak,eq);dd=max(dd,peak-eq);if(v>0){win++;up+=v}else down-=v});
-  rows('bt',[['Candles tested',all.length-500],['Closed trades',res.length],['Wins / losses',win+' / '+(res.length-win)],['Win rate',res.length?(100*win/res.length).toFixed(1)+'%':'–'],['Fee assumed per side','0.055%'],['Net result in R',f(eq)],['Profit factor',down?f(up/down):'–'],['Largest drawdown in R',f(dd)]]);
+  return res;
+}
+function backtest(){
+  const all=liveCandles.slice(0,-1);
+  if(all.length<600){rows('bt',[['Not enough candles yet','']]);return}
+  const sig=[];
+  for(let i=500;i<all.length-1;i++)sig[i]=evaluate(all.slice(max(0,i-1499),i+1));
+  const base={stop:C.stopATR,tp:C.tpATR,trail:true},mid=(500+all.length)/2;
+  const tests=[['Your rules now',base],['No moving stop',{...base,trail:false}],['Wider stop and target',{...base,stop:3,tp:4.5}],['Strong trend only',{...base,strong:true}]];
+  const sum=(a,k)=>f(a.reduce((t,v)=>t+v[k],0));
+  $('bt').innerHTML='<tr><td>Test (results in R)</td><td>Trades</td><td>Before fees</td><td>After fees</td><td>1st / 2nd half</td></tr>'+tests.map(([n,o])=>{
+    const t=simulate(all,sig,o);
+    return '<tr><td>'+[n,t.length,sum(t,'raw'),sum(t,'net'),sum(t.filter(v=>v.i<mid),'net')+' / '+sum(t.filter(v=>v.i>=mid),'net')].join('</td><td>')+'</td></tr>';
+  }).join('');
 }
 $('run').onclick=()=>{rows('bt',[['Running…','']]);setTimeout(backtest,50)};
 $('sound').onclick=()=>{audio=new AudioContext();audio.resume();beep();$('sound').textContent='Sound is on'};
