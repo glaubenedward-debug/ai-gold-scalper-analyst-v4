@@ -44,7 +44,7 @@ button{border-color:var(--gold);color:var(--gold);font-weight:700}
 <table id="info"></table>
 <p><button id="sound">Turn sound on</button></p>
 <h1>Backtest</h1>
-<p><button id="run">Run backtest</button></p>
+<p><button id="run">Run backtest</button> <button id="run6">Run 6-month test</button></p>
 <table id="bt"></table>
 <h1>Signal history</h1>
 <ul id="log"></ul>
@@ -56,15 +56,16 @@ let liveCandles=[],livePrice=null,lastTick=0,active=null,ws,audio=null;
 const $=id=>document.getElementById(id),max=Math.max,min=Math.min,abs=Math.abs;
 const f=v=>v.toFixed(2);
 
-async function loadHistory(){
+async function loadHistory(pages=5){
   let end=Date.now(),all=[];
-  for(let n=0;n<5;n++){
+  for(let n=0;n<pages;n++){
     const j=await (await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=5&limit=1000&end='+end)).json();
     if(j.retCode)throw new Error(j.retMsg);
     const list=j.result.list; // newest first
     if(!list.length)break;
     all=list.map(x=>({t:x[0]/1000,o:+x[1],h:+x[2],l:+x[3],c:+x[4]})).reverse().concat(all);
     end=+list[list.length-1][0]-1;
+    if(pages>5)rows('bt',[['Downloading candles',Math.round(100*(n+1)/pages)+'%']]);
   }
   return all;
 }
@@ -257,20 +258,29 @@ function simulate(all,sig,o){
   }
   return res;
 }
-function backtest(){
-  const all=liveCandles.slice(0,-1);
+async function backtest(candles){
+  const all=candles||liveCandles.slice(0,-1);
   if(all.length<600){rows('bt',[['Not enough candles yet','']]);return}
   const sig=[];
-  for(let i=500;i<all.length-1;i++)sig[i]=evaluate(all.slice(max(0,i-1499),i+1));
+  for(let i=500;i<all.length-1;i++){
+    sig[i]=evaluate(all.slice(max(0,i-1499),i+1));
+    if(candles&&i%500===0){rows('bt',[['Testing',Math.round(100*i/all.length)+'%']]);await new Promise(q=>setTimeout(q))}
+  }
   const base={stop:C.stopATR,tp:C.tpATR,trail:true},mid=(500+all.length)/2;
   const tests=[['Your rules now',base],['No moving stop',{...base,trail:false}],['Wider stop and target',{...base,stop:3,tp:4.5}],['Strong trend only',{...base,strong:true}]];
   const sum=(a,k)=>f(a.reduce((t,v)=>t+v[k],0));
   $('bt').innerHTML='<tr><td>Test (results in R)</td><td>Trades</td><td>Before fees</td><td>After fees</td><td>1st / 2nd half</td></tr>'+tests.map(([n,o])=>{
     const t=simulate(all,sig,o);
     return '<tr><td>'+[n,t.length,sum(t,'raw'),sum(t,'net'),sum(t.filter(v=>v.i<mid),'net')+' / '+sum(t.filter(v=>v.i>=mid),'net')].join('</td><td>')+'</td></tr>';
-  }).join('');
+  }).join('')+'<tr><td colspan="5">Period tested: '+Math.round((all.length-500)/288)+' days</td></tr>';
 }
-$('run').onclick=()=>{rows('bt',[['Running…','']]);setTimeout(backtest,50)};
+$('run').onclick=()=>{rows('bt',[['Running…','']]);setTimeout(()=>backtest(),50)};
+$('run6').onclick=async()=>{
+  $('run').disabled=$('run6').disabled=true;
+  try{rows('bt',[['Downloading candles','0%']]);await backtest((await loadHistory(53)).slice(0,-1))}
+  catch(e){rows('bt',[['Test failed: '+e.message+'. Try again.','']])}
+  $('run').disabled=$('run6').disabled=false;
+};
 $('sound').onclick=()=>{audio=new AudioContext();audio.resume();beep();$('sound').textContent='Sound is on'};
 setInterval(()=>{if(lastTick&&Date.now()-lastTick>60000)$('status').textContent='No new price for over a minute. The feed may be down.'},5000);
 setInterval(()=>{if(ws&&ws.readyState===1)ws.send('{"op":"ping"}')},20000);
