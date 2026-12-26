@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NYX BTC Elite Scalper V4R.3</title>
+<title>NYX BTC Elite Scalper V4R.4</title>
 <style>
 :root{color-scheme:dark;--bg:#050b18;--ink:#fff;--mute:#b7c4d8;--line:#24406b;--gold:#ffd23f;--buy:#2dff6a;--sell:#ff3b3b}
 *{box-sizing:border-box}body{margin:0 auto;max-width:520px;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
@@ -26,7 +26,7 @@ ul{padding-left:18px}#react{border:2px solid var(--line);border-radius:10px;padd
 </style>
 </head>
 <body>
-<h1>👑 NYX BTC Elite Scalper V4R.3</h1>
+<h1>👑 NYX BTC Elite Scalper V4R.4</h1>
 <small>Live price (BTC/USD)</small><div id="price">–</div><div id="status">Connecting…</div>
 <div class="statusgrid">
  <div class="statusbox"><small>MARKET DIRECTION</small><b id="direction" class="blue">WAIT</b></div>
@@ -91,7 +91,28 @@ function htf(done,sec){
  const a=[...bars].filter(([t])=>t+sec<=done[done.length-1].t+300).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
  if(a.length<C.slow)return 0;return Math.sign(ema(a,C.fast).at(-1)-ema(a,C.slow).at(-1));
 }
+// ===== CONSOLIDATION LOCK: decides first, all other engines obey it =====
+function rangeLock(r,s){
+ let i=liveCandles.length-1;
+ while(i>0&&liveCandles[i].t!==r.barTime)i--;
+ const box=n=>{const a=liveCandles.slice(max(0,i-n+1),i+1);return {a,hi:max(...a.map(c=>c.h)),lo:min(...a.map(c=>c.l))}};
+ const price=liveCandles[i].c,pad=r.atr*.25,w=box(20);
+ let path=0;for(let k=1;k<w.a.length;k++)path+=abs(w.a[k].c-w.a[k-1].c);
+ const choppy=abs(price-w.a[0].c)/(path||1)<.25&&w.hi-w.lo<r.atr*6;
+ const inside=b=>price<=b.hi+pad&&price>=b.lo-pad;
+ if(s.box){
+  if(inside(s.box))r.consolidation=true;
+  else{s.old=s.box;s.box=null;s.free=8;r.consolidation=false;}
+ }else if(s.free>0){
+  s.free--;
+  if(inside(s.old)){s.box=s.old;s.free=0;r.consolidation=true;}
+  else if(r.consolidation)s.box=box(12);
+ }else if(r.consolidation||choppy){
+  s.box=r.consolidation?box(12):w;r.consolidation=true;
+ }
+}
 function advanceState(r,state){
+ rangeLock(r,state);
  const priorTrend=state.trend,wasRange=!!state.inRange;
  if(r.consolidation){state.rangeCount++;state.candidate=0;state.candidateCount=0;state.trend=0;state.inRange=true;}
  else{
@@ -110,6 +131,8 @@ function advanceState(r,state){
 }
 function evaluate(history){
  const done=history||liveCandles.slice(0,-1);if(done.length<400)return null;
+ // On startup, replay past candles so an existing range is already locked.
+ if(!history&&!engine.lastProcessedBar){for(let i=400;i<done.length-1;i++){const r=evaluate(done.slice(i-399,i+1));if(r)advanceState(r,engine);}}
  const closes=done.map(c=>c.c),last=done.at(-1),prev=done.at(-2),older=done.at(-3);
  const rs=rsiSeries(closes,C.rsi),rsi=rs.at(-1),fast=ema(closes,C.fast),slow=ema(closes,C.slow);
  const m1=Math.sign(fast.at(-1)-slow.at(-1)),m5=htf(done,900),m15=htf(done,3600);
@@ -167,18 +190,18 @@ function evaluate(history){
  engine.lastProcessedBar=last.t;
  const decision=advanceState(result,engine);
  side=decision.side;result.side=side;result.market=decision.market;result.action=decision.action;result.marker=decision.marker;
- const priorTrend=decision.priorTrend,stopped=decision.marker==='STOP';
- let message=consolidation?'SIDEWAYS MARKET · entries paused':engine.trend>0?'▲ Confirmed uptrend · monitor for fresh BUY':engine.trend<0?'▼ Confirmed downtrend · monitor for fresh SELL':'Waiting for two closed-candle direction confirmations';
- let action=decision.action,reason=consolidation?'Confirmed sideways compression and candle overlap. Direction labels and new entries paused.':'Trend remains valid. Let the move develop.';
+ const priorTrend=decision.priorTrend,stopped=decision.marker==='STOP',locked=result.consolidation;
+ let message=locked?'SIDEWAYS MARKET · entries paused':engine.trend>0?'▲ Confirmed uptrend · monitor for fresh BUY':engine.trend<0?'▼ Confirmed downtrend · monitor for fresh SELL':'Waiting for two closed-candle direction confirmations';
+ let action=decision.action,reason=locked?'Range locked. Waiting for a candle to close outside it.':'Trend remains valid. Let the move develop.';
  if(active){
   const weakening=active.d>0?weakeningBuy:weakeningSell,reverse=active.d>0?reversalDown:reversalUp;
-  if(reverse){action='STOP';reason='Confirmed opposite structure/momentum evidence. Exit the open '+active.side+' trade.';message='⚠️ CONFIRMED REVERSAL · exit '+active.side;}
-  else if(consolidation){action='STOP';reason='Sideways consolidation confirmed. Protect profitable positions; retain emergency SL if not profitable.';message='SIDEWAYS MARKET · managing '+active.side;}
+  if(locked){action='STOP';reason='Sideways consolidation confirmed. Protect profitable positions; retain emergency SL if not profitable.';message='SIDEWAYS MARKET · managing '+active.side;}
+  else if(reverse){action='STOP';reason='Confirmed opposite structure/momentum evidence. Exit the open '+active.side+' trade.';message='⚠️ CONFIRMED REVERSAL · exit '+active.side;}
   else if(weakening){action='PROTECT';reason='Early weakening detected. Watch for follow-through; do not exit on one opposite candle.';message='⚠️ '+active.side+' trend weakening · protect profit';}
  }
  $('direction').textContent=decision.market;$('direction').className=decision.market==='UP'?'green':decision.market==='DOWN'?'red':'blue';
  $('stopAction').textContent=action;$('stopAction').className=action==='STOP'?'red':action==='PROTECT'?'yellow':'green';
- $('marketCondition').textContent=consolidation?'CONSOLIDATION':engine.trend>0?'TREND UP':engine.trend<0?'TREND DOWN':'WAIT';
+ $('marketCondition').textContent=locked?'CONSOLIDATION':engine.trend>0?'TREND UP':engine.trend<0?'TREND DOWN':'WAIT';
  $('stopReason').textContent=reason;$('react').className='WAIT';$('react').textContent=message;
  if(stopped&&engine.lastStopBar!==last.t){log('STOP · '+(priorTrend>0?'UP direction':'DOWN direction')+' invalidated · consolidation confirmed');engine.lastStopBar=last.t;}
  if(decision.marker==='UP'||decision.marker==='DOWN')log(decision.marker+' direction confirmed');
@@ -187,12 +210,12 @@ function evaluate(history){
   ['Market direction',decision.market],['Position',active?active.side+' OPEN':'None'],
   ['M5 / M15 / H1',[m1,m5,m15].map(v=>v>0?'Up':v<0?'Down':'Flat').join(' / ')],
   ['Structure',bullStructure?'Higher highs / higher lows':bearStructure?'Lower highs / lower lows':'Mixed / range'],
-  ['Consolidation',consolidation?'YES · entries paused':'No'],['Breakout',breakoutUp?'Bullish':breakoutDown?'Bearish':'None'],
+  ['Consolidation',locked?'YES · entries paused':'No'],['Breakout',breakoutUp?'Bullish':breakoutDown?'Bearish':'None'],
   ['Liquidity / FVG',(sweepUp?'Bull sweep ':sweepDown?'Bear sweep ':'')+(fvgUp?'Bull FVG':fvgDown?'Bear FVG':'')],
   ['Entry confirmation',side||'WAIT'],['Bull / bear score',f(bullScore)+' / '+f(bearScore)],
-  ['RSI / ATR',f(rsi)+' / '+f(atr)],['Reversal warning',reversalDown?'Bearish':reversalUp?'Bullish':'None']
+  ['RSI / ATR',f(rsi)+' / '+f(atr)],['Reversal warning',locked?'None':reversalDown?'Bearish':reversalUp?'Bullish':'None']
  ]);
- if(side&&!active&&!consolidation&&lastEntryCandle!==last.t){signal(side,atr,result.score,bullPattern?'bullish candle':'bearish candle');lastEntryCandle=last.t}
+ if(side&&!active&&!locked&&lastEntryCandle!==last.t){signal(side,atr,result.score,bullPattern?'bullish candle':'bearish candle');lastEntryCandle=last.t}
  lastLiveResult=result;return result;
 }
 function signal(side,atr,score,reason){
@@ -213,10 +236,11 @@ function track(p){
  if(gain>=a.atr*C.trailStart)next=d>0?max(next,p-a.atr*C.trailDist):min(next,p+a.atr*C.trailDist);
  const latest=lastLiveResult;
  if(latest){
-  const weakening=d>0?latest.weakeningBuy:latest.weakeningSell;
-  const reversal=d>0?latest.reversalDown:latest.reversalUp;
+  const locked=latest.consolidation;
+  const weakening=!locked&&(d>0?latest.weakeningBuy:latest.weakeningSell);
+  const reversal=!locked&&(d>0?latest.reversalDown:latest.reversalUp);
   if(reversal)return close('STOP · confirmed reversal; closed at '+f(p));
-  if(latest.consolidation&&gain>0)return close('STOP · consolidation confirmed; profit protected at '+f(p));
+  if(locked&&gain>0)return close('STOP · consolidation confirmed; profit protected at '+f(p));
   if(gain>0&&weakening)next=d>0?max(next,p-a.atr*.55):min(next,p+a.atr*.55);
   if(weakening&&!a.warning){a.warning=true;log('PROTECT · '+a.side+' weakening; monitoring, not exiting on one candle');}
   if(!weakening)a.warning=false;
@@ -248,6 +272,8 @@ function draw(){
  for(let n=0;n<5;n++){const v=top-(top-bot)*n/4;g.fillStyle='#24406b';g.fillRect(0,y(v),630,1);g.fillStyle='#b7c4d8';g.fillText(v.toFixed(1),636,y(v)+6)}
  [[9,'#e0a800'],[21,'#3d85b0'],[50,'#b5439b']].forEach(([n,col],m)=>{const vals=ema(liveCandles.slice(max(0,start-n+1)).map(c=>c.c),n);g.strokeStyle=col;g.lineWidth=2;g.beginPath();a.forEach((c,i)=>{const idx=max(0,start-n+1)+i;if(idx<n-1)return;const v=vals[idx-max(0,start-n+1)];if(i===0)g.moveTo(x(i)+3,y(v));else g.lineTo(x(i)+3,y(v))});g.stroke();g.fillStyle=col;g.fillText('EMA'+n,8+m*110,24)});
  rebuildChartMarkers();
+ // Grey shading = range locked
+ a.forEach((c,i)=>{const m=start+i>=400&&mark(start+i);if(m&&m.consolidation){g.fillStyle='rgba(150,165,190,.16)';g.fillRect(x(i)-1,40,10.3,670)}});
  a.forEach((c,i)=>{
   g.fillStyle=c.c>=c.o?'#20b26c':'#ef454a';g.fillRect(x(i)+3,y(c.h),2,y(c.l)-y(c.h));g.fillRect(x(i),y(max(c.o,c.c)),8,max(2,abs(y(c.o)-y(c.c))));
   if(start+i<400)return;
