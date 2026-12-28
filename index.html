@@ -1,338 +1,138 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NYX BTC Elite Scalper</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYX BTC ELITE — Order Flow v2</title>
 <style>
-:root{color-scheme:dark;--bg:#050b18;--panel:#07152a;--mute:#b7c4d8;--line:#24406b;--blue:#168fff;--gold:#ffd23f;--buy:#2dff6a;--sell:#ff3b3b}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:760px;padding:10px;background:var(--bg);color:#f4f7ff;font:15px/1.45 system-ui,sans-serif}
-h1{color:var(--gold);font-size:clamp(23px,6.6vw,44px);margin:0 0 8px;border-bottom:2px solid #12315c;white-space:nowrap}
-h2{color:var(--gold)}
-header{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;align-items:center}
-small,.lab{color:var(--mute);font-size:12px}
-#price{font-size:clamp(30px,9vw,62px);font-weight:900;color:var(--gold)}
-#status{font-size:11px;color:var(--mute)}
-#sigbox{border:3px solid var(--line);border-radius:14px;text-align:center;padding:6px}
-#sig{font-size:clamp(46px,13vw,86px);font-weight:900;line-height:1.05}
-#react{font-weight:800;font-size:clamp(10px,2.7vw,17px)}
-.BUY{color:var(--buy);border-color:var(--buy)!important}.SELL{color:var(--sell);border-color:var(--sell)!important}.WAIT{color:var(--mute)}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--blue);margin:10px 0;text-align:center}
-td{padding:6px 2px;border:1px solid var(--line);font-size:clamp(9px,2.6vw,14px)}
-canvas{display:block;width:100%;height:auto;border:2px solid #63b4ff;border-radius:12px;background:#061126}
-.panel{display:grid;grid-template-columns:1.5fr 1fr .9fr;border:3px solid var(--blue);border-radius:16px;background:var(--panel);margin:12px 0}
-.panel>div{padding:10px 8px}
-.panel b{display:block;font-size:clamp(14px,4vw,26px)}
-#countdown{color:var(--gold);font-size:clamp(26px,8vw,46px)}
-button{font:inherit;padding:9px 14px;background:var(--panel);color:var(--gold);border:1px solid var(--gold);border-radius:7px;font-weight:800}
-</style>
-</head>
-<body>
-<h1>👑 NYX BTC Elite Scalper</h1>
-<header>
-  <div><small>Live price (BTC/USD)</small><div id="price">–</div><div id="status">Connecting…</div></div>
-  <div id="sigbox"><div id="sig" class="WAIT">WAIT</div><div id="react">Reading the market…</div></div>
-</header>
-<table><tr><td>Wins</td><td>Losses</td><td>Win rate</td></tr><tr><td id="wins">0</td><td id="losses">0</td><td id="rate">–</td></tr></table>
-<p>Live M1 candles</p>
-<canvas id="chart" width="1200" height="800"></canvas>
+:root{color-scheme:dark;--bg:#050b16;--panel:#0b1728;--line:#203754;--muted:#9eb0c8;--gold:#e7bd58;--green:#19c784;--red:#ff5b6e;--blue:#42a5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf4ff;font:14px system-ui,Arial}
+main{max-width:760px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:20px;margin:4px 0;color:var(--gold)}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.big{font-size:36px;font-weight:850;letter-spacing:1px}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{background:#071120;border:1px solid var(--line);padding:10px;border-radius:10px}.metric b{display:block;font-size:18px;margin-top:4px}
+button,select{background:#142a44;color:#fff;border:1px solid #315477;border-radius:9px;padding:10px;font-weight:650}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.bar{height:10px;background:#26384d;border-radius:20px;overflow:hidden;display:flex}.bar span:first-child{background:var(--green)}.bar span:last-child{background:var(--red)}
+table{width:100%;border-collapse:collapse}td{padding:7px 3px;border-bottom:1px solid #1b3048}
+canvas{width:100%;height:150px;background:#071120;border-radius:8px}.meter{height:9px;background:#26384d;border-radius:20px;overflow:hidden}.meter span{display:block;height:100%}.tiny{font-size:12px}.footrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:7px 0;border-bottom:1px solid #1b3048}.footrow b{text-align:right}
+@media(max-width:430px){.big{font-size:30px}.grid{gap:7px}.panel{padding:11px}}
+</style></head><body><main>
+<div class="top"><div><h1>NYX BTC ELITE</h1><div class="muted">LIVE BTCUSDT • ORDER FLOW + STRUCTURE • SIGNALS ONLY</div></div><div id="status" class="muted">Connecting…</div></div>
 <div class="panel">
-  <div><span class="lab">Current trade</span><b id="bSig">WAIT</b><span class="lab" id="bLev">–</span></div>
-  <div><span class="lab">Exit if price hits</span><b id="bStop">–</b></div>
-  <div><span class="lab">Next M1 close</span><b id="countdown">--</b></div>
+ <div class="row"><span class="muted">BTCUSDT · Bybit Linear</span><select id="tf"><option value="1">M1</option><option value="5" selected>M5</option><option value="15">M15</option></select></div>
+ <div id="signal" class="big wait">WAIT</div><div id="reason" class="muted">Loading live candles…</div>
+ <div class="grid" style="margin-top:12px">
+  <div class="metric"><span class="muted">Last price</span><b id="price">—</b></div>
+  <div class="metric"><span class="muted">Trend structure</span><b id="trend">—</b></div>
+  <div class="metric"><span class="muted">BUY pressure score</span><b id="buy">—</b></div>
+  <div class="metric"><span class="muted">SELL pressure score</span><b id="sell">—</b></div>
+ </div>
+ <div class="bar" style="margin-top:12px"><span id="buybar" style="width:50%"></span><span id="sellbar" style="width:50%"></span></div>
+ <div class="row muted" style="margin-top:6px"><span id="updated">Waiting for feed</span><span id="candle">Closed-candle analysis</span></div>
 </div>
-<p><button id="of">Order flow: OFF</button><br><small id="flow">Waiting for order flow…</small></p>
-<button id="sound">Turn sound on</button>
-<h2>Backtest</h2>
-<button id="run">Run backtest</button> <button id="run6">Run 36-day test</button>
-<table id="bt"></table>
-<h2>Signal history</h2>
-<ul id="log"></ul>
-<p><button id="reset">Reset results</button></p>
-<small>Signals only. No orders are placed. Prices come from Bybit BTCUSDT perpetual and can differ from your broker.</small>
-
+<div class="panel"><b>Market structure</b><p id="structure" class="muted">Waiting for enough candles.</p><canvas id="chart" width="700" height="150"></canvas></div>
+<div class="panel">
+ <div class="row"><b>Live order flow · Bybit</b><span id="ofstatus" class="muted tiny">Waiting for data</span></div>
+ <div class="grid" style="margin-top:10px">
+  <div class="metric"><span class="muted">Order-book imbalance</span><b id="imbalance">—</b><div class="meter"><span id="imbbar" style="width:50%;background:var(--blue)"></span></div></div>
+  <div class="metric"><span class="muted">Trade delta · 60s</span><b id="delta">—</b><div class="meter"><span id="deltabar" style="width:50%;background:var(--green)"></span></div></div>
+  <div class="metric"><span class="muted">Market buy volume</span><b id="buyvol">—</b></div>
+  <div class="metric"><span class="muted">Market sell volume</span><b id="sellvol">—</b></div>
+ </div>
+ <p id="ofread" class="muted">Order flow has not been confirmed yet.</p>
+ <b class="tiny">Footprint-style traded volume · recent 60 seconds · $50 price buckets</b>
+ <div class="footrow tiny muted"><span>Price bucket</span><span>Buy volume</span><span>Sell volume</span></div>
+ <div id="footprint" class="tiny muted">Waiting for trades…</div>
+ <p class="muted tiny">This is an aggregated executed-trade footprint approximation, not exchange-native bid/ask footprint data. Order-book liquidity can change or be cancelled; stale feeds disable order-flow confirmation.</p>
+</div>
+<div class="panel">
+ <div class="row"><b>Reversal monitor</b><span id="reversal" class="wait">WAITING</span></div>
+ <p id="revread" class="muted">Waiting for structure and order-flow evidence.</p>
+ <div class="grid"><div class="metric"><span class="muted">Open interest change · 5m</span><b id="oi">—</b></div><div class="metric"><span class="muted">Latest funding rate</span><b id="funding">—</b></div></div>
+ <p class="muted tiny">Open interest and funding are context only. They do not independently trigger a trade.</p>
+</div>
+<div class="panel"><b>Signal levels</b><table><tr><td>Entry reference</td><td id="entry" align="right">—</td></tr><tr><td>Invalidation / SL reference</td><td id="sl" align="right">—</td></tr><tr><td>Target 1 (1R)</td><td id="tp1" align="right">—</td></tr><tr><td>Target 2 (1.5R)</td><td id="tp2" align="right">—</td></tr></table><p class="muted">Levels are analytical references, not guaranteed fills or recommendations. Wait for a closed candle; never treat the score as a win probability.</p></div>
+<div class="panel"><div class="row"><b>How confirmation works</b><button id="refresh">Refresh</button></div><p class="muted">Trend alignment (EMA 20/50), RSI momentum, candle body, and recent swing break are combined. A signal requires alignment; mixed conditions remain WAIT. Temporary countertrend candles do not alone flip the main trend.</p></div>
+</main>
 <script>
-let liveCandles=[],livePrice=null,state={dir:0,events:[],trades:[]},ws,audio,timer,lastTick=0;
-const $=id=>document.getElementById(id),{max,min,abs}=Math;
-const f=v=>Number(v).toFixed(2);
-
-/* Market structure only. A swing has 2 lower (or higher) candles on each side.
-   UP: a higher low (HL), then a close above the last swing high (the HH).
-   DOWN: a lower high (LH), then a close below the last swing low (the LL).
-   UP ends when the last HL breaks. DOWN ends when the last LH breaks. */
-function engine(a){
-  let dir=0,stop=0,entry=0,risk=0,H=null,L=null,pH=null,pL=null,atr=0,flat=false;
-  const events=[],trades=[],swings=[],setups=[],flats=[];
-  let watch=0;
-  for(let i=1;i<a.length;i++){
-    const c=a[i],p=a[i-1];
-    atr+=(max(c.h,p.c)-min(c.l,p.c)-atr)/min(i,14);
-    if(dir&&((dir>0?c.l:c.h)-stop)*dir<=0){
-      const out=(c.o-stop)*dir<0?c.o:stop;
-      events.push({i,type:'STOP',d:dir,price:out});
-      trades.push({d:dir,entry,out,risk});
-      dir=0;
-    }
-    if(i>=4){
-      const m=a[i-2],n=[a[i-4],a[i-3],a[i-1],c];
-      if(n.every(x=>m.h>=x.h)){
-        pH=H;H=m.h;
-        if(pH!==null)swings.push({i:i-2,high:true,name:H>pH?'HH':'LH'});
-        if(dir<0&&H<pH)stop=min(stop,H);
-      }
-      if(n.every(x=>m.l<=x.l)){
-        pL=L;L=m.l;
-        if(pL!==null)swings.push({i:i-2,high:false,name:L>pL?'HL':'LL'});
-        if(dir>0&&L>pL)stop=max(stop,L);
-      }
-      /* UP = a new higher low, DOWN = a new lower high, while no trade is on */
-      const s=swings[swings.length-1];
-      if(s&&s.i===i-2&&(s.name==='HL'||s.name==='LH')){
-        const w=s.name==='HL'?1:-1;
-        if(!dir&&!flat&&w!==watch){watch=w;setups.push({i,d:w})}
-      }
-    }
-    if(i>=12){
-      let path=0;
-      for(let j=i-10;j<=i;j++)path+=abs(a[j].c-a[j-1].c);
-      const w=a.slice(i-11,i+1);
-      flat=max(...w.map(x=>x.h))-min(...w.map(x=>x.l))<=atr*4.8&&abs(c.c-w[0].c)<=path*.28;
-      flats[i]=flat;
-    }
-    if(watch>0&&c.c<L||watch<0&&c.c>H)watch=0;
-    if(!dir&&!flat&&pH!==null&&pL!==null&&i>30){
-      const d=L>pL&&c.c>H&&p.c<=H&&c.c>L?1:H<pH&&c.c<L&&p.c>=L&&c.c<H?-1:0;
-      if(d){
-        dir=d;entry=c.c;watch=0;
-        stop=d>0?L:H;
-        risk=abs(entry-stop);
-        events.push({i,type:d>0?'BUY':'SELL',d,price:entry,stop});
-      }
-    }
-  }
-  const tags=pH!==null&&pL!==null?(H>pH?'HH':'LH')+' + '+(L>pL?'HL':'LL'):'';
-  return {dir,stop,entry,risk,flat,events,trades,swings,tags,setups,watch,flats};
+const $=id=>document.getElementById(id);let candles=[],ws=null,lastPrice=0,bids=new Map(),asks=new Map(),bookAt=0,trades=[],oiHistory=[],fundingValue=null,structureState="—",lastTrendCandidate="—",candidateCount=0,lastStructureEvalTime=0,reconnectTimer=null,flowLast={buyOK:false,sellOK:false,imb:0,ratio:0,fresh:false,tradeFresh:false};
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+function ema(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(a,p=14){let g=0,l=0;for(let i=a.length-p;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+(g/p)/(l/p))}
+function draw(){let c=$('chart'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);if(!candles.length)return;
+let arr=candles.slice(-70),lo=Math.min(...arr.map(v=>v.low)),hi=Math.max(...arr.map(v=>v.high)),pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+let py=v=>h-8-(v-lo)/(hi-lo)*(h-16),step=w/arr.length;
+arr.forEach((v,i)=>{let xx=i*step+step/2,up=v.close>=v.open;x.strokeStyle=up?'#19c784':'#ff5b6e';x.fillStyle=x.strokeStyle;x.beginPath();x.moveTo(xx,py(v.high));x.lineTo(xx,py(v.low));x.stroke();let y=Math.min(py(v.open),py(v.close)),bh=Math.max(2,Math.abs(py(v.open)-py(v.close)));x.fillRect(xx-step*.28,y,step*.56,bh)})}
+function updateOrderFlow(){
+ const now=Date.now();trades=trades.filter(t=>now-t.t<=60000);
+ let bv=0,sv=0,delta=0;const buckets=new Map();
+ for(const t of trades){let q=t.p*t.q;if(t.side==='Buy'){bv+=q;delta+=q}else{sv+=q;delta-=q}let key=Math.round(t.p/50)*50;if(!buckets.has(key))buckets.set(key,{b:0,s:0});let z=buckets.get(key);if(t.side==='Buy')z.b+=q;else z.s+=q}
+ const bb=[...bids.entries()].filter(x=>x[1]>0).sort((a,b)=>b[0]-a[0]).slice(0,10),aa=[...asks.entries()].filter(x=>x[1]>0).sort((a,b)=>a[0]-b[0]).slice(0,10);
+ const bq=bb.reduce((z,x)=>z+x[1],0),aq=aa.reduce((z,x)=>z+x[1],0),imb=bq+aq?(bq-aq)/(bq+aq):0,ratio=bv+sv?delta/(bv+sv):0;
+ const fresh=bookAt&&now-bookAt<5000,tradeFresh=trades.length&&now-trades[trades.length-1].t<10000;
+ const buyOK=fresh&&tradeFresh&&trades.length>=10&&imb>=.08&&ratio>=.08;
+ const sellOK=fresh&&tradeFresh&&trades.length>=10&&imb<=-.08&&ratio<=-.08;
+ $('imbalance').textContent=fresh?(imb*100).toFixed(1)+'%':'Stale';$('delta').textContent=(delta>=0?'+':'')+fmt(delta);
+ $('buyvol').textContent=fmt(bv);$('sellvol').textContent=fmt(sv);
+ $('imbbar').style.width=Math.max(0,Math.min(100,50+imb*50))+'%';$('deltabar').style.width=Math.max(0,Math.min(100,50+ratio*50))+'%';
+ $('ofstatus').textContent=fresh&&tradeFresh?'LIVE':'Waiting / stale';
+ $('ofread').textContent=buyOK?'BUY order-flow confirmation: book and executed trades both favour buyers.':sellOK?'SELL order-flow confirmation: book and executed trades both favour sellers.':!fresh?'Order book is not fresh; order-flow confirmation disabled.':trades.length<10?'Collecting executed trades; confirmation needs at least 10 recent trades.':`Mixed / unconfirmed flow · book ${(imb*100).toFixed(1)}% · trade delta ${(ratio*100).toFixed(1)}%.`;
+ $('footprint').innerHTML=[...buckets.entries()].sort((a,b)=>b[0]-a[0]).slice(0,6).map(([k,v])=>`<div class="footrow"><span>$${fmt(k)}</span><span class="buy">${fmt(v.b)}</span><span class="sell">${fmt(v.s)}</span></div>`).join('')||'Waiting for trades…';
+ flowLast={buyOK,sellOK,imb,ratio,fresh,tradeFresh};return flowLast;
 }
-async function loadHistory(pages=5){
-  let end=Date.now(),all=[];
-  for(let n=0;n<pages;n++){
-    const r=await fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=1&limit=1000&end='+end);
-    if(!r.ok)throw new Error('Bybit HTTP '+r.status);
-    const j=await r.json();
-    if(j.retCode)throw new Error(j.retMsg);
-    const l=j.result.list;
-    if(!l.length)break;
-    all=l.map(x=>({t:x[0]/1000,o:+x[1],h:+x[2],l:+x[3],c:+x[4]})).reverse().concat(all);
-    end=+l[l.length-1][0]-1;
-    if(pages>5)rows('bt',[['Downloading candles',Math.round(100*(n+1)/pages)+'%']]);
-  }
-  return all;
+function analyse(){
+ if(candles.length<70)return;let a=candles.slice(0,-1),cl=a.map(v=>v.close),last=a[a.length-1],prev=a[a.length-2];
+ let e20=ema(cl.slice(-80),20),e50=ema(cl.slice(-120),50),rv=rsi(cl),range=a.slice(-12,-1),hh=Math.max(...range.map(v=>v.high)),ll=Math.min(...range.map(v=>v.low));
+ let body=Math.abs(last.close-last.open),avgBody=a.slice(-15).reduce((s,v)=>s+Math.abs(v.close-v.open),0)/15;
+ let upTrend=e20>e50&&last.close>e20,downTrend=e20<e50&&last.close<e20;
+ let upBreak=last.close>hh,downBreak=last.close<ll;
+ let bull=last.close>last.open&&body>avgBody*.75,bear=last.close<last.open&&body>avgBody*.75;
+ let b=(upTrend?30:0)+(rv>=52?20:0)+(bull?15:0)+(upBreak?35:0);
+ let s=(downTrend?30:0)+(rv<=48?20:0)+(bear?15:0)+(downBreak?35:0);
+ let candidate=upTrend?'UP':downTrend?'DOWN':'CONSOLIDATION';
+ // Preserve established direction through ordinary countertrend candles. Require a confirmed swing break plus EMA alignment to flip.
+ const swingHigh=Math.max(...a.slice(-20,-1).map(v=>v.high)),swingLow=Math.min(...a.slice(-20,-1).map(v=>v.low));
+ const structuralUp=last.close>swingHigh&&e20>e50,structuralDown=last.close<swingLow&&e20<e50;
+ if(structureState==='—')structureState=candidate;
+ if(last.time!==lastStructureEvalTime){lastStructureEvalTime=last.time;if(candidate===lastTrendCandidate)candidateCount++;else{lastTrendCandidate=candidate;candidateCount=1;}}
+ if(structuralUp&&candidateCount>=2)structureState='UP';
+ else if(structuralDown&&candidateCount>=2)structureState='DOWN';
+ else if(candidate==='CONSOLIDATION'&&candidateCount>=3)structureState='CONSOLIDATION';
+ else if(structureState==='CONSOLIDATION'&&candidateCount>=2&&candidate!=='CONSOLIDATION')structureState=candidate;
+ let dir=structureState;
+ let of=updateOrderFlow();let sig=b>=70&&upTrend&&bull&&of.buyOK?'BUY':s>=70&&downTrend&&bear&&of.sellOK?'SELL':'WAIT';
+ $('signal').textContent=sig;$('signal').className='big '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'wait');
+ $('reason').textContent=`${sig==='WAIT'?'No complete confirmation':sig+' confirmation'} · EMA + RSI + candle + swing break + live order flow`;
+ if(sig==='WAIT'&&dir==='DOWN'&&of.buyOK)$('reason').textContent='Countertrend BUY pressure detected; DOWN structure remains active. Waiting for a confirmed upside structure break.';
+ if(sig==='WAIT'&&dir==='UP'&&of.sellOK)$('reason').textContent='Countertrend SELL pressure detected; UP structure remains active. Waiting for a confirmed downside structure break.';
+ let rev=dir==='DOWN'?(of.buyOK||structuralUp):dir==='UP'?(of.sellOK||structuralDown):false;
+ $('reversal').textContent=rev?'REVERSAL WARNING':'NO CONFIRMATION';$('reversal').className=rev?'wait':'muted';
+ $('revread').textContent=dir==='DOWN'?(structuralUp?'Upside structure break detected; waiting for follow-through.':of.buyOK?'Buyers are pressing against DOWN trend; trend is not flipped.':'No confirmed upside reversal evidence.'):dir==='UP'?(structuralDown?'Downside structure break detected; waiting for follow-through.':of.sellOK?'Sellers are pressing against UP trend; trend is not flipped.':'No confirmed downside reversal evidence.'):'Market is consolidating; wait for a confirmed structure break.';
+ $('trend').textContent=dir;$('buy').textContent=b+'/100';$('sell').textContent=s+'/100';
+ $('buybar').style.width=b+'%';$('sellbar').style.width=s+'%';
+ $('price').textContent=fmt(lastPrice||last.close);$('updated').textContent='Updated '+new Date().toLocaleTimeString();
+ $('structure').textContent=`EMA20 ${fmt(e20)} / EMA50 ${fmt(e50)} · RSI ${rv.toFixed(1)} · recent range high ${fmt(hh)} / low ${fmt(ll)}. Structure is sticky: ordinary countertrend candles do not flip direction. A confirmed close beyond the recent 20-candle swing with EMA alignment is required.`;
+ let entry=last.close,atr=a.slice(-14).reduce((z,v)=>z+(v.high-v.low),0)/14,dist=atr*1.5,sign=sig==='BUY'?1:-1;
+ $('entry').textContent=fmt(entry);$('sl').textContent=sig==='WAIT'?'—':fmt(entry-sign*dist);
+ $('tp1').textContent=sig==='WAIT'?'—':fmt(entry+sign*dist);$('tp2').textContent=sig==='WAIT'?'—':fmt(entry+sign*dist*1.5);
+ $('candle').textContent='Last closed '+new Date(last.time).toLocaleTimeString();draw();
 }
-function retry(msg){
-  $('status').textContent=msg+' Retrying…';
-  clearTimeout(timer);
-  timer=setTimeout(connect,5000);
+async function load(){
+ try{let tf=$('tf').value;let r=await fetch(`https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=${tf}&limit=200`);
+ let j=await r.json();if(j.retCode!==0)throw Error(j.retMsg);candles=j.result.list.reverse().map(v=>({time:+v[0],open:+v[1],high:+v[2],low:+v[3],close:+v[4],volume:+v[5]}));
+ lastPrice=candles.at(-1).close;$('status').textContent='REST connected';analyse();connectWS(tf);
+ }catch(e){$('status').textContent='Feed error';$('reason').textContent=e.message+' — check internet / Bybit access.'}
 }
-async function connect(){
-  try{
-    liveCandles=await loadHistory();
-    livePrice=liveCandles[liveCandles.length-1].c;
-    lastTick=Date.now();
-    update(false);
-    ws=new WebSocket('wss://stream.bybit.com/v5/public/linear');
-    ws.onopen=()=>ws.send('{"op":"subscribe","args":["kline.1.BTCUSDT","orderbook.50.BTCUSDT","publicTrade.BTCUSDT"]}');
-    ws.onmessage=e=>{
-      const m=JSON.parse(e.data);
-      onMessage(m);
-    };
-    ws.onclose=()=>retry('Disconnected.');
-  }catch(e){retry('Connection error: '+e.message+'.')}
+function connectWS(tf){if(ws)ws.close();ws=new WebSocket('wss://stream.bybit.com/v5/public/linear');
+ ws.onopen=()=>{ws.send(JSON.stringify({op:'subscribe',args:[`kline.${tf}.BTCUSDT`,`publicTrade.BTCUSDT`,`orderbook.50.BTCUSDT`]}));$('status').textContent='LIVE websocket'};
+ ws.onmessage=e=>{let m=JSON.parse(e.data);if(m.topic?.startsWith('kline.')&&m.data?.length){let v=m.data[0],c={time:+v.start,open:+v.open,high:+v.high,low:+v.low,close:+v.close,volume:+v.volume};let idx=candles.findIndex(x=>x.time===c.time);if(idx>=0)candles[idx]=c;else candles.push(c);lastPrice=c.close;analyse()}
+ if(m.topic?.startsWith('publicTrade.')&&m.data?.length){for(const v of m.data){lastPrice=+v.p;trades.push({t:+v.T||Date.now(),p:+v.p,q:+v.v,side:v.S})}updateOrderFlow()}
+ if(m.topic?.startsWith('orderbook.')&&m.data){const d=m.data;if(m.type==='snapshot'){bids.clear();asks.clear()}for(const [p,q] of (d.b||[])){let k=+p,v=+q;if(v===0)bids.delete(k);else bids.set(k,v)}for(const [p,q] of (d.a||[])){let k=+p,v=+q;if(v===0)asks.delete(k);else asks.set(k,v)}bookAt=Date.now();updateOrderFlow()}
+ };
+ ws.onclose=()=>{$('status').textContent='Reconnecting…';clearTimeout(reconnectTimer);reconnectTimer=setTimeout(()=>connectWS(tf),4000)};
+ ws.onerror=()=>{$('status').textContent='Websocket issue'};
 }
-function onKline(k){
-  const c={t:k.start/1000,o:+k.open,h:+k.high,l:+k.low,c:+k.close};
-  const last=liveCandles[liveCandles.length-1];
-  if(!last||c.t<last.t)return;
-  livePrice=c.c;lastTick=Date.now();
-  if(c.t>last.t){
-    liveCandles.push(c);
-    if(liveCandles.length>5000)liveCandles.shift();
-    update(true);
-  }else liveCandles[liveCandles.length-1]=c;
-  /* exit at once if the live price breaks the stop */
-  if(open&&(livePrice-open.stop)*open.d<=0)finish(livePrice);
-  $('status').textContent='Live from Bybit.';
-  show();draw();
+async function loadDerivatives(){
+ try{const r=await fetch('https://api.bybit.com/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=5min&limit=2');const j=await r.json();if(j.retCode===0&&j.result.list?.length>=2){let x=+j.result.list[0].openInterest,y=+j.result.list[1].openInterest;let pct=y?(x-y)/y*100:0;$('oi').textContent=(pct>=0?'+':'')+pct.toFixed(3)+'%';$('oi').className=pct>=0?'buy':'sell';}else $('oi').textContent='Unavailable';}catch(e){$('oi').textContent='Unavailable';}
+ try{const r=await fetch('https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=1');const j=await r.json();if(j.retCode===0&&j.result.list?.length){fundingValue=+j.result.list[0].fundingRate;$('funding').textContent=(fundingValue*100).toFixed(4)+'%';$('funding').className=fundingValue>=0?'buy':'sell';}else $('funding').textContent='Unavailable';}catch(e){$('funding').textContent='Unavailable';}
 }
-
-/* order flow: nearest 10 book levels and last 60s of real trades */
-const bids=new Map(),asks=new Map(),rejected=new Set();
-let trades=[],bookTime=0,useFlow=false;
-try{useFlow=localStorage.getItem('nyx_flow')==='on'}catch(e){}
-function onMessage(m){
-  if(!m.topic||!m.data)return;
-  if(m.topic.startsWith('kline'))m.data.forEach(onKline);
-  else if(m.topic.startsWith('publicTrade'))for(const t of m.data)trades.push({t:Date.now(),q:+t.v,b:t.S==='Buy'});
-  else{
-    if(m.type==='snapshot'){bids.clear();asks.clear()}
-    for(const [map,list] of [[bids,m.data.b],[asks,m.data.a]])
-      for(const [p,q] of list||[])+q?map.set(+p,+q):map.delete(+p);
-    bookTime=Date.now();
-  }
-}
-function flowNow(){
-  trades=trades.filter(t=>Date.now()-t.t<=60000);
-  const near=(map,d)=>[...map].sort((x,y)=>(y[0]-x[0])*d).slice(0,10).reduce((n,x)=>n+x[1],0);
-  const b=near(bids,1),a=near(asks,-1),total=trades.reduce((n,t)=>n+t.q,0);
-  const delta=trades.reduce((n,t)=>n+(t.b?t.q:-t.q),0);
-  return {ready:Date.now()-bookTime<5000&&trades.length>=10&&b+a>0,book:(b-a)/(b+a||1),delta:delta/(total||1)};
-}
-/* both the book and the trades must lean at least 8% the same way */
-function flowOK(d){const x=flowNow();return x.ready&&x.book*d>=.08&&x.delta*d>=.08}
-function showFlow(){
-  const x=flowNow(),pc=v=>(v>0?'+':'')+Math.round(v*100)+'%';
-  $('of').textContent='Order flow: '+(useFlow?'ON':'OFF');
-  $('flow').textContent=x.ready?'Book '+pc(x.book)+', trades '+pc(x.delta)+' (+ buyers, − sellers)':'Waiting for order flow…';
-}
-
-/* saved on this phone */
-const KEY='nyx_one_engine';
-let store={w:0,l:0,fw:0,fl:0,h:[]},open=null,done=0;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
-function addLine(t){const li=document.createElement('li');li.textContent=t;$('log').prepend(li)}
-function log(t){const line=new Date().toLocaleString()+'  '+t;store.h=[...store.h,line].slice(-60);save();addLine(line)}
-function stats(){
-  const w=(useFlow?store.fw:store.w)||0,l=(useFlow?store.fl:store.l)||0;
-  $('wins').textContent=w;$('losses').textContent=l;
-  $('rate').textContent=w+l?Math.round(100*w/(w+l))+'%':'–';
-}
-/* a win must be a profit after 0.055% fees each side */
-function finish(p){
-  const win=(p-open.entry)*open.d-(p+open.entry)*.00055>0;
-  const k=(open.flow?'f':'')+(win?'w':'l');
-  store[k]=(store[k]||0)+1;
-  log('STOP at '+f(p)+', '+(win?'WIN':'LOSS'));
-  done=open.t;open=null;stats();beep();
-}
-/* runs once for each closed candle */
-function update(live){
-  const closed=liveCandles.slice(0,-1);
-  state=engine(closed);
-  const t=closed[closed.length-1].t;
-  for(const e of state.events){
-    if(open&&e.type==='STOP'&&closed[e.i].t>open.t)finish(e.price);
-  }
-  const e=state.events[state.events.length-1];
-  /* only signals that appear while the page is open are counted */
-  if(live&&!open&&e&&e.type!=='STOP'&&closed[e.i].t===t&&t!==done){
-    if(useFlow&&!flowOK(e.d)){
-      rejected.add(t);done=t;
-      log(e.type+' REJECTED by order flow at '+f(livePrice));
-    }else{
-      open={t,d:e.d,entry:livePrice,stop:e.stop,flow:useFlow};
-      log(e.type+(useFlow?' + order flow':'')+' at '+f(livePrice)+', stop '+f(e.stop));beep();
-    }
-  }
-  if(open&&state.dir===open.d)open.stop=state.stop;
-  show();draw();
-}
-function show(){
-  const last0=state.events[state.events.length-1],no=!!(state.dir&&last0&&rejected.has(liveCandles[last0.i]?.t));
-  const d=no?0:state.dir,s=d>0?'BUY':d<0?'SELL':'WAIT';
-  $('sig').textContent=s;$('sig').className=$('sigbox').className=$('bSig').className=s;
-  $('react').textContent=no?'Signal rejected by order flow. Wait.':d?(d>0?'UP':'DOWN')+(open&&open.d===d?' trend. Holding.':' trend already running. Do not chase.'):state.flat?'Sideways. Wait.':state.watch?(state.watch>0?'UP. Waiting for BUY.':'DOWN. Waiting for SELL.'):'Wait. Swings: '+(state.tags||'forming');
-  $('bSig').textContent=s;
-  $('bLev').textContent=d?'Entry: '+f(open&&open.d===d?open.entry:state.entry):'–';
-  $('bStop').textContent=d?f(state.stop):'–';
-  if(livePrice!=null)$('price').textContent=livePrice.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const last=liveCandles[liveCandles.length-1];
-  $('countdown').textContent=last?max(0,Math.round(last.t+60-Date.now()/1000))+'s':'--';
-}
-function beep(){
-  if(!audio)return;
-  const o=audio.createOscillator();o.connect(audio.destination);o.start();o.stop(audio.currentTime+.4);
-  if(navigator.vibrate)navigator.vibrate(300);
-}
-function draw(){
-  const g=$('chart').getContext('2d'),start=max(0,liveCandles.length-48),a=liveCandles.slice(start);
-  if(!a.length)return;
-  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,600,400);
-  const hi=max(...a.map(c=>c.h)),lo=min(...a.map(c=>c.l)),pad=(hi-lo)*.16||1,top=hi+pad,bot=lo-pad;
-  const y=v=>20+(top-v)/(top-bot)*345,x=i=>10+i*10.9;
-  const line=(x1,y1,x2,y2,col)=>{g.strokeStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
-  const tag=(t,i,py,col)=>{
-    g.font='bold 11px system-ui';
-    const w=g.measureText(t).width+8,lx=min(max(2,x(i)-w/2),530-w),ly=min(max(2,py),368);
-    g.fillStyle=col;g.fillRect(lx,ly,w,15);g.fillStyle='#fff';g.fillText(t,lx+4,ly+11);
-  };
-  for(let n=0;n<6;n++){
-    const v=top-(top-bot)*n/5;
-    line(0,y(v),532,y(v),'#1b3150');g.fillStyle='#e8f1ff';g.font='12px system-ui';g.fillText(v.toFixed(1),538,y(v)+4);
-  }
-  /* grey band = candle counted as sideways */
-  g.fillStyle='#8a94a64d';
-  a.forEach((c,i)=>{if(state.flats&&state.flats[start+i])g.fillRect(x(i)-5.45,20,10.9,345)});
-  a.forEach((c,i)=>{
-    const col=c.c>=c.o?'#20e080':'#ff454f';
-    line(x(i),y(c.h),x(i),y(c.l),col);
-    g.fillStyle=col;g.fillRect(x(i)-3.8,y(max(c.o,c.c)),7.6,max(1.5,abs(y(c.o)-y(c.c))));
-    if(i%12===6){g.fillStyle='#d9e7fa';g.fillText(new Date(c.t*1000).toTimeString().slice(0,5),x(i)-17,392)}
-  });
-  for(const w of state.swings){
-    const i=w.i-start;
-    if(i<0||!a[i])continue;
-    g.fillStyle='#b7c4d8';g.font='10px system-ui';
-    g.fillText(w.name,x(i)-7,w.high?y(a[i].h)-3:y(a[i].l)+11);
-  }
-  for(const u of state.setups){
-    const i=u.i-start;
-    if(i<0||!a[i])continue;
-    tag(u.d>0?'UP':'DOWN',i,u.d>0?y(a[i].l)+22:y(a[i].h)-37,u.d>0?'#11643f':'#8a1f2b');
-  }
-  let skipStop=false;
-  for(const e of state.events){
-    const bad=rejected.has(liveCandles[e.i]?.t),stopOfBad=e.type==='STOP'&&skipStop;
-    if(e.type!=='STOP')skipStop=bad;
-    if(stopOfBad)continue;
-    const i=e.i-start;
-    if(i<0||!a[i])continue;
-    const c=a[i],stopTag=e.type==='STOP';
-    const below=stopTag?e.d<0:e.d>0;
-    tag(bad?e.type+' ✕':e.type,i,below?y(c.l)+5:y(c.h)-20,bad?'#555f70':stopTag?'#b7791f':e.d>0?'#0ba653':'#d9222d');
-  }
-  if(state.dir&&!skipStop){g.setLineDash([2,4]);line(0,y(state.stop),532,y(state.stop),'#ffb454');g.setLineDash([])}
-  g.setLineDash([4,4]);line(0,y(livePrice),532,y(livePrice),'#35a9ff');g.setLineDash([]);
-  tag(livePrice.toFixed(1),56,y(livePrice)-8,'#168fff');
-}
-function rows(id,data){$(id).innerHTML=data.map(x=>'<tr><td>'+x.join('</td><td>')+'</td></tr>').join('')}
-function backtest(all){
-  const t=engine(all).trades;
-  let raw=0,net=0,wins=0;
-  for(const x of t){
-    const r=(x.out-x.entry)*x.d/x.risk,n=r-(x.out+x.entry)*.00055/x.risk;
-    raw+=r;net+=n;if(n>0)wins++;
-  }
-  rows('bt',[['Trades',t.length],['Wins after fees',wins],['Before fees (R)',f(raw)],['After fees (R)',f(net)],['Days tested',f(all.length/1440)]]);
-}
-async function runTest(long){
-  $('run').disabled=$('run6').disabled=true;
-  try{backtest((long?await loadHistory(52):liveCandles).slice(0,-1))}
-  catch(e){rows('bt',[['Test failed: '+e.message]])}
-  $('run').disabled=$('run6').disabled=false;
-}
-$('run').onclick=()=>runTest(false);
-$('run6').onclick=()=>runTest(true);
-$('sound').onclick=()=>{audio=new AudioContext();audio.resume();beep();$('sound').textContent='Sound is on'};
-$('of').onclick=()=>{useFlow=!useFlow;try{localStorage.setItem('nyx_flow',useFlow?'on':'off')}catch(e){}stats();showFlow()};
-$('reset').onclick=()=>{if(!confirm('Reset wins, losses and history?'))return;store={w:0,l:0,fw:0,fl:0,h:[]};save();stats();$('log').innerHTML=''};
-try{store=JSON.parse(localStorage.getItem(KEY))||store}catch(e){}
-store.h.forEach(addLine);stats();
-setInterval(()=>{
-  if(lastTick&&Date.now()-lastTick>60000)$('status').textContent='No new price for over a minute. The feed may be down.';
-  show();showFlow();
-},1000);
-setInterval(()=>{if(ws&&ws.readyState===1)ws.send('{"op":"ping"}')},20000);
-connect();
-</script>
-</body>
-</html>
+$('tf').onchange=()=>{structureState='—';lastTrendCandidate='—';candidateCount=0;lastStructureEvalTime=0;load()};$('refresh').onclick=load;load();loadDerivatives();setInterval(loadDerivatives,60000);setInterval(()=>{if(bookAt&&Date.now()-bookAt>5000)updateOrderFlow()},1000);
+</script></body></html>
